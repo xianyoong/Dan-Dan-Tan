@@ -71,14 +71,46 @@ ol.plist{list-style:none;padding:0;margin:10px 0;text-align:start}
 .pbar i{position:absolute;inset-block:0;inset-inline-start:0;inline-size:0;background:linear-gradient(90deg,#4ade80,#ffd740 55%,#ff3b3b)}
 .pbar b{position:absolute;inset-block:0;inline-size:3px;background:#fff;display:none}
 .pbar span{position:relative;font-size:13px;font-weight:800;line-height:26px;text-shadow:0 1px 2px #000}
-.fire{background:linear-gradient(180deg,#ff8a3d,#e0480f);color:#fff;font-size:20px;padding:14px;border:none;border-radius:14px;box-shadow:0 5px 0 #8a2a05}
-.fire:active{transform:translateY(3px);box-shadow:0 2px 0 #8a2a05}
-.fire small{display:block;font-size:12px;opacity:.85;font-weight:600}
-.items{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-block-start:6px}
-.items button{margin:0;padding:6px 2px;font-size:11px;line-height:1.2;position:relative}
-.items button b{display:block;font-size:22px}
-.items button em{position:absolute;inset-block-start:2px;inset-inline-end:4px;font-style:normal;font-size:12px;font-weight:900;color:#ffd740}
-.items button.on{background:var(--accent);outline:2px solid #fff}
+.fire{position:relative;overflow:hidden;inline-size:100%;display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 4px;padding:12px 16px 14px;border:3px solid #ffe28a;border-radius:20px;color:#fff;background:linear-gradient(180deg,#ffb347 0%,#ff7a18 45%,#e8430c 55%,#c22d05 100%);box-shadow:0 6px 0 #7a1f00,0 10px 18px rgba(0,0,0,.45),inset 0 -4px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.5);text-shadow:0 2px 0 #7a1f00,0 0 6px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .06s}
+.fire::before{content:"";position:absolute;inset-inline:8px;inset-block-start:4px;block-size:40%;border-radius:14px 14px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0));pointer-events:none;z-index:2}
+.fire::after{content:"";position:absolute;inset-block:0;inline-size:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:fshine 2.6s infinite;pointer-events:none;z-index:2}
+@keyframes fshine{0%,60%{inset-inline-start:-60%}100%{inset-inline-start:130%}}
+.fire:active,.fire.chg{transform:translateY(4px);box-shadow:0 2px 0 #7a1f00,0 4px 10px rgba(0,0,0,.4),inset 0 -2px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.5)}
+.fire .fbFill{position:absolute;inset-block:0;inset-inline-start:0;inline-size:var(--p,0%);background:linear-gradient(90deg,rgba(255,215,64,0),rgba(255,215,64,.45));border-inline-end:3px solid #fff6c0;z-index:1;pointer-events:none}
+.fire .fbIcon{position:relative;z-index:3;flex:none;inline-size:46px;block-size:46px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:900;font-style:italic;color:#c23a00;letter-spacing:-.5px;background:radial-gradient(circle at 35% 30%,#fff6c9,#ffc93c 45%,#e08a00);border:3px solid #fff3b0;box-shadow:0 3px 0 #8a4b00,inset 0 -3px 0 rgba(0,0,0,.2);text-shadow:none}
+.fire.chg .fbIcon{animation:fpulse .35s infinite alternate}
+@keyframes fpulse{to{transform:scale(1.15) rotate(-8deg)}}
+.fire .fbTxt{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.fire .fbTxt b{font-size:28px;font-weight:900;letter-spacing:3px;font-style:italic;color:#fffbe6;text-shadow:0 3px 0 #8a2300,0 0 2px #8a2300,2px 0 0 #8a2300,-2px 0 0 #8a2300}
+.fire .fbTxt small{font-size:12px;font-weight:700;opacity:.95;margin-block-start:3px;letter-spacing:.5px}
+.fire .fbPow{position:absolute;inset-inline-end:16px;inset-block-start:50%;transform:translateY(-50%);z-index:3;font-size:26px;font-weight:900;color:#fff3a0}
+.fire.chg .fbTxt small{visibility:hidden}
+.fire.chg{border-color:#fff;animation:fglow .4s infinite alternate}
+@keyframes fglow{from{filter:brightness(1)}to{filter:brightness(1.15) drop-shadow(0 0 10px #ffd740)}}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-block-start:8px}
+.items button{--c:#7b6cff;--cut:9px;position:relative;isolation:isolate;margin:0;padding:7px 2px 6px;border:none;border-radius:0;background:var(--c);color:#fff;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:1px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));transition:transform .08s,filter .15s}
+.items button::before{content:"";position:absolute;inset:2px;z-index:-1;background:linear-gradient(160deg,#252c52 0%,#121733 70%);clip-path:polygon(calc(var(--cut) - 1px) 0,100% 0,100% calc(100% - var(--cut) + 1px),calc(100% - var(--cut) + 1px) 100%,0 100%,0 calc(var(--cut) - 1px))}
+.items button::after{content:"";position:absolute;inset-inline:2px;inset-block-end:2px;block-size:3px;background:var(--c);opacity:.55;z-index:-1}
+.items button .ico{display:grid;place-items:center;inline-size:34px;block-size:34px;font-size:19px;font-style:normal;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c) 12%,transparent) 70%);clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);filter:drop-shadow(0 0 4px var(--c))}
+.items button .nm{font-size:12px;font-weight:800;letter-spacing:1px}
+.items button .en{font-size:8.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--c);opacity:.95}
+.items button em{position:absolute;inset-block-start:3px;inset-inline-end:3px;font-style:normal;font-size:10px;font-weight:900;line-height:1;padding:2px 4px 2px 5px;background:var(--c);color:#0b0f24;clip-path:polygon(4px 0,100% 0,100% 100%,0 100%)}
+.items button em::before{content:"×"}
+.items button:active{transform:scale(.94)}
+.items button.on{filter:brightness(1.15);transform:translateY(-2px)}
+.items button.on::before{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 55%,#1a2048),color-mix(in srgb,var(--c) 25%,#101430))}
+.items button.on .en{color:#fff}
+.items button.on .ico{animation:icoP .7s infinite alternate}
+@keyframes icoP{to{transform:scale(1.12)}}
+.items button:disabled{opacity:1;filter:grayscale(1) brightness(.55)}
+.items .it-tri{--c:#ff4d6d}
+.items .it-dbl{--c:#ffb020}
+.items .it-frz{--c:#3fd0ff}
+.items .it-drl{--c:#b07cff}
+.items .it-tp{--c:#7b6cff}
+.items .it-pow{--c:#ff7a2f}
+.items .it-heal{--c:#3ef08a}
+.items .it-shd{--c:#4da3ff}
 .sel{font-size:13px;color:#ffd740;font-weight:700;min-block-size:18px;margin-block-start:4px}
 .log{padding:8px}
 .log ul{list-style:none;padding:0;margin:0;text-align:start;font-size:13px;max-block-size:150px;overflow:auto}
@@ -167,7 +199,7 @@ ol.plist{list-style:none;padding:0;margin:10px 0;text-align:start}
             <button id="aUp" type="button">角度 ＋</button>
           </div>
           <div class="pbar"><i id="powBar"></i><b id="lastMark"></b><span id="powTxt">力度 Power</span></div>
-          <button id="fireBtn" class="fire" type="button">🔥 按住蓄力, 放开发射<small>Hold to charge · release to fire</small></button>
+          <button id="fireBtn" class="fire" type="button" aria-label="按住蓄力, 放开发射 Hold to charge, release to fire"><span class="fbFill"></span><span class="fbIcon">GO!</span><span class="fbTxt"><b>SHOOT!</b><small>按住蓄力 · 放开发射 Hold &amp; release</small></span><span class="fbPow" id="fbPow"></span></button>
           <div class="items" id="items"></div>
           <div class="sel" id="selTxt"></div>
         </div>
@@ -834,7 +866,7 @@ function onState(d) {
     const c = TK.get(d.cur);
     if (d.cur === myId) {
       const m = myTank(); if (m) { aim.a = m.a; aim.f = m.f; }
-      selShell = null; selPow = false; charging = false;
+      selShell = null; selPow = false; charging = false; updPow();
       banner('🎯 轮到你了! Your turn!'); SFX.turn();
       try { navigator.vibrate && navigator.vibrate([100, 60, 100]); } catch (_) {}
     } else if (c) banner(c.n + ' 的回合');
@@ -847,7 +879,7 @@ function onShot(d) {
   const t = TK.get(d.by); if (t) { t.a = d.a; t.f = d.f; }
   if (d.by === myId) lastPow = d.p;
   anim = { t: Date.now(), sh: d.sh.map(s => Object.assign({ done: false }, s)), after: d.after, dur: d.dur, focus: null };
-  SFX.fire(); charging = false; updCtl();
+  SFX.fire(); charging = false; updPow(); updCtl();
 }
 function land(s) {
   s.done = true;
@@ -1077,7 +1109,7 @@ hold($('mvR'), () => move(1), () => move(0), 250);
 hold($('aUp'), () => chAng(1), null, 55);
 hold($('aDn'), () => chAng(-1), null, 55);
 function powNow() { return Math.min(100, Math.round((Date.now() - chargeT0) / POW_MS * 100)); }
-function updPow() { const p = charging ? powNow() : 0; $('powBar').style.width = p + '%'; $('powTxt').textContent = charging ? '力度 Power ' + p : '力度 Power'; }
+function updPow() { const p = charging ? powNow() : 0; $('powBar').style.width = p + '%'; $('powTxt').textContent = charging ? '力度 Power ' + p : '力度 Power'; const fb = $('fireBtn'); fb.classList.toggle('chg', charging); if (fb.style.setProperty) fb.style.setProperty('--p', p + '%'); $('fbPow').textContent = charging ? p : ''; }
 function startCharge() { if (!myTurn() || charging) return; charging = true; chargeT0 = Date.now(); }
 function release() {
   if (!charging) return; charging = false; if (!myTurn()) { updPow(); return; }
@@ -1102,7 +1134,7 @@ document.addEventListener('keyup', e => {
   const box = $('items');
   IK.forEach(k => {
     const b = el('button'); b.type = 'button'; b.id = 'it_' + k;
-    b.append(el('b', null, ITEMS[k].i), document.createTextNode(ITEMS[k].zh), el('em', null, ''));
+    b.className = 'it-' + k; b.append(el('i', 'ico', ITEMS[k].i), el('span', 'nm', ITEMS[k].zh), el('small', 'en', ITEMS[k].en), el('em', null, ''));
     b.onclick = () => {
       if (!myTurn()) return; const m = myTank(); if (!m || !(m.it[k] > 0)) return;
       if (ITEMS[k].now) { send({ t: 'use', k }); return; }
