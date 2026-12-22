@@ -192,6 +192,7 @@ ol.plist{list-style:none;padding:0;margin:10px 0;text-align:start}
       <li>Watch the 🌬️ wind at the top of the map — it pushes your shell.</li>
       <li>Explosions dig holes in the ground. Fall into the water and you're out!</li>
       <li>Use items: 🔱 triple, ⏩ double, ❄️ freeze, 🕳️ drill, 🌀 teleport, 💪 power, 💚 heal, 🛡️ shield.</li>
+      <li>Buffs drop on the map: walk over them or shoot them to collect. 🍉 西瓜 (2 shots, +30% damage), 🌶️ 辣椒 (2 shots, bigger blast), 🍌 香蕉 (2 shots, 2 bananas each), 🍔 汉堡 (+25 HP), 🎁 礼物 (random item).</li>
       <li>Last tank standing wins! 🏆</li>
     </ol>
   </section>
@@ -349,6 +350,15 @@ const ITEMS = {
   shd: { i: '🛡️', zh: '护盾', en: 'Shield', n: 2, now: 1 }
 };
 const IK = Object.keys(ITEMS);
+// map drops (buffs) — walk over them or shoot them to collect
+const BUFFS = {
+  melon: { i: '🍉', zh: '西瓜', en: 'Watermelon', n: 2, dm: 1.3, w: 3, d: '接下来 2 发变西瓜, 伤害 +30% · next 2 shots are watermelons (+30% damage)' },
+  chili: { i: '🌶️', zh: '辣椒', en: 'Chili', n: 2, dm: 1.15, r: 1.45, w: 2, d: '接下来 2 发变辣椒, 爆炸更大 · next 2 shots are chilies (bigger blast, +15%)' },
+  banana: { i: '🍌', zh: '香蕉', en: 'Banana', n: 2, dm: 0.75, split: 1, w: 2, d: '接下来 2 发, 每发射出 2 根香蕉 · next 2 shots fire 2 bananas each' },
+  burger: { i: '🍔', zh: '汉堡', en: 'Burger', now: 'heal', w: 2, d: '马上回血 +25 · +25 HP now' },
+  gift: { i: '🎁', zh: '礼物', en: 'Gift', now: 'item', w: 2, d: '随机送 1 个道具 · +1 random item' }
+};
+const BK = Object.keys(BUFFS), MAX_DROPS = 4;
 const THEMES = {
   hills: { zh: '⛰️ 草地山丘', rim: [96, 196, 72], hi: [168, 236, 120], dirt: [150, 100, 60], deep: [104, 66, 38], out: '#2f4a1c', rimD: 5, water: ['#2f8fe0', '#174e9a'], cr: 'rgba(70,40,15,.6)' },
   islands: { zh: '🏝️ 空中小岛', rim: [120, 220, 120], hi: [196, 252, 170], dirt: [172, 128, 88], deep: [120, 84, 58], out: '#3a4a2a', rimD: 5, water: ['#8a7cf0', '#4b3fa8'], cr: 'rgba(80,50,25,.6)' },
@@ -533,6 +543,8 @@ const SFX = {
   heal() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; [523, 659, 784, 1047].forEach((f, i) => tone(ac, 'sine', f, 0, t + i * 0.08, 0.5, 0.12)); },
   shield() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; tone(ac, 'sawtooth', 200, 800, t, 0.4, 0.06); tone(ac, 'sine', 400, 1600, t, 0.4, 0.1); },
   tp() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; tone(ac, 'sine', 300, 2400, t, 0.35, 0.15); tone(ac, 'sine', 2400, 300, t + 0.35, 0.3, 0.1); },
+  pick() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; [784, 988, 1319, 1568].forEach((f, i) => tone(ac, 'triangle', f, 0, t + i * 0.06, 0.25, 0.1)); },
+  splat() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; noise(ac, t, 0.35, 0.6, 'bandpass', 900, 200, 1.2); tone(ac, 'sine', 220, 60, t, 0.25, 0.4); },
   splash() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; noise(ac, t, 0.8, 0.5, 'bandpass', 1200, 300, 0.8); }
 };
 function renderMute() { $('muteBtn').textContent = muted ? '🔇' : '🔊'; }
@@ -838,9 +850,10 @@ function onShot(d) {
   SFX.fire(); charging = false; updCtl();
 }
 function land(s) {
-  s.done = true; const n = s.p.length / 2, x = s.p[2 * n - 2], y = s.p[2 * n - 1];
+  s.done = true;
+  (s.pk || []).forEach(g => { dropGone(g.id); gotBuffFx(g.x, g.y, g.k, g.ex); }); const n = s.p.length / 2, x = s.p[2 * n - 2], y = s.p[2 * n - 1];
   if (s.ex) {
-    carveVis(s.ex.x, s.ex.y, s.ex.r); boomFx(s.ex.x, s.ex.y, s.ex.r, s.k); SFX.boom();
+    carveVis(s.ex.x, s.ex.y, s.ex.r); boomFx(s.ex.x, s.ex.y, s.ex.r, s.k, s.b); SFX.boom(); if (s.b === 'melon' || s.b === 'banana') SFX.splat();
     if (s.k === 'frz') SFX.freeze();
     (s.hits || []).forEach(h => { const t = TK.get(h.id); if (t) { t.hurtT = Date.now(); floatAt(t.dx, t.dy - 58, '-' + h.d, '#ff4d4d'); if (s.k === 'frz') floatAt(t.dx, t.dy - 62, '❄️', '#9fe8ff'); } });
     anim.focus = { x: s.ex.x, y: s.ex.y };
@@ -856,12 +869,15 @@ function finishAnim() {
 }
 function onFx(d) {
   const t = TK.get(d.id); if (!t) return;
+  if (d.k === 'buff') { gotBuffFx(t.dx, t.dy - 10, d.b, d.ex); return; }
   if (d.k === 'heal') { floatAt(t.dx, t.dy - 40, '+35 💚', '#4ade80'); SFX.heal(); }
   if (d.k === 'shd') { floatAt(t.dx, t.dy - 40, '🛡️', '#9fe8ff'); SFX.shield(); }
 }
-function boomFx(x, y, r, k) {
+function boomFx(x, y, r, k, b) {
   const P = THEMES[theme] || THEMES.hills, dc = 'rgb(' + P.dirt.join(',') + ')';
-  const fire = k === 'frz' ? ['#bff3ff', '#7fdcff', '#ffffff'] : ['#ffd740', '#ff9100', '#ff3d00'];
+  const fire = k === 'frz' ? ['#bff3ff', '#7fdcff', '#ffffff'] : b === 'melon' ? ['#ff3d5a', '#2e9e3e', '#ff8a9a'] : b === 'banana' ? ['#ffe14d', '#fff3a0', '#c9a400'] : b === 'chili' ? ['#ff2a00', '#ff9100', '#ffd740'] : ['#ffd740', '#ff9100', '#ff3d00'];
+  if (b === 'melon') for (let i = 0; i < 10; i++) { const a = -Math.random() * Math.PI, v = 120 + Math.random() * 160; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, max: 1, col: i % 2 ? '#222' : '#ff3d5a', r: 2.5, g: 1 }); }
+  if (b === 'chili') for (let i = 0; i < 10; i++) { const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 140; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: 0.8, max: 0.8, col: fire[i % 3], r: 12 + Math.random() * 10, g: 0 }); }
   for (let i = 0; i < 16; i++) { const a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 220; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, life: 1.2, max: 1.2, col: dc, r: 3 + Math.random() * 3, g: 1 }); }
   for (let i = 0; i < 14; i++) { const a = Math.random() * Math.PI * 2, v = 30 + Math.random() * 120; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.55, max: 0.55, col: fire[i % 3], r: 8 + Math.random() * 10, g: 0 }); }
   parts.push({ x, y, vx: 0, vy: 0, life: 0.4, max: 0.4, ring: r, col: '#fff', r: 0, g: 0 });
@@ -927,6 +943,7 @@ function frame(ts) {
   ctx.drawImage(terr, 0, 0);
   ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(-600, -1200, 600, 3200); ctx.fillRect(W, -1200, 600, 3200);
   const mine = myTurn();
+  drawDrops(ts);
   for (const t of TK.values()) drawTank(t, mine && t.id === myId);
   if (anim) for (const sh of anim.sh) if (!sh.done && sh.cx != null) drawShell(sh);
   for (let i = parts.length - 1; i >= 0; i--) {
@@ -945,7 +962,7 @@ function frame(ts) {
     if (!t.al) continue;
     const x = sx(t.dx), y = sy(t.dy - 50) - 8;
     ctx.font = 'bold 12px system-ui,sans-serif'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.fillStyle = t.id === myId ? '#ffd740' : '#fff';
-    const nm = t.n + (t.id === myId ? ' (你)' : '') + (t.fz ? ' ❄️' : '') + (t.sh ? ' 🛡️' : '');
+    const nm = t.n + (t.id === myId ? ' (你)' : '') + (t.fz ? ' ❄️' : '') + (t.sh ? ' 🛡️' : '') + (t.bf && BUFFS[t.bf.k] ? ' ' + BUFFS[t.bf.k].i + '×' + t.bf.n : '');
     ctx.strokeText(nm, x, y - 9); ctx.fillText(nm, x, y - 9);
     ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x - 18, y - 4, 36, 6);
     ctx.fillStyle = t.hp > 50 ? '#4ade80' : t.hp > 25 ? '#ffd740' : '#ff4d4d'; ctx.fillRect(x - 17, y - 3, 34 * t.hp / 100, 4);
@@ -986,11 +1003,44 @@ function drawTank(t, isMe) {
     ctx.moveTo(x + f * Math.cos(r) * 30, y - 11 - Math.sin(r) * 30); ctx.lineTo(x + f * Math.cos(r) * 115, y - 11 - Math.sin(r) * 115); ctx.stroke(); ctx.setLineDash([]);
   }
 }
+function dropGone(id) { if (S && S.dr) S.dr = S.dr.filter(d => d[0] !== id); }
+function gotBuffFx(x, y, k, ex) {
+  const B = BUFFS[k]; if (!B) return;
+  floatAt(x, y - 30, B.i + ' ' + B.zh + (B.n ? ' ×' + B.n : '') + (ex || ''), '#ffe066'); SFX.pick();
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; parts.push({ x, y: y - 12, vx: Math.cos(a) * 90, vy: Math.sin(a) * 90, life: 0.6, max: 0.6, col: ['#ffe066', '#fff', '#ff8fc0'][i % 3], r: 3, g: 0 }); }
+}
+function drawDrops(ts) {
+  if (!S || !S.dr) return;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const [id, k, x, y, fl] of S.dr) {
+    const B = BUFFS[k]; if (!B) continue;
+    if (fl) {
+      const by = y - 14 + Math.sin(ts / 420 + id) * 5;
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, by, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.ellipse(x - 6, by - 8, 4, 2.5, -0.6, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '20px serif'; ctx.fillText(B.i, x, by + 1);
+    } else {
+      const g = 0.5 + 0.5 * Math.sin(ts / 300 + id);
+      ctx.fillStyle = 'rgba(255,240,120,' + (0.25 + 0.25 * g) + ')'; ctx.beginPath(); ctx.arc(x, y - 12, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(x, y, 11, 3, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '22px serif'; ctx.fillText(B.i, x, y - 12 - g * 3);
+      if (g > 0.85) { ctx.fillStyle = '#fff'; ctx.font = '10px serif'; ctx.fillText('✨', x + 12, y - 26); }
+    }
+  }
+  ctx.textBaseline = 'alphabetic';
+}
 function drawShell(sh) {
   const i = sh.ci || 0;
   ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.beginPath();
   for (let j = Math.max(0, i - 8); j <= i; j++) { const px = sh.p[2 * j], py = sh.p[2 * j + 1]; if (j === Math.max(0, i - 8)) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
   ctx.lineTo(sh.cx, sh.cy); ctx.stroke();
+  if (sh.b && BUFFS[sh.b]) {
+    ctx.save(); ctx.translate(sh.cx, sh.cy); ctx.rotate(Date.now() / 90); ctx.font = (sh.b === 'melon' ? 24 : 20) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(BUFFS[sh.b].i, 0, 0); ctx.restore(); ctx.textBaseline = 'alphabetic';
+    if (sh.k === 'frz' || sh.k === 'drl') { ctx.strokeStyle = sh.k === 'frz' ? '#7fdcff' : '#b388ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sh.cx, sh.cy, 14, 0, Math.PI * 2); ctx.stroke(); }
+    return;
+  }
   const col = { frz: '#7fdcff', drl: '#b388ff', tp: '#ff4dff' }[sh.k] || '#222';
   ctx.fillStyle = col; ctx.strokeStyle = sh.k === 'n' || sh.k === 'tri' || sh.k === 'dbl' ? '#ff9100' : '#fff'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(sh.cx, sh.cy, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -1230,6 +1280,7 @@ function startGame() {
     const t = { id, name: p.name, x: sp.x, y: sp.y, hp: 100, a: 45, f: sp.x < W / 2 ? 1 : -1, al: true, fz: false, sh: false, st: STAM, it, mv: 0, mvAt: 0, dmg: 0, kills: 0, c: COLORS[i % COLORS.length], ch: p.ch | 0, dOrd: 0 };
     settle(t); T.set(id, t);
   });
+  G.drops = []; G.dropN = 0; spawnDrop(); spawnDrop(); spawnDrop(true);
   broadcast({ t: 'init', seed: G.seed, theme: G.theme, craters: [] });
   log('⚔️ 开战! Battle start! ' + G.order.length + ' 位玩家');
   nextTurn();
@@ -1245,6 +1296,7 @@ function nextTurn() {
     const t = T.get(G.order[G.idx]); if (!t || !t.al) continue;
     if (t.fz) { t.fz = false; log('❄️ ' + t.name + ' 被冻住, 跳过一回合 is frozen — turn skipped'); continue; }
     t.sh = false; t.st = STAM; t.mv = 0;
+    if (G.drops && G.drops.length < MAX_DROPS && Math.random() < 0.45) { const dp = spawnDrop(); if (dp) log((dp.fl ? '🎈 ' : '📦 ') + BUFFS[dp.k].i + ' ' + BUFFS[dp.k].zh + ' 掉落了! dropped on the map'); }
     G.cur = t.id; G.turnNo++; G.usedNow = {};
     G.wind = G.windOn ? Math.round((Math.random() * 2 - 1) * 5) : 0;
     G.dl = Date.now() + G.turnMs; G.ph = 'turn';
@@ -1253,8 +1305,43 @@ function nextTurn() {
   for (const t of T.values()) t.fz = false;
   nextTurn();
 }
-function psList() { return [...T.values()].map(t => ({ id: t.id, n: t.name, x: Math.round(t.x), y: Math.round(t.y), hp: t.hp, a: t.a, f: t.f, al: t.al, fz: t.fz, sh: t.sh, st: Math.round(t.st), c: t.c, ch: t.ch, it: Object.assign({}, t.it), dmg: t.dmg, k: t.kills })); }
-function stMsg() { return { t: 'st', ph: G.ph, cur: G.cur, tn: G.turnNo, wind: G.wind, rd: G.round, ms: Math.max(0, G.dl - Date.now()), un: Object.keys(G.usedNow || {}), ps: psList() }; }
+function spawnDrop(forceFloat) {
+  let tot = 0; BK.forEach(k => { tot += BUFFS[k].w; }); let r = Math.random() * tot, k = BK[0];
+  for (const kk of BK) { r -= BUFFS[kk].w; if (r <= 0) { k = kk; break; } }
+  for (let tries = 0; tries < 30; tries++) {
+    const x = 60 + Math.round(Math.random() * (W - 120)), g = groundAt(x);
+    if ([...T.values()].some(t => t.al && Math.abs(t.x - x) < 50) || G.drops.some(d => Math.abs(d.x - x) < 60)) continue;
+    const fl = forceFloat || g == null || Math.random() < 0.35;
+    let y;
+    if (fl) { const top = 110, bot = (g == null ? H * 0.6 : g - 90); if (bot <= top) continue; y = Math.round(top + Math.random() * (bot - top)); if (solid(x, y) || solid(x, y - 14)) continue; }
+    else { if (g < 40 || solid(x, g - 20)) continue; y = g; }
+    const dp = { id: ++G.dropN, k, x, y, fl: fl ? 1 : 0 }; G.drops.push(dp); return dp;
+  }
+  return null;
+}
+function dropsFall() {
+  G.drops = G.drops.filter(d => {
+    if (d.fl) return true;
+    if (solid(d.x, d.y + 2)) { let g = 0; while (solid(d.x, d.y - 1) && g++ < 100) d.y--; return true; }
+    for (let y = d.y; y < H; y += 2) if (solid(d.x, y + 2)) { d.y = y; return true; }
+    return false;
+  });
+}
+function giveBuff(t, d) {
+  const B = BUFFS[d.k]; let extra = '';
+  if (B.now === 'heal') t.hp = Math.min(100, t.hp + 25);
+  else if (B.now === 'item') { const k = IK[Math.floor(Math.random() * IK.length)]; t.it[k] = (t.it[k] || 0) + 1; extra = ' → ' + ITEMS[k].i + ' ' + ITEMS[k].zh + ' +1'; }
+  else t.bf = { k: d.k, n: B.n };
+  log(B.i + ' ' + t.name + ' 捡到' + B.zh + '! got ' + B.en + extra + ' — ' + B.d.split(' · ')[0]);
+  return extra;
+}
+function pickNear(t) {
+  const got = [];
+  G.drops = G.drops.filter(d => { if (Math.abs(d.x - t.x) < 22 && d.y > t.y - 46 && d.y < t.y + 12) { got.push({ k: d.k, id: d.id, x: d.x, y: d.y, ex: giveBuff(t, d) }); return false; } return true; });
+  return got;
+}
+function psList() { return [...T.values()].map(t => ({ id: t.id, n: t.name, x: Math.round(t.x), y: Math.round(t.y), hp: t.hp, a: t.a, f: t.f, al: t.al, fz: t.fz, sh: t.sh, st: Math.round(t.st), c: t.c, ch: t.ch, it: Object.assign({}, t.it), dmg: t.dmg, k: t.kills, bf: t.bf || null })); }
+function stMsg() { return { t: 'st', ph: G.ph, cur: G.cur, tn: G.turnNo, wind: G.wind, rd: G.round, ms: Math.max(0, G.dl - Date.now()), un: Object.keys(G.usedNow || {}), dr: (G.drops || []).map(d => [d.id, d.k, d.x, d.y, d.fl]), ps: psList() }; }
 function pushSt() { G.dirty = false; broadcast(stMsg()); }
 function killTank(u, by, how) {
   u.al = false; u.hp = 0; u.dOrd = ++G.deaths;
@@ -1319,22 +1406,31 @@ function hostFire(from, d) {
   const pw = !!d.pow && t.it.pow > 0 && it !== 'tp';
   if (it) t.it[it]--; if (pw) t.it.pow--;
   t.a = a; t.f = f; t.mv = 0; G.ph = 'anim';
-  const mult = pw ? 1.5 : 1, rr = R_EXP * (pw ? 1.3 : 1), shells = [];
+  const bf = it !== 'tp' && t.bf && BUFFS[t.bf.k] ? t.bf.k : null, B = bf ? BUFFS[bf] : {};
+  if (bf) { t.bf.n--; if (t.bf.n <= 0) t.bf = null; }
+  const split = !!B.split && it !== 'tri' && it !== 'dbl' && it !== 'tp';
+  const mult = (pw ? 1.5 : 1) * (B.split && !split ? 1 : (B.dm || 1)), rr = R_EXP * (pw ? 1.3 : 1) * (B.r || 1), shells = [];
+  const grab = (sh, px, py, rad) => {
+    G.drops = G.drops.filter(d => { if (Math.hypot(d.x - px, d.y - 10 - py) < rad) { (sh.pk = sh.pk || []).push({ k: d.k, id: d.id, x: d.x, y: d.y, ex: giveBuff(t, d) }); return false; } return true; });
+  };
   const launch = (ang, t0, kind, dm) => {
     const rad = ang * Math.PI / 180, v = VMIN + (VMAX - VMIN) * p / 100;
     const ox = t.x + f * Math.cos(rad) * 22, oy = t.y - 12 - Math.sin(rad) * 22;
     const r = simShell(ox, oy, f * Math.cos(rad) * v, -Math.sin(rad) * v, kind === 'drl', from);
-    const sh = { p: r.path, t0, k: kind, ex: null, hits: [] };
+    const sh = { p: r.path, t0, k: kind, ex: null, hits: [], b: kind === 'tp' ? null : bf };
+    for (let j = 0; j + 1 < r.path.length && G.drops.length; j += 2) grab(sh, r.path[j], r.path[j + 1], 22);
     if (r.end) {
       if (kind === 'tp') { t.x = clamp(Math.round(r.end.x), 10, W - 10); t.y = Math.round(r.end.y); let g = 0; while (solid(t.x, t.y - 2) && t.y > 0 && g++ < 300) t.y -= 2; sh.tp = { x: t.x, y: t.y }; }
-      else { sh.ex = { x: Math.round(r.end.x), y: Math.round(r.end.y), r: Math.round(rr) }; sh.hits = explode(r.end.x, r.end.y, rr, BASE * dm * mult, kind, t); }
+      else { sh.ex = { x: Math.round(r.end.x), y: Math.round(r.end.y), r: Math.round(rr) }; sh.hits = explode(r.end.x, r.end.y, rr, BASE * dm * mult, kind, t); grab(sh, r.end.x, r.end.y, rr + 12); }
     }
     shells.push(sh); return t0 + (r.path.length / 2 - 1) / 30;
   };
   let end = 0;
   if (it === 'tri') [-7, 0, 7].forEach(da => { end = Math.max(end, launch(a + da, 0, 'tri', 0.55)); });
   else if (it === 'dbl') { const e1 = launch(a, 0, 'dbl', 0.7); end = launch(a, e1 + 0.35, 'dbl', 0.7); }
+  else if (split) [-3, 3].forEach(da => { end = Math.max(end, launch(a + da, 0, it || 'n', it === 'frz' ? 0.5 : 1)); });
   else end = launch(a, 0, it || 'n', it === 'frz' ? 0.5 : 1);
+  dropsFall();
   const msgs = [];
   for (const u of T.values()) {
     if (!u.al) continue; settle(u);
@@ -1342,7 +1438,7 @@ function hostFire(from, d) {
   }
   const dur = end + 0.8;
   broadcast({ t: 'shot', by: from, a, f, p, sh: shells, after: psList(), dur });
-  const label = (it ? ITEMS[it].i + ' ' + ITEMS[it].zh : '💣') + (pw ? ' 💪' : '');
+  const label = (it ? ITEMS[it].i + ' ' + ITEMS[it].zh : '💣') + (pw ? ' 💪' : '') + (bf ? ' ' + B.i : '');
   setTimeout(() => { log('🔥 ' + t.name + ' 发射 fired ' + label + ' (' + a + '°, ' + p + '%)'); msgs.forEach(log); }, dur * 1000);
   G.nt = setTimeout(nextTurn, dur * 1000 + 1000);
 }
@@ -1363,7 +1459,7 @@ function hostTick() {
   if (t && t.al && t.mv && now - t.mvAt < 600 && t.st > 0) {
     const ox = t.x, oy = t.y;
     stepMove(t, t.mv);
-    if (t.x !== ox || t.y !== oy) { t.st = Math.max(0, t.st - 2); G.dirty = true; }
+    if (t.x !== ox || t.y !== oy) { t.st = Math.max(0, t.st - 2); G.dirty = true; const got = pickNear(t); if (got.length) { got.forEach(g => broadcast({ t: 'fx', k: 'buff', id: t.id, b: g.k, ex: g.ex })); pushSt(); } }
     if (t.y >= H) {
       log(killTank(t, null, 'fall')); G.ph = 'anim'; pushSt();
       G.nt = setTimeout(nextTurn, 1500); return;
