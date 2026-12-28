@@ -2,7 +2,7 @@
 
 A turn-based multiplayer tank battle inspired by 弹弹堂 (DDTank). Everyone plays on their own phone. Players join by scanning a QR code, with no app or sign-up needed.
 
-**▶ Play here: https://xianyoong.github.io/Dan-Dan-Dan/**
+**▶ Play here: https://xianyoong.github.io/Dan-Dan-Tan/**
 
 ## How to start a battle
 
