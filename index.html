@@ -279,13 +279,11 @@ body:not(.ingame) .wrap .chars button.on,body:not(.ingame) .wrap .modes button.o
 .rides canvas{inline-size:92px!important;max-inline-size:100%!important;aspect-ratio:92/86}
 .rides b{display:block;font-size:14px;font-weight:900}
 .rides small{display:block;font-size:11px;font-weight:700}
-#waitRide{margin-block-start:10px}
 .modes b{display:block;font-size:16px;font-weight:900}
 .modes small{font-size:11px;font-weight:700}
 .diff{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-block-start:8px}
 body:not(.ingame) .wrap .diff button{margin:0 0 4px;padding:8px;font-size:14px}
 body:not(.ingame) .wrap .diff button.on{border-color:#9a3408;background:linear-gradient(180deg,#ffd45c,#f4710c);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #8a2f06;text-shadow:0 2px 0 #9a3408}
-.waitmode{display:inline-block;padding:6px 16px;border-radius:16px;background:#ff8f2a;color:#fff;font-weight:900;text-shadow:0 1px 0 #9a3408}
 .angle{position:relative}
 .angle>*{position:relative;z-index:1}
 .angle .dial{display:block;margin:0 auto;block-size:56px;inline-size:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
@@ -350,15 +348,14 @@ body.ingame.fland #run{inset:auto;top:0;left:0;width:var(--fh,100vh);height:var(
 #run #rJump{inset-inline-end:calc(16px + env(safe-area-inset-right));background:radial-gradient(ellipse 60% 30% at 50% 16%,rgba(255,255,255,.75),rgba(255,255,255,0)) padding-box,radial-gradient(circle at 50% 75%,#ffd75a,#ff9420 50%,#d2500c) padding-box,linear-gradient(180deg,#fff0b0,#e8a22e 50%,#9a5a12) border-box}
 #run .rBig.dn{transform:translateY(4px);filter:brightness(1.18);box-shadow:0 0 0 2px #4a2408,0 1px 0 2px #4a2408}
 @media (max-width:480px){body:not(.fland) #run .rR{inline-size:112px}body:not(.fland) #rScore{font-size:28px}body:not(.fland) #rHearts{font-size:17px}}
-#startBtn{margin-block-start:14px}
 /* ===== home screen: full-screen game lobby ===== */
 body.home{overflow:hidden}
 body.home #titleBox,body.home #rules{display:none}
 #menu{position:fixed;inset:0;z-index:3;overflow:hidden;display:grid;gap:8px;color:#fff;text-align:center;
   padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
   grid-template:"top top" auto "dock stage" minmax(0,1fr) "modes modes" auto "go go" auto / 66px minmax(0,1fr)}
-#menu button{margin:0;-webkit-tap-highlight-color:transparent}
-#menu button:focus-visible,#menu input:focus-visible,#menu select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+:is(#menu,#hall) button{margin:0;-webkit-tap-highlight-color:transparent}
+:is(#menu,#hall) button:focus-visible,#menu input:focus-visible,#menu select:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #heroCv{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1}
 .hTop{grid-area:top;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
 .hMe{display:flex;align-items:center;min-inline-size:0}
@@ -374,7 +371,7 @@ body:not(.ingame) #menu #name{padding:0 18px 0 0;margin:0;border:0;border-radius
 .hLogo b{display:block;font-size:clamp(46px,15vw,66px);line-height:1.12;letter-spacing:6px;margin-inline-end:-6px;font-weight:900;color:#ffe14d;-webkit-text-stroke:10px #a8320e;paint-order:stroke fill;text-shadow:0 6px 0 #6b1c06,0 12px 16px rgba(0,0,0,.3)}
 .hLogo span{display:inline-block;padding:1px 14px 2px;border-radius:12px;background:rgba(16,50,110,.6);font-size:12px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 0 #1c4f8e,0 0 5px #1c4f8e}
 .hTools{display:flex;gap:8px}
-#menu .hRound{display:grid;place-items:center;inline-size:46px;block-size:46px;padding:0;border:3px solid transparent;border-radius:50%;box-shadow:0 0 0 2px #4a2408,0 4px 0 1px #4a2408;
+:is(#menu,#hall) .hRound{display:grid;place-items:center;inline-size:46px;block-size:46px;padding:0;border:3px solid transparent;border-radius:50%;box-shadow:0 0 0 2px #4a2408,0 4px 0 1px #4a2408;
   background:radial-gradient(ellipse 60% 34% at 50% 20%,rgba(255,255,255,.8),rgba(255,255,255,0)) padding-box,radial-gradient(circle at 50% 75%,#6fd8ff,#2388e6 50%,#1450a8) padding-box,linear-gradient(180deg,#fff0b0,#e8a22e 50%,#9a5a12) border-box}
 .hRound svg{inline-size:24px;block-size:24px;fill:#fff;stroke:#0c2f66;stroke-width:1.6;stroke-linejoin:round;paint-order:stroke}
 #hMute .off{display:none}#hMute.mute .on{display:none}#hMute.mute .off{display:block}
@@ -394,26 +391,26 @@ body:not(.ingame) #menu #name{padding:0 18px 0 0;margin:0;border:0;border-radius
 #menu .heroTag{inset:auto 0 0;margin:auto;inline-size:max-content;max-inline-size:100%;display:block;padding:3px 20px 5px;border:2px solid #e8b04a;border-radius:18px;background:rgba(14,28,66,.82);box-shadow:0 0 0 2px #4a2408;text-shadow:none;font-size:12px}
 #menu .heroTag b{font-size:18px;margin-inline-end:8px}
 .hModes{grid-area:modes;align-self:end;min-inline-size:0}
-#menu .modes button{position:relative;min-inline-size:0;padding:0 4px 7px;color:#fff;border:3px solid #fff6d8;border-radius:18px;box-shadow:0 0 0 2px #4a2408,0 5px 0 2px #4a2408;text-shadow:0 2px 0 rgba(50,15,40,.65);transition:transform .15s,filter .15s;filter:saturate(.8) brightness(.93)}
-#menu #mPvp{background:linear-gradient(180deg,#7fd0ff,#2f7fe6 60%,#1d5cc0)}
-#menu #mBoss{background:linear-gradient(180deg,#c99bff,#8a45dc 60%,#6428b0)}
-#menu #mRun{background:linear-gradient(180deg,#9df08a,#35b562 60%,#1b8a4c)}
-#menu .modes button.on{border-color:#ffd83d;filter:none;transform:translateY(-4px);box-shadow:0 0 0 2px #8a2f06,0 5px 0 2px #8a2f06,0 0 20px 4px rgba(255,226,90,.85)}
-#menu .modes button.on::after{content:"✓";position:absolute;inset-block-start:-10px;inset-inline-end:-6px;inline-size:26px;block-size:26px;border-radius:50%;border:2px solid #fff;background:#ff7a1e;color:#fff;font-size:15px;line-height:22px;text-align:center;text-shadow:none}
-#menu .modes i{font-style:normal;white-space:nowrap}
-#menu .modes canvas{inline-size:80px}
-#menu .modes b{font-size:15px;line-height:1.2;white-space:nowrap}
-#menu .modes small{display:block;font-size:11px;line-height:1.25}
+:is(#menu,#hall) .modes button{position:relative;min-inline-size:0;padding:0 4px 7px;color:#fff;border:3px solid #fff6d8;border-radius:18px;box-shadow:0 0 0 2px #4a2408,0 5px 0 2px #4a2408;text-shadow:0 2px 0 rgba(50,15,40,.65);transition:transform .15s,filter .15s;filter:saturate(.8) brightness(.93)}
+:is(#menu,#hall) #mPvp{background:linear-gradient(180deg,#7fd0ff,#2f7fe6 60%,#1d5cc0)}
+:is(#menu,#hall) #mBoss{background:linear-gradient(180deg,#c99bff,#8a45dc 60%,#6428b0)}
+:is(#menu,#hall) #mRun{background:linear-gradient(180deg,#9df08a,#35b562 60%,#1b8a4c)}
+:is(#menu,#hall) .modes button.on{border-color:#ffd83d;filter:none;transform:translateY(-4px);box-shadow:0 0 0 2px #8a2f06,0 5px 0 2px #8a2f06,0 0 20px 4px rgba(255,226,90,.85)}
+:is(#menu,#hall) .modes button.on::after{content:"✓";position:absolute;inset-block-start:-10px;inset-inline-end:-6px;inline-size:26px;block-size:26px;border-radius:50%;border:2px solid #fff;background:#ff7a1e;color:#fff;font-size:15px;line-height:22px;text-align:center;text-shadow:none}
+:is(#menu,#hall) .modes i{font-style:normal;white-space:nowrap}
+:is(#menu,#hall) .modes canvas{inline-size:80px}
+:is(#menu,#hall) .modes b{font-size:15px;line-height:1.2;white-space:nowrap}
+:is(#menu,#hall) .modes small{display:block;font-size:11px;line-height:1.25}
 #menu .hModes label{display:none}
-#menu .diff{margin-block-start:12px}
-#menu .diff button{padding:5px}
+:is(#menu,#hall) .diff{margin-block-start:12px}
+:is(#menu,#hall) .diff button{padding:5px}
 .hGo{grid-area:go;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px;margin-block-start:6px}
 #menuHint{grid-column:1/-1;margin:0;padding:6px 12px;border-radius:14px;background:rgba(14,28,66,.82);color:#fff;font-weight:700}
 #menuHint:empty{display:none}
-#menu .hGo button{position:relative;overflow:hidden;min-block-size:62px;padding:4px 6px;border:3px solid #fff6d8;border-radius:22px;font-size:18px;font-weight:900;line-height:1.15;box-shadow:0 0 0 2px #154a80,0 6px 0 2px #154a80,inset 0 2px 0 rgba(255,255,255,.65)}
-#menu .hGo button small{display:block;font-size:11px;letter-spacing:1px}
-#menu .hGo button.primary{font-size:25px;letter-spacing:2px;box-shadow:0 0 0 2px #8a2f06,0 6px 0 2px #8a2f06,0 0 22px rgba(255,190,60,.8),inset 0 2px 0 rgba(255,255,255,.7);animation:hPulse 1.8s ease-in-out infinite}
-#menu .hGo button.primary::after{content:"";position:absolute;inset-block:-20%;inset-inline-start:-40%;inline-size:24%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:hShine 3.2s ease-in-out infinite}
+:is(#menu,#hall) .hGo button{position:relative;overflow:hidden;min-block-size:62px;padding:4px 6px;border:3px solid #fff6d8;border-radius:22px;font-size:18px;font-weight:900;line-height:1.15;box-shadow:0 0 0 2px #154a80,0 6px 0 2px #154a80,inset 0 2px 0 rgba(255,255,255,.65)}
+:is(#menu,#hall) .hGo button small{display:block;font-size:11px;letter-spacing:1px}
+:is(#menu,#hall) .hGo button.primary{font-size:25px;letter-spacing:2px;box-shadow:0 0 0 2px #8a2f06,0 6px 0 2px #8a2f06,0 0 22px rgba(255,190,60,.8),inset 0 2px 0 rgba(255,255,255,.7);animation:hPulse 1.8s ease-in-out infinite}
+:is(#menu,#hall) .hGo button.primary::after{content:"";position:absolute;inset-block:-20%;inset-inline-start:-40%;inline-size:24%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:hShine 3.2s ease-in-out infinite}
 #menu.invited{grid-template-areas:"top top" "dock stage" "go go" "go go"}
 #menu.invited .hModes{display:none}
 #menu.invited #hJoin{order:2}
@@ -421,9 +418,9 @@ body:not(.ingame) #menu #name{padding:0 18px 0 0;margin:0;border:0;border-radius
 .hSheet{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:16px;background:rgba(6,16,44,.6)}
 .hBox{position:relative;display:flex;flex-direction:column;inline-size:min(100%,560px);max-block-size:100%;color:var(--text);border:4px solid #b8692a;border-radius:26px;background:linear-gradient(180deg,#fffaf0,#ffefc8);box-shadow:inset 0 0 0 3px #ffd98a,0 8px 0 #7a4216,0 20px 40px rgba(0,0,0,.45);animation:hPop .26s cubic-bezier(.3,1.5,.5,1)}
 .hBox h2{flex:none;margin:0;padding:10px 60px;border-radius:20px 20px 0 0;background:linear-gradient(180deg,#ffb347,#f4710c);color:#fff!important;font-size:21px;letter-spacing:2px;text-shadow:0 2px 0 #9a3408}
-#menu #hClose{position:absolute;inset-block-start:4px;inset-inline-end:8px;inline-size:40px;block-size:40px;padding:0;border:3px solid #fff;border-radius:50%;background:linear-gradient(180deg,#ff8a8a,#d8263c);box-shadow:0 0 0 2px #7a1020;font-size:18px;line-height:1}
+:is(#menu,#hall) .hX{position:absolute;inset-block-start:4px;inset-inline-end:8px;inline-size:40px;block-size:40px;padding:0;border:3px solid #fff;border-radius:50%;background:linear-gradient(180deg,#ff8a8a,#d8263c);box-shadow:0 0 0 2px #7a1020;font-size:18px;line-height:1}
 .hBody{overflow:auto;padding:12px 14px 16px;overscroll-behavior:contain}
-.hBody #rideBox label{display:none}
+.hBody #rideBox label,.hBody #modeBox label{display:none}
 .hBody .legend{margin:0}.hBody .legend li{margin-block-end:6px}
 #menu .hBody #joinBtn{margin-block-start:10px;padding:14px}
 body:not(.ingame) #menu #code{font-size:28px;letter-spacing:8px;text-transform:uppercase}
@@ -436,32 +433,71 @@ body:not(.ingame) #menu #code{font-size:28px;letter-spacing:8px;text-transform:u
   .hLogo{order:0;inline-size:auto;flex:none}
   .hLogo b{font-size:clamp(34px,9vh,78px)}
   .hModes{align-self:center}
-  #menu .modes{grid-template-columns:1fr;gap:clamp(9px,2vh,18px)}
-  #menu .modes button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;align-items:center;column-gap:10px;padding:2px 12px 2px 8px;text-align:start}
-  #menu .modes canvas{grid-row:1/3;block-size:clamp(46px,13vh,112px);inline-size:auto}
-  #menu .modes b{align-self:end;font-size:clamp(16px,2.9vh,25px)}
-  #menu .modes small{align-self:start;font-size:clamp(11px,1.7vh,14px)}
-  #menu .modes button.on{transform:translateX(-8px)}
-  #menu .hGo button{min-block-size:clamp(50px,10vh,84px)}
-  #menu .hGo button.primary{font-size:clamp(22px,4vh,34px)}
+  :is(#menu,#hall) .modes{grid-template-columns:1fr;gap:clamp(9px,2vh,18px)}
+  :is(#menu,#hall) .modes button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;align-items:center;column-gap:10px;padding:2px 12px 2px 8px;text-align:start}
+  :is(#menu,#hall) .modes canvas{grid-row:1/3;block-size:clamp(46px,13vh,112px);inline-size:auto}
+  :is(#menu,#hall) .modes b{align-self:end;font-size:clamp(16px,2.9vh,25px)}
+  :is(#menu,#hall) .modes small{align-self:start;font-size:clamp(11px,1.7vh,14px)}
+  :is(#menu,#hall) .modes button.on{transform:translateX(-8px)}
+  :is(#menu,#hall) .hGo button{min-block-size:clamp(50px,10vh,84px)}
+  :is(#menu,#hall) .hGo button.primary{font-size:clamp(22px,4vh,34px)}
 }
 @media (orientation:landscape) and (max-height:480px){
   #menu{row-gap:4px;padding-block:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-bottom))}
   .hLogo b{-webkit-text-stroke-width:7px;text-shadow:0 4px 0 #6b1c06}
   .hLogo span{display:none}
   #menu #hAva{inline-size:50px;block-size:50px}#hAva canvas{inline-size:50px!important}
-  #menu .hRound{inline-size:40px;block-size:40px}
+  :is(#menu,#hall) .hRound{inline-size:40px;block-size:40px}
   .hDock{gap:9px}#menu .hDock button{block-size:60px}
   .hDock canvas{block-size:40px!important}
-  #menu .diff{margin-block-start:8px}#menu .diff button{padding:2px;font-size:13px}
-  .hSheet{padding:8px}.hBox{inline-size:min(100%,680px)}.hBox h2{padding-block:6px}#menu #hClose{inset-block-start:1px;inline-size:36px;block-size:36px}
+  :is(#menu,#hall) .diff{margin-block-start:8px}:is(#menu,#hall) .diff button{padding:2px;font-size:13px}
+  .hSheet{padding:8px}.hBox{inline-size:min(100%,680px)}.hBox h2{padding-block:6px}:is(#menu,#hall) .hX{inset-block-start:1px;inline-size:36px;block-size:36px}
 }
-@media (max-width:359px){#menu .modes small{display:none}.hName{inline-size:128px}}
-@media (orientation:portrait) and (max-height:680px){.hLogo b{font-size:42px;-webkit-text-stroke-width:8px;text-shadow:0 4px 0 #6b1c06}.hLogo span{display:none}.hDock{gap:9px}#menu .hDock button{block-size:58px}.hDock canvas{block-size:38px!important}.hDock svg{inline-size:32px;block-size:32px}#menu .diff{margin-block-start:9px}#menu .hGo button{min-block-size:54px}}
+@media (max-width:359px){:is(#menu,#hall) .modes small{display:none}.hName{inline-size:128px}}
+@media (orientation:portrait) and (max-height:680px){.hLogo b{font-size:42px;-webkit-text-stroke-width:8px;text-shadow:0 4px 0 #6b1c06}.hLogo span{display:none}.hDock{gap:9px}#menu .hDock button{block-size:58px}.hDock canvas{block-size:38px!important}.hDock svg{inline-size:32px;block-size:32px}:is(#menu,#hall) .diff{margin-block-start:9px}:is(#menu,#hall) .hGo button{min-block-size:54px}}
 @keyframes hBob{50%{transform:translateY(-5px)}}
 @keyframes hPulse{50%{transform:scale(1.03)}}
 @keyframes hShine{0%,45%{inset-inline-start:-40%}80%,100%{inset-inline-start:130%}}
 @keyframes hPop{from{transform:scale(.8);opacity:0}}
+/* ===== waiting hall ===== */
+#hall{position:fixed;inset:0;z-index:3;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;color:#fff;text-align:center;
+  padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+#hallCv{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1}
+.lTop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.lTitle{display:flex;align-items:baseline;gap:10px;margin-inline-end:auto;font-weight:900}
+.lTitle b{font-size:clamp(26px,5vh,40px);line-height:1.15;letter-spacing:3px;color:#ffe14d;-webkit-text-stroke:7px #a8320e;paint-order:stroke fill;text-shadow:0 4px 0 #6b1c06}
+.lTitle span{font-size:19px;text-shadow:0 2px 0 #14306a,0 0 5px #14306a}
+#hall .lPill{inline-size:auto;min-block-size:44px;padding:3px 14px;color:#fff;font-size:15px;font-weight:900;border:2px solid #e8b04a;border-radius:22px;background:linear-gradient(180deg,rgba(38,78,142,.95),rgba(14,28,66,.95));box-shadow:0 0 0 2px #4a2408,inset 0 2px 0 rgba(255,255,255,.3);text-shadow:0 2px 0 #0c2048}
+#hall .lPill:disabled{opacity:1;cursor:default}
+#hall .lPill:not(:disabled):hover{filter:brightness(1.15)}
+#lCode b{margin-inline:6px;font-size:21px;letter-spacing:3px;color:#ffe95c}
+#lCode i{font-style:normal;padding:2px 9px;border-radius:12px;background:#ff8a1e;text-shadow:0 1px 0 #9a3408}
+#lSlots{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:center;min-block-size:0;overflow:hidden}
+#lSlots li{position:relative;min-inline-size:0}
+.sTag{position:absolute;inset-inline:0;inset-block-end:2px;margin:auto;inline-size:min(100%,190px);box-sizing:border-box;padding:3px 8px 4px;border:2px solid #e8b04a;border-radius:15px;background:rgba(14,28,66,.88);box-shadow:0 0 0 2px #4a2408;font-size:15px;font-weight:900;line-height:1.25}
+.sTag b,.sTag small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sTag small{font-size:11px;color:#cfe0ff}
+.me .sTag{background:rgba(176,74,10,.94)}.me .sTag small{color:#ffe9b8}
+.sBad{position:absolute;inset-inline-start:50%;inset-block-end:calc(64px + var(--sh,120px));transform:translateX(-50%);padding:1px 12px 2px;border:2px solid #fff;border-radius:14px;background:#5b6784;box-shadow:0 2px 0 rgba(20,20,50,.6);font-size:13px;font-weight:900;white-space:nowrap}
+.ready .sBad{background:#189a3c;animation:hPop2 .3s cubic-bezier(.3,1.6,.5,1)}
+.host .sBad{background:#e07a00}
+.off .sBad{background:#c8203a}
+body:not(.ingame) #hall .sKick{position:absolute;inset-inline-end:max(0px,calc(50% - 95px));inset-block-end:42px;inline-size:34px;block-size:34px;padding:0;border:2px solid #fff;border-radius:50%;background:#e8455f;box-shadow:0 0 0 2px #7a1020;font-size:15px;line-height:1}
+body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2px;margin:auto;inline-size:min(100%,190px);block-size:calc(60px + var(--sh,120px)*.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:3px dashed rgba(255,255,255,.85);border-radius:24px;background:rgba(20,50,100,.38);box-shadow:none;font-size:14px;font-weight:900;text-shadow:0 1px 3px #0c2048}
+#hall .sAdd:hover{background:rgba(20,50,100,.55)}
+.sAdd b{font-size:32px;line-height:1}
+.lGo{grid-area:auto;display:flex;align-items:center;justify-content:center;gap:14px}
+#hall .lGo button{inline-size:auto;min-inline-size:min(46vw,340px)}body:has(#hall:not(.hidden)) #toast{inset-block-end:calc(112px + env(safe-area-inset-bottom))}
+#hall #lHint{margin:0;color:#fff;padding:7px 14px;border-radius:14px;background:rgba(14,28,66,.82);font-size:14px;font-weight:700}
+#hall .hGo.lGo button:disabled{animation:none;filter:grayscale(.75);opacity:.85;cursor:not-allowed}
+#hall .hGo.lGo button:disabled::after{display:none}
+#hall .hX{position:absolute}
+#lInvite{text-align:center}
+#lInvite .qr{inline-size:min(56vw,42vh,240px)}
+@keyframes hPop2{from{transform:translateX(-50%) scale(.4)}}
+@media (max-width:560px){.lTop #lCode{flex:1 1 auto}.lTop #lMode{flex:1 1 auto}.lGo{flex-direction:column;align-items:stretch;gap:8px}#hall #lHint{font-size:13px;padding:6px 10px}}
+@media (orientation:landscape) and (max-height:480px){#hall{gap:4px}#hall .lPill{min-block-size:40px;padding-inline:10px;font-size:13px}#lCode b{font-size:17px}#hall .hGo.lGo button{min-block-size:46px;font-size:20px}#hall .lGo button small{display:none}}
+@media (prefers-reduced-motion:reduce){#hall *,#hall *::after{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#menu *,#menu *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -501,7 +537,7 @@ body:not(.ingame) #menu #code{font-size:28px;letter-spacing:8px;text-transform:u
       <button id="hostBtn" class="primary">开房间<small>HOST A NEW GAME</small></button>
     </div>
     <div id="hSheet" class="hSheet hidden"><div class="hBox" role="dialog" aria-modal="true" aria-labelledby="hTitle">
-      <h2 id="hTitle"></h2><button type="button" id="hClose" aria-label="关闭 Close">✕</button>
+      <h2 id="hTitle"></h2><button type="button" id="hClose" class="hX" aria-label="关闭 Close">✕</button>
       <div class="hBody">
         <div data-sheet="char"><div id="charPick" class="chars"></div></div>
         <div data-sheet="ride"><div id="rideBox"><label>选座驾 Pick your ride</label><div id="ridePick" class="chars rides"></div></div></div>
@@ -523,27 +559,34 @@ body:not(.ingame) #menu #code{font-size:28px;letter-spacing:8px;text-transform:u
 
   <section id="connecting" class="panel hidden"><h2 id="connText">Connecting…</h2><p>This usually takes a few seconds.</p></section>
 
-  <section id="lobby" class="panel hidden">
-    <h2>扫码加入 Scan to join</h2>
-    <img id="qrImg" class="qr" alt="QR code to join this game">
-    <div class="code" id="roomCode">-----</div>
-    <div class="link" id="joinLink"></div>
-    <p id="fileWarn" class="warn hidden">You opened this file from your computer, so phones cannot use this QR code. Publish it to GitHub Pages first (see README).</p>
-    <button id="copyBtn" class="small">Copy invite link</button>
-    <h2 id="lobbyCount" style="margin-block-start:12px">玩家 Players</h2>
-    <p class="help">Tap ✕ to remove a player who left (🔴 离线 offline).</p>
-    <ol class="plist" id="lobbyList"></ol>
-    <div id="lobbyMode"></div>
-    <button id="startBtn" class="primary" disabled>开战! Start battle</button>
-    <p class="help" id="startHint"></p>
-  </section>
-
-  <section id="wait" class="panel hidden">
-    <h2>已加入! You're in 🎉</h2>
-    <p>Waiting for the host to start the battle…</p>
-    <div id="waitMode" class="waitmode"></div>
-    <div id="waitRide"></div>
-    <ol class="plist" id="waitList"></ol>
+  <section id="hall" class="hidden" aria-label="等候厅 Waiting hall">
+    <canvas id="hallCv" aria-hidden="true"></canvas>
+    <header class="lTop">
+      <button type="button" id="lBack" class="hRound" aria-label="离开房间 Leave the room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.500 11.500H5V21h5v-6h4v6h5v-9.500h2.500z"/></svg></button>
+      <div class="lTitle"><b>等候厅</b><span id="lCount"></span></div>
+      <button type="button" id="lCode" class="lPill">房间号<b id="roomCode">-----</b><i>邀请</i></button>
+      <button type="button" id="lMode" class="lPill"></button>
+      <button type="button" id="lRide" class="lPill">换座驾</button>
+    </header>
+    <ol id="lSlots"></ol>
+    <footer class="hGo lGo">
+      <p id="lHint" aria-live="polite"></p>
+      <button type="button" id="startBtn" class="primary hidden" disabled></button>
+      <button type="button" id="readyBtn" class="primary hidden"></button>
+    </footer>
+    <div id="lSheet" class="hSheet hidden"><div class="hBox" role="dialog" aria-modal="true" aria-labelledby="lsTitle">
+      <h2 id="lsTitle"></h2><button type="button" id="lsClose" class="hX" aria-label="关闭 Close">✕</button>
+      <div class="hBody">
+        <div data-sheet="invite" id="lInvite">
+          <img id="qrImg" class="qr" alt="QR code to join this game">
+          <div class="link" id="joinLink"></div>
+          <p id="fileWarn" class="warn hidden">You opened this file from your computer, so phones cannot use this QR code. Publish it to GitHub Pages first (see README).</p>
+          <button id="copyBtn" class="primary">复制邀请链接 Copy link</button>
+        </div>
+        <div data-sheet="mode"></div>
+        <div data-sheet="ride"></div>
+      </div>
+    </div></div>
   </section>
 
   <section id="game" class="hidden">
@@ -1179,7 +1222,7 @@ try { if (['boss', 'run'].includes(localStorage.getItem('ddt_mode'))) gMode = lo
 const minP = () => gMode === 'pvp' ? MINP : 1;
 
 // ---------- UI helpers ----------
-const PANELS = ['menu', 'connecting', 'lobby', 'wait', 'game', 'run', 'final', 'error'];
+const PANELS = ['menu', 'connecting', 'hall', 'game', 'run', 'final', 'error'];
 function show(id) {
   const play = id === 'game' || id === 'run';
   PANELS.forEach(p => $(p).classList.toggle('hidden', p !== id));
@@ -1187,7 +1230,7 @@ function show(id) {
   $('finalHome').classList.toggle('hidden', id !== 'final');
   $('titleBox').classList.toggle('hidden', play);
   $('wrap').classList.toggle('wide', play);
-  if (document.body) { document.body.classList.toggle('ingame', play); document.body.classList.toggle('home', id === 'menu'); }
+  if (document.body) { document.body.classList.toggle('ingame', play); document.body.classList.toggle('home', id === 'menu' || id === 'hall'); }
   checkRotate();
 }
 // ---- phone landscape / full screen ----
@@ -1267,23 +1310,28 @@ function heroText() {
   $('hAva').replaceChildren(avatar(myChar, col, 72, 80)); $('hChar').firstElementChild.replaceChildren(avatar(myChar, col, 72, 80));
 }
 // ---- home screen: a live scene behind the buttons, with the chosen character on stage ----
-const homeTheme = () => THEMES[$('mapSel').value] ? $('mapSel').value : gMode === 'boss' ? 'canyon' : gMode === 'run' ? 'beach' : 'hills';
+const modeTheme = (map, m) => THEMES[map] ? map : m === 'boss' ? 'canyon' : m === 'run' ? 'beach' : 'hills', homeTheme = () => modeTheme($('mapSel').value, gMode);
+// sky, slow light rays and clouds; gy = ground line, (cx, cy) = where the rays start
+function sceneBack(c, w, h, gy, th, t, cx, cy) {
+  const bg = buildBg(th);
+  // backdrop: covers the screen, its horizon sits on the ground line, and it sways slowly
+  const bs = Math.max((w + 60) / bg.width, h / bg.height, gy / (bg.height * 0.86)), bw = bg.width * bs, bh = bg.height * bs;
+  c.drawImage(bg, (w - bw) / 2 + Math.sin(t / 9) * 28, Math.min(0, Math.max(h - bh, gy - bh * 0.86)), bw, bh);
+  c.save(); c.translate(cx, cy); c.rotate(t / 9); c.globalAlpha = 0.16; c.fillStyle = '#fff'; const ray = Math.max(w, h);
+  for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-ray * 0.09, -ray); c.lineTo(ray * 0.09, -ray); c.fill(); } c.restore();
+  if (th !== 'space') for (let i = 0; i < 4; i++) { const sz = 22 + i * 7, span = w + sz * 6; cloudShape(c, (i * 0.27 * span + t * (7 + i * 4)) % span - sz * 3, h * (0.13 + (i * 37 % 23) / 100), sz, 'rgba(255,255,255,.8)'); }
+}
 let homeTh = '', homeFade = 0, homeKey = '';
 function drawHome(ts) {
   const v = $('heroCv'), w = v.clientWidth, h = v.clientHeight; if (!w || !h) return;
   const dpr = Math.min(w * h > 1.2e6 ? 1.5 : 2, window.devicePixelRatio || 1), pw = Math.round(w * dpr), ph = Math.round(h * dpr); if (v.width !== pw || v.height !== ph) { v.width = pw; v.height = ph; }
-  const c = v.getContext('2d'), col = COLORS[myChar % COLORS.length], th = homeTheme(), P = THEMES[th], bg = buildBg(th), t = ts / 1000;
+  const c = v.getContext('2d'), col = COLORS[myChar % COLORS.length], th = homeTheme(), P = THEMES[th], t = ts / 1000;
   if (th !== homeTh) { if (homeTh) homeFade = ts; homeTh = th; }
   const R = $('hStage').getBoundingClientRect(), H = Math.max(60, Math.min((R.height - 40) * 0.8, R.width * 0.62, 460)), cx = R.left + R.width / 2, gy = R.bottom - 40, k = H / 80, gk = Math.max(1, H / 190);
   const key = Math.round(H) + '|' + Math.round(R.width) + gMode;
   if (key !== homeKey) { homeKey = key; const st = $('hStage').style; st.setProperty('--hh', H + 'px'); st.setProperty('--ax', Math.min(H * 0.62 + 20, R.width / 2 - 26) + 'px'); }
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  // backdrop: covers the screen, its horizon sits on the ground line, and it sways slowly
-  const bs = Math.max((w + 60) / bg.width, h / bg.height, gy / (bg.height * 0.86)), bw = bg.width * bs, bh = bg.height * bs;
-  c.drawImage(bg, (w - bw) / 2 + Math.sin(t / 9) * 28, Math.min(0, Math.max(h - bh, gy - bh * 0.86)), bw, bh);
-  c.save(); c.translate(cx, gy - H * 0.5); c.rotate(t / 9); c.globalAlpha = 0.16; c.fillStyle = '#fff'; const ray = Math.max(w, h);
-  for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-ray * 0.09, -ray); c.lineTo(ray * 0.09, -ray); c.fill(); } c.restore();
-  if (th !== 'space') for (let i = 0; i < 4; i++) { const sz = 22 + i * 7, span = w + sz * 6; cloudShape(c, (i * 0.27 * span + t * (7 + i * 4)) % span - sz * 3, h * (0.13 + (i * 37 % 23) / 100), sz, 'rgba(255,255,255,.8)'); }
+  sceneBack(c, w, h, gy, th, t, cx, gy - H * 0.5);
   if (gMode === 'boss') {
     const bk = Math.min(H * 1.25 / 215, R.width / 400); drawGlow(c, cx + H * 0.3, gy - H * 0.65, H * 1.1, '#ff7a30');
     c.save(); c.translate(cx + H * 0.3, gy - H * 0.05); c.scale(bk, bk); drawBossArt(c, { t: ts, ex: 'n', rage: false, lift: 0.5 + 0.3 * Math.sin(t * 1.6) }); c.restore();
@@ -1333,7 +1381,7 @@ $('hClose').onclick = closeSheet;
 $('hSheet').onclick = e => { if (e.target === $('hSheet')) closeSheet(); };
 $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('hSheet').classList.contains('hidden')) closeSheet(); });
-// ---- mode picker: one element, shown in the menu and moved into the host's lobby ----
+// ---- mode picker: one element, shown in the menu and moved into the waiting hall ----
 function renderMode() {
   $('mPvp').classList.toggle('on', gMode === 'pvp'); $('mBoss').classList.toggle('on', gMode === 'boss'); $('mRun').classList.toggle('on', gMode === 'run');
   $('turnBox').classList.toggle('hidden', gMode === 'run'); $('windBox').classList.toggle('hidden', gMode === 'run');
@@ -1359,7 +1407,7 @@ $('joinBtn').onclick = () => { const c = $('code').value.toUpperCase().replace(/
 $('hostBtn').onclick = () => { if (libsOk()) hostGame(); };
 function goHome() { dead = true; try { if (peer) peer.destroy(); } catch (_) {} location.href = location.href.split(/[?#]/)[0]; }
 $('homeBtn').onclick = goHome;
-$('finalHome').onclick = () => {
+$('finalHome').onclick = $('lBack').onclick = () => {
   if (role === 'host' && players.size > 1) modal([el('h2', null, '返回主页? Back to start?'), el('p', null, '你是主持人, 离开后房间会关闭, 其他玩家也会断线。You are the host: leaving closes the room for everyone.')], '返回主页 Leave', goHome, '取消 Cancel');
   else goHome();
 };
@@ -1815,7 +1863,7 @@ function onMsg(d) {
     case 'welcome': myId = d.id; break;
     case 'full': showError('这个房间已经满了 This room is full.'); break;
     case 'kicked': showError('你被主持人移出房间了。You were removed from the room by the host. Scan the QR code again to rejoin.'); break;
-    case 'lobby': RUN = null; S = null; anim = null; TK.clear(); terr = null; show('wait'); renderLobbyList($('waitList'), d.list, null, null, d.mode === 'run'); if ($('rideBox').parentNode !== $('waitRide')) $('waitRide').append($('rideBox')); $('rideBox').classList.toggle('hidden', d.mode !== 'run'); $('waitMode').textContent = d.mode === 'boss' ? '👹 合作打 Boss · ' + (DIFF[d.diff] || DIFF.normal).zh : d.mode === 'run' ? '🏃 天天酷跑 Endless run' : '⚔️ 个人大乱斗 Free-for-all'; break;
+    case 'lobby': RUN = null; S = null; anim = null; TK.clear(); terr = null; renderHall(d); break;
     case 'init':
       theme = d.theme;
       if (role !== 'host') { makeTerrain(d.seed, d.theme, d.boss); (d.craters || []).forEach(c => carveMask(c[0], c[1], c[2])); }
@@ -1933,6 +1981,7 @@ function frame(ts) {
   const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000 || 0.016)); lastTs = ts;
   if (charging) updPow();
   if (!$('menu').classList.contains('hidden')) { drawHome(ts); return; }
+  if (!$('hall').classList.contains('hidden')) { drawHall(ts); return; }
   if (runOpen()) { runFrame(ts); return; }
   if (!terr || $('game').classList.contains('hidden')) return;
   const r = cvSize(), dpr = Math.min(2, typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1);
@@ -2265,11 +2314,11 @@ function renderFinal(rank, d) {
   $('againBtn').classList.toggle('hidden', role !== 'host'); $('finalWait').classList.toggle('hidden', role === 'host');
   if (co ? d.win : rank[0] && rank[0].id === myId) { SFX.heal(); }
 }
-function renderLobbyList(ul, list, onKick, offline, run) {
+function renderLobbyList(ul, list, onKick, offline) {
   ul.textContent = '';
   list.forEach((p, i) => {
     const li = el('li');
-    li.append(el('span', 'num', i + 1), avatar(p.ch | 0, COLORS[(p.ch | 0) % COLORS.length], 30, 33), el('span', 'nm', p.name + (p.id === myId ? ' (你 you)' : '') + (p.id === 'host' ? ' ⭐' : '') + (p.spec ? ' 👀' : '') + (run ? ' ' + RIDES[rideOf(p.rd)].i : '')));
+    li.append(el('span', 'num', i + 1), avatar(p.ch | 0, COLORS[(p.ch | 0) % COLORS.length], 30, 33), el('span', 'nm', p.name + (p.id === myId ? ' (你 you)' : '') + (p.id === 'host' ? ' ⭐' : '') + (p.spec ? ' 👀' : '')));
     if (offline && offline(p.id)) li.append(el('span', 'off', '🔴 离线'));
     if (onKick && p.id !== 'host') { const k = el('button', 'kick', '✕'); k.setAttribute('aria-label', 'remove player'); k.onclick = e => { e.stopPropagation(); onKick(p); }; li.append(k); }
     ul.append(li);
@@ -2686,6 +2735,84 @@ $('rMute').onclick = () => { $('muteBtn').click(); $('rMute').blur(); }; $('rFs'
 }
 buildRide();
 
+// ================= WAITING HALL (host and guests see the same room; everyone's character stands on a slot) =================
+let HALL = null, hallKey = '';
+const hallT = new Map(); // id -> {t: arrival time, r: ready, hop: last hop}
+const MODE_TX = { pvp: '⚔️ 个人大乱斗', boss: '👹 合作打 Boss', run: '🏃 天天酷跑' };
+function renderHall(d) {
+  const first = $('hall').classList.contains('hidden'), host = role === 'host', now = performance.now(), list = d.list, need = d.mode === 'pvp' ? MINP : 1;
+  HALL = d;
+  if (first) { hallT.clear(); hallKey = ''; closeHall(); show('hall'); }
+  for (const id of [...hallT.keys()]) if (!list.some(p => p.id === id)) hallT.delete(id);
+  list.forEach(p => {
+    const h = hallT.get(p.id);
+    if (!h) { hallT.set(p.id, { t: now, r: p.rdy, hop: 0 }); if (!first) SFX.jump(); }
+    else if (h.r !== p.rdy) { h.r = p.rdy; if (p.rdy) { h.hop = now; SFX.jump(); } }
+  });
+  const ul = $('lSlots'); ul.textContent = '';
+  for (let i = 0; i < (list.length > 4 ? MAXP : 4); i++) {
+    const p = list[i], li = el('li');
+    if (!p) { const b = el('button', 'sAdd'); b.type = 'button'; b.append(el('b', null, '＋'), el('span', null, '等待加入')); b.onclick = () => openHall('invite'); li.append(b); ul.append(li); continue; }
+    const isHost = p.id === 'host', me = p.id === myId, tag = el('div', 'sTag');
+    li.className = (isHost ? 'host' : p.off ? 'off' : p.rdy ? 'ready' : '') + (me ? ' me' : '');
+    tag.append(el('b', null, p.name), el('small', null, (me ? '你 · ' : '') + CHARS[p.ch % CHARS.length].n + (d.mode === 'run' ? ' · ' + RIDES[rideOf(p.rd)].i : '')));
+    li.append(el('span', 'sBad', isHost ? '👑 房主' : p.off ? '离线' : p.rdy ? '✔ 已准备' : '未准备'), tag);
+    if (host && !isHost) { const k = el('button', 'sKick', '✕'); k.type = 'button'; k.setAttribute('aria-label', '移除 Remove ' + p.name); k.onclick = () => kickAsk(p); li.append(k); }
+    ul.append(li);
+  }
+  const guests = list.filter(p => p.id !== 'host'), rdy = guests.filter(p => p.rdy).length, all = rdy === guests.length, mine = list.find(p => p.id === myId), s = $('startBtn'), r = $('readyBtn');
+  $('lCount').textContent = list.length + ' / ' + MAXP;
+  $('lMode').textContent = MODE_TX[d.mode] + (d.mode === 'boss' ? ' · ' + (DIFF[d.diff] || DIFF.normal).zh.split(' ')[0] : '') + (host ? ' ▾' : ''); $('lMode').disabled = !host;
+  $('lRide').classList.toggle('hidden', d.mode !== 'run'); $('rideBox').classList.toggle('hidden', d.mode !== 'run');
+  if (d.mode !== 'run' && hallSheet === 'ride') closeHall();
+  s.classList.toggle('hidden', !host); r.classList.toggle('hidden', host || !mine);
+  s.disabled = list.length < need || !all;
+  s.replaceChildren(d.mode === 'run' ? '开跑' : d.mode === 'boss' ? '讨伐 Boss' : '开始游戏', el('small', null, 'START'));
+  if (mine) { r.classList.toggle('primary', !mine.rdy); r.setAttribute('aria-pressed', !!mine.rdy); r.replaceChildren(mine.rdy ? '取消准备' : '准备', el('small', null, mine.rdy ? 'CANCEL' : 'READY')); }
+  const hint = host ? (list.length < need ? '至少要 ' + need + ' 位玩家, 点「邀请」叫朋友来' : !all ? '等玩家准备: ' + rdy + ' / ' + guests.length : guests.length ? '全员准备好了, 可以开始!' : '一个人也能玩, 或点「邀请」叫朋友来')
+    : mine && mine.rdy ? (all ? '全员准备好了, 等房主开始' : '等其他玩家准备: ' + rdy + ' / ' + guests.length) : '点「准备」, 全员准备好才能开始';
+  if ($('lHint').textContent !== hint) $('lHint').textContent = hint;
+}
+function drawHall(ts) {
+  const v = $('hallCv'), w = v.clientWidth, h = v.clientHeight; if (!w || !h || !HALL) return;
+  const dpr = Math.min(w * h > 1.2e6 ? 1.5 : 2, window.devicePixelRatio || 1), pw = Math.round(w * dpr), ph = Math.round(h * dpr); if (v.width !== pw || v.height !== ph) { v.width = pw; v.height = ph; }
+  const c = v.getContext('2d'), ul = $('lSlots'), n = ul.children.length, uw = ul.clientWidth, uh = ul.clientHeight, key = [uw, uh, n].join();
+  if (key !== hallKey) { // pick the rows x columns that give the biggest characters
+    hallKey = key; let best = { H: -1 };
+    for (const cols of [8, 4, 2]) if (n % cols === 0) { const rows = n / cols, rh = (uh - 8 * (rows - 1)) / rows, H = Math.min(rh - 90, (uw - 8 * (cols - 1)) / cols * 0.96, 300); if (H > best.H) best = { H, cols }; }
+    const H = Math.max(24, best.H); ul.style.gridTemplateColumns = 'repeat(' + best.cols + ',minmax(0,1fr))'; ul.style.gridAutoRows = H + 90 + 'px'; ul.style.setProperty('--sh', H + 'px'); ul.dataset.h = H;
+  }
+  const H = +ul.dataset.h, k = H / 80, t = ts / 1000, th = modeTheme(HALL.map, HALL.mode), P = THEMES[th], gy = h * 0.88, gk = Math.max(1, h / 420);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); sceneBack(c, w, h, gy, th, t, w / 2, h * 0.45);
+  c.save(); c.translate(0, gy); c.scale(gk, gk); drawGround(c, -1e7, 1e7, 0, (h - gy) / gk + 10, P, 0, w / gk); c.restore();
+  HALL.list.forEach((p, i) => {
+    const li = ul.children[i], a = hallT.get(p.id); if (!li || !a) return;
+    const r = li.getBoundingClientRect(), id = p.ch % CHARS.length, col = COLORS[id % COLORS.length], e = Math.min(1, (ts - a.t) / 450), q = a.hop ? (ts - a.hop) / 420 : 1, hop = q >= 0 && q < 1 ? Math.sin(q * Math.PI) * H * 0.16 : 0, tt = ts + i * 700, blink = tt % 3300 < 130;
+    c.save(); c.translate(r.left + r.width / 2, r.bottom - 60); c.scale(k, k); if (p.off) c.globalAlpha = 0.5;
+    if (p.rdy || p.id === 'host') drawGlow(c, 0, -34, 46, p.rdy ? '#b6ff9a' : '#fff2b0');
+    drawGround(c, -34, 34, 0, 18, P, -34, 34);
+    c.translate(0, -hop / k - 90 * Math.pow(1 - Math.max(0, e), 3)); c.globalAlpha *= clamp(e * 3, 0, 1);
+    if (HALL.mode === 'run') { const rd = rideOf(p.rd); c.scale(0.92, 0.92); drawRunner(c, id, col, 0, rd === 0 ? t * 150 : rd === 5 ? t * 40 : 26, { rd, mood: 1, blink }); }
+    else drawChar(c, id, 26 + 8 * Math.sin(t + i), { outfit: col, t: tt, blink, hd: H * dpr > 190 ? 1 : 0 });
+    c.restore();
+  });
+}
+// ---- hall pop-ups: invite, mode (host), ride ----
+const HALL_SHEETS = { invite: '邀请朋友 Invite', mode: '换模式 Mode', ride: '选座驾 Ride' };
+let hallSheet = '', hallFrom = null;
+function openHall(n) {
+  hallSheet = n; hallFrom = document.activeElement; $('lsTitle').textContent = HALL_SHEETS[n]; document.querySelectorAll('#lSheet [data-sheet]').forEach(x => x.classList.toggle('hidden', x.dataset.sheet !== n));
+  $('lSheet').classList.remove('hidden'); $('lsClose').focus({ preventScroll: true });
+}
+function closeHall() { if (!hallSheet) return; hallSheet = ''; $('lSheet').classList.add('hidden'); if (hallFrom && hallFrom.isConnected) hallFrom.focus({ preventScroll: true }); hallFrom = null; }
+function setupHall() { // the pickers are the same elements the home screen uses
+  document.querySelector('#lSheet [data-sheet=mode]').append($('modeBox')); document.querySelector('#lSheet [data-sheet=ride]').append($('rideBox')); setupInvite();
+}
+$('lCode').onclick = () => openHall('invite'); $('lMode').onclick = () => openHall('mode'); $('lRide').onclick = () => openHall('ride'); $('lsClose').onclick = closeHall;
+$('lSheet').onclick = e => { if (e.target === $('lSheet')) closeHall(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHall(); });
+$('readyBtn').onclick = () => { const m = HALL && HALL.list.find(p => p.id === myId); if (m) send({ t: 'ready', v: m.rdy ? 0 : 1 }); };
+
 // ================= HOST =================
 const players = new Map();   // id -> {id,name,conn,seen,spec}
 const T = new Map();         // tanks (host simulation)
@@ -2697,7 +2824,7 @@ function hostGame() {
   peer.on('open', () => {
     myId = 'host';
     if (!players.has('host')) players.set('host', { id: 'host', name: getName(), ch: myChar, rd: myRide, conn: null, seen: Date.now() });
-    $('modeBox').append($('rideBox')); $('lobbyMode').append($('modeBox')); setupInvite(); show('lobby'); hostLobby();
+    setupHall(); hostLobby();
     setInterval(hostTick, 33);
   });
   peer.on('connection', conn => {
@@ -2723,16 +2850,12 @@ const isOffline = id => { const p = players.get(id); return !p || (id !== 'host'
 function sendTo(id, m) { if (id === 'host') { onMsg(m); return; } const p = players.get(id); if (p && p.conn && p.conn.open) { try { p.conn.send(m); } catch (_) {} } }
 function broadcast(m, except) { for (const id of [...players.keys()]) if (id !== except) sendTo(id, m); }
 function log(m) { broadcast({ t: 'log', m }); }
-function pubList() { return [...players.values()].map(p => ({ id: p.id, name: p.name, ch: p.ch | 0, rd: p.rd | 0, spec: !!p.spec, off: isOffline(p.id) })); }
+function pubList() { return [...players.values()].map(p => ({ id: p.id, name: p.name, ch: p.ch | 0, rd: p.rd | 0, spec: !!p.spec, rdy: !!p.rdy, off: isOffline(p.id) })); }
 let lobbyKey = '';
 function hostLobby(quiet) {
-  const list = pubList(), need = minP(), key = gMode + gDiff + list.map(p => p.id + p.name + p.off + p.rd).join('|');
+  const m = { t: 'lobby', list: pubList(), mode: gMode, diff: gDiff, map: $('mapSel').value }, key = JSON.stringify(m);
   if (quiet && key === lobbyKey) return; lobbyKey = key;
-  $('lobbyCount').textContent = '玩家 Players: ' + list.length + ' / ' + MAXP;
-  renderLobbyList($('lobbyList'), list, kickAsk, isOffline, gMode === 'run');
-  $('startBtn').disabled = list.length < need; $('startBtn').textContent = gMode === 'run' ? '🏃 开跑! Start run' : gMode === 'boss' ? '👹 讨伐 Boss! Fight the boss' : '⚔️ 开战! Start battle';
-  $('startHint').textContent = list.length < need ? '至少需要 ' + need + ' 位玩家 Need at least ' + need + ' players.' : gMode === 'run' ? '全部人同时起跑, 一个人也能玩! Solo works too.' : gMode === 'boss' ? '人越多 Boss 血越厚, 一个人也能挑战! Solo works too.' : '人到齐就开战! Tap Start when everyone is in.';
-  broadcast({ t: 'lobby', list, mode: gMode, diff: gDiff }, 'host');
+  renderHall(m); broadcast(m, 'host');
 }
 function onHostData(conn, d) {
   if (!d || typeof d !== 'object') return;
@@ -2786,7 +2909,7 @@ function spawnAt(i, n, lo, hi) {
   const x = Math.round(base), g = groundAt(x); return { x, y: g == null ? H / 2 : g };
 }
 function startGame() {
-  const ids = [...players.keys()]; if (ids.length < minP()) return;
+  const ids = [...players.keys()]; if (ids.length < minP() || [...players.values()].some(p => p.id !== 'host' && !p.rdy)) return;
   if (gMode === 'run') { startRun(ids); return; }
   const boss = gMode === 'boss';
   const themes = THEME_KEYS, ms = $('mapSel').value;
@@ -2938,6 +3061,7 @@ function killTank(u, by, how) {
 }
 function hostIn(from, d) {
   if (d.t === 'rd') { const p = players.get(from), v = rideOf(d.v); if (p && p.rd !== v) { p.rd = v; if (G.ph === 'lobby') hostLobby(); } return; }
+  if (d.t === 'ready') { const p = players.get(from); if (p && from !== 'host' && G.ph === 'lobby' && !!p.rdy !== !!d.v) { p.rdy = !!d.v; hostLobby(); } return; }
   if (G.ph === 'lobby' || G.ph === 'over') return;
   if (G.mode === 'run') { runIn(from, d); return; }
   const t = T.get(from);
@@ -3106,8 +3230,8 @@ function runTick(now) {
 $('startBtn').onclick = startGame;
 $('againBtn').onclick = () => {
   clearTimeout(G.nt); G = { ph: 'lobby' }; T.clear(); S = null; TK.clear(); terr = null;
-  for (const p of players.values()) p.spec = false;
-  show('lobby'); lobbyKey = ''; hostLobby();
+  for (const p of players.values()) p.spec = p.rdy = false;
+  hostLobby();
 };
 
 // ================= CLIENT =================
@@ -3119,7 +3243,7 @@ function joinGame(code) {
   peer.on('open', () => {
     hostConn = peer.connect(PREFIX + code, { reliable: true });
     hostConn.on('open', () => {
-      clearTimeout(timeout); hostConn.send({ t: 'join', name: getName(), ch: myChar, rd: myRide }); show('wait');
+      clearTimeout(timeout); hostConn.send({ t: 'join', name: getName(), ch: myChar, rd: myRide }); setupHall();
       setInterval(() => { if (hostConn.open) { try { hostConn.send({ t: 'ping' }); } catch (_) {} } }, 3000);
     });
     hostConn.on('data', onMsg);
