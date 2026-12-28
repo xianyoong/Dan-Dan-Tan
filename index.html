@@ -492,6 +492,7 @@ body:not(.ingame) #final h2{margin:0;white-space:nowrap;font-size:clamp(25px,5.4
 #chLog b{color:#ffd76a;font-size:13px}#chLog .me b{color:#8fe3ff}
 #chLog time{margin-inline-start:6px;color:#a9b9da;font-size:11px}
 #chLog span{display:block}
+#hall #chOld{flex:none;margin:0;padding:8px 14px;color:#ffe08a;font-size:14px;font-weight:700;line-height:1.4}#hall #chForm :disabled{opacity:.6}
 #chForm{flex:none;display:flex;gap:6px;padding:8px}
 #hall #chIn{flex:1 1 0;min-inline-size:0;margin:0;padding:8px 12px;font-size:16px;text-align:start;color:#1d2a4d;background:#fff;border:2px solid #e8b04a;border-radius:14px}
 #chIn::placeholder{color:#66718f}
@@ -621,6 +622,7 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
     <aside id="lChat" aria-label="聊天 Chat">
       <h3>💬 聊天 Chat</h3><button type="button" id="chClose" class="hX" aria-label="关闭 Close">✕</button>
       <ol id="chLog" role="log" tabindex="0" aria-label="聊天记录 Chat history"></ol>
+      <p id="chOld" class="hidden">⚠️ 房主开的是旧版页面, 收不到聊天。请房主刷新页面, 再开一个新房间。</p>
       <form id="chForm"><input id="chIn" maxlength="80" autocomplete="off" enterkeyhint="send" placeholder="说点什么…" aria-label="输入消息 Message"><button type="submit" id="chSend">发送</button></form>
     </aside>
     <div id="lSheet" class="hSheet hidden"><div class="hBox" role="dialog" aria-modal="true" aria-labelledby="lsTitle">
@@ -1452,6 +1454,17 @@ if (roomParam) {
 }
 $('joinBtn').onclick = () => { const c = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length < 4) { $('code').focus(); return; } if (libsOk()) joinGame(c); };
 $('hostBtn').onclick = () => { if (libsOk()) hostGame(); };
+// GitHub Pages lets browsers reuse an old copy for 10 minutes, and old and new pages cannot chat with each other: fetch the newest one while still on the home screen
+async function freshen() {
+  if (!location.protocol.startsWith('http') || role) return;
+  try {
+    const r = await fetch(location.href.split('#')[0], { cache: 'no-cache' }), lm = r.headers.get('last-modified'); await r.text();
+    if (!r.ok || !lm || Date.parse(lm) - Date.parse(document.lastModified) < 1500 || role) return;
+    if (sessionStorage.getItem('ddt_fresh') === lm) return; sessionStorage.setItem('ddt_fresh', lm); // never reload twice for the same version
+    location.reload();
+  } catch (_) {}
+}
+freshen(); document.addEventListener('visibilitychange', () => { if (!document.hidden) freshen(); });
 function goHome() { dead = true; try { if (peer) peer.destroy(); } catch (_) {} location.href = location.href.split(/[?#]/)[0]; }
 $('homeBtn').onclick = goHome;
 $('finalHome').onclick = $('lBack').onclick = () => {
@@ -2878,12 +2891,12 @@ function renderHall(d) {
     if (!p) { const b = el('button', 'sAdd'); b.type = 'button'; b.append(el('b', null, '＋'), el('span', null, '等待加入')); b.onclick = () => openHall('invite'); li.append(b); ul.append(li); continue; }
     const isHost = p.id === 'host', me = p.id === myId, tag = el('div', 'sTag');
     li.className = (isHost ? 'host' : p.off ? 'off' : p.rdy ? 'ready' : '') + (me ? ' me' : '');
-    tag.append(el('b', null, p.name), el('small', null, (me ? '你 · ' : '') + CHARS[p.ch % CHARS.length].n + (d.mode === 'run' ? ' · ' + RIDES[rideOf(p.rd)].i : '')));
+    tag.append(el('b', null, p.name), el('small', null, p.old ? '⚠️ 旧版, 请刷新' : (me ? '你 · ' : '') + CHARS[p.ch % CHARS.length].n + (d.mode === 'run' ? ' · ' + RIDES[rideOf(p.rd)].i : '')));
     li.append(el('span', 'sBad', isHost ? '👑 房主' : p.off ? '离线' : p.rdy ? '✔ 已准备' : '未准备'), tag);
     if (host && !isHost) { const k = el('button', 'sKick', '✕'); k.type = 'button'; k.setAttribute('aria-label', '移除 Remove ' + p.name); k.onclick = () => kickAsk(p); li.append(k); }
     ul.append(li);
   }
-  showSay();
+  showSay(); $('chIn').disabled = $('chSend').disabled = !d.v; $('chIn').placeholder = d.v ? '说点什么…' : '不能聊天'; $('chOld').classList.toggle('hidden', !!d.v);
   const guests = list.filter(p => p.id !== 'host'), rdy = guests.filter(p => p.rdy).length, all = rdy === guests.length, mine = list.find(p => p.id === myId), s = $('startBtn'), r = $('readyBtn');
   $('lCount').textContent = list.length + ' / ' + MAXP;
   for (const [box, k, v] of [['lMd', 'm', d.mode], ['lDf', 'd', d.diff]]) for (const b of $(box).children) { const on = b.dataset[k] === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.disabled = !host; }
@@ -2924,7 +2937,7 @@ function drawHall(ts) {
 }
 // ---- hall chat: the host keeps the history and hands it to everyone who joins ----
 const CHAT_MAX = 100, SAY_MS = 5000, say = new Map(); // id -> {m, end}: speech bubbles
-let chatNew = 0, chatAt = 0;
+let chatNew = 0, chatAt = 0, chatWait = null; // chatWait: my line, until the host sends it back
 const chatSeen = () => $('lChat').getClientRects().length > 0;
 function chatRow(e) {
   const li = el('li', e.id === myId ? 'me' : ''), d = new Date(e.ts);
@@ -2935,6 +2948,7 @@ function onChat(e) {
   const ul = $('chLog'), low = ul.scrollHeight - ul.scrollTop - ul.clientHeight < 40;
   ul.append(chatRow(e)); while (ul.children.length > CHAT_MAX) ul.firstChild.remove();
   if (low || e.id === myId) ul.scrollTop = ul.scrollHeight; // do not pull someone down who is reading older lines
+  if (e.id === myId && chatWait) { clearTimeout(chatWait.t); chatWait = null; }
   if (e.id !== myId) { if (!chatSeen()) { chatNew++; chatBadge(); } SFX.jump(); }
   say.set(e.id, { m: e.m, end: Date.now() + SAY_MS }); showSay(); setTimeout(showSay, SAY_MS + 50);
 }
@@ -2956,7 +2970,10 @@ $('chClose').onclick = () => { openChat(false); $('lTalk').focus({ preventScroll
 $('chForm').onsubmit = e => {
   e.preventDefault(); const m = $('chIn').value.trim(), now = Date.now(); if (!m) return;
   if (now - chatAt < 700) { toast('说慢一点 Slow down'); return; }
-  chatAt = now; send({ t: 'chat', m }); $('chIn').value = ''; $('chIn').focus({ preventScroll: true });
+  if (role !== 'host' && !(hostConn && hostConn.open)) { toast('没送出去: 和房主断线了, 请重新加入'); return; }
+  if (chatWait) { toast('上一句还在发送…'); return; }
+  chatAt = now; if (role !== 'host') chatWait = { t: setTimeout(() => { chatWait = null; if (!$('chIn').value) $('chIn').value = m; toast('没送出去: 房主没有回应, 请再试一次'); }, 5000) };
+  send({ t: 'chat', m }); $('chIn').value = ''; $('chIn').focus({ preventScroll: true });
 };
 if (window.visualViewport) visualViewport.addEventListener('resize', () => $('hall').style.setProperty('--vv', visualViewport.height + 'px'));
 // ---- hall pop-ups: invite, ride ----
@@ -3014,10 +3031,10 @@ const isOffline = id => { const p = players.get(id); return !p || (id !== 'host'
 function sendTo(id, m) { if (id === 'host') { onMsg(m); return; } const p = players.get(id); if (p && p.conn && p.conn.open) { try { p.conn.send(m); } catch (_) {} } }
 function broadcast(m, except) { for (const id of [...players.keys()]) if (id !== except) sendTo(id, m); }
 function log(m) { broadcast({ t: 'log', m }); }
-function pubList() { return [...players.values()].map(p => ({ id: p.id, name: p.name, ch: p.ch | 0, rd: p.rd | 0, spec: !!p.spec, rdy: !!p.rdy, off: isOffline(p.id) })); }
+function pubList() { return [...players.values()].map(p => ({ id: p.id, name: p.name, ch: p.ch | 0, rd: p.rd | 0, spec: !!p.spec, rdy: !!p.rdy, off: isOffline(p.id), old: !!p.old })); }
 let lobbyKey = '';
 function hostLobby(quiet) {
-  const m = { t: 'lobby', list: pubList(), mode: gMode, diff: gDiff, map: $('mapSel').value }, key = JSON.stringify(m);
+  const m = { t: 'lobby', list: pubList(), mode: gMode, diff: gDiff, map: $('mapSel').value, v: 1 }, key = JSON.stringify(m);
   if (quiet && key === lobbyKey) return; lobbyKey = key;
   renderHall(m); broadcast(m, 'host');
 }
@@ -3031,7 +3048,7 @@ function onHostData(conn, d) {
     const name = String(d.name || '').trim().slice(0, 12) || 'Player';
     const taken = new Set([...players.values()].map(x => x.name)); let nm = name, k = 2; while (taken.has(nm)) nm = name.slice(0, 10) + k++;
     const spec = G.ph !== 'lobby';
-    players.set(id, { id, name: nm, ch: Math.abs(parseInt(d.ch, 10) || 0) % CHARS.length, rd: rideOf(d.rd), conn, seen: Date.now(), spec });
+    players.set(id, { id, name: nm, ch: Math.abs(parseInt(d.ch, 10) || 0) % CHARS.length, rd: rideOf(d.rd), conn, seen: Date.now(), spec, old: !d.v });
     conn.send({ t: 'welcome', id }); if (CHAT.length) conn.send({ t: 'chatlog', l: CHAT }); toast(nm + ' joined');
     if (!spec) hostLobby();
     else if (G.mode === 'run') conn.send(G.over || runInitMsg());
@@ -3415,7 +3432,7 @@ function joinGame(code) {
   peer.on('open', () => {
     hostConn = peer.connect(PREFIX + code, { reliable: true });
     hostConn.on('open', () => {
-      clearTimeout(timeout); hostConn.send({ t: 'join', name: getName(), ch: myChar, rd: myRide }); setupHall();
+      clearTimeout(timeout); hostConn.send({ t: 'join', name: getName(), ch: myChar, rd: myRide, v: 1 }); setupHall();
       setInterval(() => { if (hostConn.open) { try { hostConn.send({ t: 'ping' }); } catch (_) {} } }, 3000);
     });
     hostConn.on('data', onMsg);
