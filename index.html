@@ -118,13 +118,6 @@ ol.plist{list-style:none;padding:0;margin:10px 0;text-align:start}
 .log{padding:8px}
 .log ul{list-style:none;padding:0;margin:0;text-align:start;font-size:13px;max-block-size:150px;overflow:auto}
 .log li{padding:3px 6px;border-block-end:1px solid rgba(255,255,255,.05)}
-.podium{list-style:none;padding:0;margin:8px 0;text-align:start}
-.podium li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.07);margin-block-end:6px;font-size:17px;font-weight:800}
-.podium li:nth-child(1){background:linear-gradient(90deg,#b8860b,#5a4200);font-size:21px}
-.podium li:nth-child(2){background:linear-gradient(90deg,#8a8f99,#3a3e46)}
-.podium li:nth-child(3){background:linear-gradient(90deg,#9c5a2c,#45260f)}
-.podium .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.podium .st{font-size:13px;font-weight:700;opacity:.9}
 .dot{inline-size:14px;block-size:14px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.4)}
 #toast{position:fixed;inset-block-end:18px;inset-inline-start:50%;transform:translateX(-50%);background:rgba(10,8,30,.92);border:1px solid var(--border);padding:8px 16px;border-radius:20px;font-size:14px;transition:opacity .3s;opacity:0;pointer-events:none;z-index:20}
 #toast.on{opacity:1}
@@ -261,10 +254,7 @@ body:not(.ingame) .wrap button,body:not(.ingame) .modal button{color:#fff;border
 @media (max-width:700px){#finalHome span{display:none}}
 body:not(.ingame) .wrap button.primary,body:not(.ingame) .modal button.primary{border-color:#9a3408;background:linear-gradient(180deg,#ffd45c 0%,#ff9a26 48%,#f4710c 52%,#ff8f2a 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #8a2f06;text-shadow:0 2px 0 #9a3408;font-size:19px;font-weight:900}
 body:not(.ingame) .wrap button:active{transform:translateY(3px)}
-.plist li,body:not(.ingame) .podium li{background:rgba(224,160,70,.2)}
-body:not(.ingame) .podium li:nth-child(1){background:linear-gradient(90deg,#ffd84d,#ffb02e)}
-body:not(.ingame) .podium li:nth-child(2){background:linear-gradient(90deg,#e6ecf5,#bcc8da)}
-body:not(.ingame) .podium li:nth-child(3){background:linear-gradient(90deg,#f6c08a,#e09a5c)}
+.plist li{background:rgba(224,160,70,.2)}
 .plist .num,.plist .kick{color:#fff}
 body:not(.ingame) .wrap .plist .kick{background:#e8455f;border-color:#8a1a30;box-shadow:none}
 body:not(.ingame) .link{color:#1a6fb8}
@@ -459,8 +449,31 @@ body:not(.ingame) #menu #code{font-size:28px;letter-spacing:8px;text-transform:u
 @keyframes hPulse{50%{transform:scale(1.03)}}
 @keyframes hShine{0%,45%{inset-inline-start:-40%}80%,100%{inset-inline-start:130%}}
 @keyframes hPop{from{transform:scale(.8);opacity:0}}
+/* ===== results: award podium ===== */
+#final{position:fixed;inset:0;z-index:3;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;color:#fff;text-align:center;
+  padding:calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+#finCv{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1}
+#final header{padding-inline:56px}
+body:not(.ingame) #final h2{margin:0;white-space:nowrap;font-size:clamp(25px,5.4vh,46px);line-height:1.2;letter-spacing:2px;color:#ffe14d;-webkit-text-stroke:7px #a8320e;paint-order:stroke fill;text-shadow:0 4px 0 #6b1c06}
+#final p{margin:0;color:#fff;font-size:14px;font-weight:800;text-shadow:0 1px 0 #14306a,0 0 5px #14306a,0 0 5px #14306a}
+#podium{position:relative;list-style:none;margin:0;padding:0;min-block-size:0}
+#podium li{position:absolute;transform:translateX(-50%);box-sizing:border-box;padding:2px 5px 3px;border:2px solid #e8b04a;border-radius:13px;background:rgba(14,28,66,.9);box-shadow:0 0 0 2px #4a2408;line-height:1.25;animation:finIn .35s both}
+#podium b,#podium small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#podium b{font-size:15px;font-weight:900}
+#podium small{font-size:11px;font-weight:700;color:#cfe0ff}
+#podium .side b{font-size:12px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}#podium .side small{font-size:10px}
+#podium em{position:absolute;inset-block-start:-12px;inset-inline-start:-5px;inline-size:20px;block-size:20px;border:2px solid #fff;border-radius:50%;background:#5b6784;font-style:normal;font-size:12px;font-weight:900;line-height:16px}
+#podium .me{background:rgba(176,74,10,.95)}#podium .me small{color:#ffe9b8}
+#podium.slim i,#podium .side i{display:none}#podium.slim li:not(.side) b{font-size:13px}#podium i{font-style:normal}
+#final footer{min-block-size:52px;display:grid;place-items:center}
+#final #againBtn{inline-size:min(100%,340px);min-block-size:52px;margin:0;font-size:21px}
+#final #finalWait{padding:7px 16px;border-radius:14px;background:rgba(14,28,66,.82);text-shadow:none}
+@media (max-width:420px){body:not(.ingame) #final h2{font-size:clamp(20px,7vw,30px);letter-spacing:0}}
+@keyframes finIn{from{opacity:0}}
+@media (orientation:landscape) and (max-height:480px){#final{gap:2px;padding-block:calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-bottom))}#final header{display:flex;justify-content:center;align-items:baseline;gap:12px}#final footer{min-block-size:42px}#final #againBtn{min-block-size:42px;font-size:18px}#finalHome span{display:none}}
+@media (prefers-reduced-motion:reduce){#podium li{animation:none}}
 /* ===== waiting hall ===== */
-#hall{position:fixed;inset:0;z-index:3;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;color:#fff;text-align:center;
+#hall{position:fixed;inset:0;z-index:3;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;color:#fff;text-align:center;
   padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
 #hallCv{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1}
 .lTop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
@@ -470,6 +483,33 @@ body:not(.ingame) #menu #code{font-size:28px;letter-spacing:8px;text-transform:u
 #hall .lPill{inline-size:auto;min-block-size:44px;padding:3px 14px;color:#fff;font-size:15px;font-weight:900;border:2px solid #e8b04a;border-radius:22px;background:linear-gradient(180deg,rgba(38,78,142,.95),rgba(14,28,66,.95));box-shadow:0 0 0 2px #4a2408,inset 0 2px 0 rgba(255,255,255,.3);text-shadow:0 2px 0 #0c2048}
 #hall .lPill:disabled{opacity:1;cursor:default}
 #hall .lPill:not(:disabled):hover{filter:brightness(1.15)}
+/* chat: a fixed column on big screens, a panel opened with the speech button on small ones (kept at the top so the phone keyboard does not cover it) */
+#lChat{display:flex;flex-direction:column;min-block-size:0;overflow:hidden;text-align:start;border:2px solid #e8b04a;border-radius:20px;background:rgba(14,28,66,.88);box-shadow:0 0 0 2px #4a2408}
+#lChat h3{flex:none;margin:0;padding:8px 14px;color:#fff;font-size:16px;line-height:1.5;background:rgba(255,255,255,.1);text-shadow:0 2px 0 #0c2048}
+#chLog{flex:1 1 0;min-block-size:0;margin:0;padding:10px 12px;list-style:none;overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:text;user-select:text}
+#chLog:empty::before{content:"还没有人说话, 打个招呼吧!";color:#a9b9da;font-size:14px}
+#chLog li{margin-block-end:9px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+#chLog b{color:#ffd76a;font-size:13px}#chLog .me b{color:#8fe3ff}
+#chLog time{margin-inline-start:6px;color:#a9b9da;font-size:11px}
+#chLog span{display:block}
+#chForm{flex:none;display:flex;gap:6px;padding:8px}
+#hall #chIn{flex:1 1 0;min-inline-size:0;margin:0;padding:8px 12px;font-size:16px;text-align:start;color:#1d2a4d;background:#fff;border:2px solid #e8b04a;border-radius:14px}
+#chIn::placeholder{color:#66718f}
+#hall #chSend{flex:none;inline-size:auto;min-block-size:44px;padding:4px 16px;font-size:16px;font-weight:900;color:#fff;border:2px solid #fff6d8;border-radius:14px;background:linear-gradient(180deg,#ffb02e,#f4710c);box-shadow:none;text-shadow:0 2px 0 #9a3408}
+#hall #lTalk{position:relative}
+#lTalk i{position:absolute;inset-block-start:-7px;inset-inline-end:-5px;min-inline-size:22px;padding:0 5px;box-sizing:border-box;font-style:normal;font-size:13px;line-height:22px;border-radius:11px;background:#e0243c;text-shadow:none}
+.sSay{position:absolute;z-index:1;inset-block-start:0;inset-inline:0;margin:auto;inline-size:fit-content;min-inline-size:min(100%,96px);max-inline-size:min(100%,230px);text-align:center;box-sizing:border-box;padding:5px 11px;border:2px solid #4a2408;border-radius:14px;background:#fff;color:#1d2a4d;font-size:14px;font-weight:700;line-height:1.3;pointer-events:none;animation:hPop .25s cubic-bezier(.3,1.5,.5,1)}
+.sSay span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+@media (min-width:900px) and (min-height:560px){#hall{grid-template-columns:minmax(0,1fr) clamp(260px,24vw,340px);column-gap:14px}#hall .lTop{grid-column:1/-1}#lModes,#lSlots,#hall .lGo{grid-column:1}#lChat{grid-column:2;grid-row:2/5}#hall #lTalk,#lChat .hX{display:none}}
+@media not all and (min-width:900px) and (min-height:560px){#lChat{display:none}#lChat.open{display:flex;position:absolute;z-index:4;inset-block-start:calc(8px + env(safe-area-inset-top));inset-inline:calc(8px + env(safe-area-inset-left)) calc(8px + env(safe-area-inset-right));block-size:min(440px,calc(var(--vv,100dvh) - 16px - env(safe-area-inset-top)));background:#0e1c42}#lChat h3{padding-block:10px}}
+#lModes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+.lSeg{display:flex;gap:4px;padding:4px;border:2px solid #e8b04a;border-radius:20px;background:rgba(14,28,66,.88);box-shadow:0 0 0 2px #4a2408}
+#hall .lSeg button{inline-size:auto;min-block-size:44px;padding:2px 18px;color:#dbe7ff;font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap;border:2px solid transparent;border-radius:15px;background:none;box-shadow:none;text-shadow:0 2px 0 #0c2048}
+#hall .lSeg button:disabled{opacity:1;filter:none;cursor:default}
+#hall .lSeg button:disabled:not(.on){color:#a9b9da}
+#hall .lSeg button:not(:disabled):not(.on):hover{background:rgba(255,255,255,.16)}
+#hall .lSeg button.on{color:#fff;border-color:#fff6d8;background:linear-gradient(180deg,#ffb02e,#f4710c);text-shadow:0 2px 0 #9a3408}
+#hall .lDiff button{padding-inline:12px;font-size:15px}
 #lCode b{margin-inline:6px;font-size:21px;letter-spacing:3px;color:#ffe95c}
 #lCode i{font-style:normal;padding:2px 9px;border-radius:12px;background:#ff8a1e;text-shadow:0 1px 0 #9a3408}
 #lSlots{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:center;min-block-size:0;overflow:hidden}
@@ -495,8 +535,8 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
 #lInvite{text-align:center}
 #lInvite .qr{inline-size:min(56vw,42vh,240px)}
 @keyframes hPop2{from{transform:translateX(-50%) scale(.4)}}
-@media (max-width:560px){.lTop #lCode{flex:1 1 auto}.lTop #lMode{flex:1 1 auto}.lGo{flex-direction:column;align-items:stretch;gap:8px}#hall #lHint{font-size:13px;padding:6px 10px}}
-@media (orientation:landscape) and (max-height:480px){#hall{gap:4px}#hall .lPill{min-block-size:40px;padding-inline:10px;font-size:13px}#lCode b{font-size:17px}#hall .hGo.lGo button{min-block-size:46px;font-size:20px}#hall .lGo button small{display:none}}
+@media (max-width:560px){.lTop #lCode{flex:1 1 auto}#lModes .lSeg{flex:1 1 100%}#hall .lSeg button{flex:1 1 0;min-inline-size:0;padding-inline:2px;font-size:clamp(12px,3.7vw,16px)}#lModes{gap:6px}.lSeg{padding:2px}#hall .lDiff button{min-block-size:36px}}@media (max-width:359px){.sBad{padding-inline:5px;font-size:11px}.lGo{flex-direction:column;align-items:stretch;gap:8px}#hall #lHint{font-size:13px;padding:6px 10px}}
+@media (orientation:landscape) and (max-height:480px){#hall{gap:4px}#hall .lPill{min-block-size:40px;padding-inline:10px;font-size:13px}#lModes{flex-wrap:nowrap}.lSeg{padding:2px}#hall .lSeg button{min-block-size:36px;padding-inline:12px;font-size:14px}#lCode b{font-size:17px}#hall .hGo.lGo button{min-block-size:46px;font-size:20px}#hall .lGo button small{display:none}}
 @media (prefers-reduced-motion:reduce){#hall *,#hall *::after{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#menu *,#menu *::after{animation:none!important;transition:none!important}}
 </style>
@@ -564,16 +604,25 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
     <header class="lTop">
       <button type="button" id="lBack" class="hRound" aria-label="离开房间 Leave the room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.500 11.500H5V21h5v-6h4v6h5v-9.500h2.500z"/></svg></button>
       <div class="lTitle"><b>等候厅</b><span id="lCount"></span></div>
+      <button type="button" id="lTalk" class="lPill" aria-label="聊天 Chat" aria-expanded="false">💬<i class="hidden"></i></button>
       <button type="button" id="lCode" class="lPill">房间号<b id="roomCode">-----</b><i>邀请</i></button>
-      <button type="button" id="lMode" class="lPill"></button>
       <button type="button" id="lRide" class="lPill">换座驾</button>
     </header>
+    <div id="lModes">
+      <div class="lSeg" id="lMd" role="group" aria-label="游戏模式 Game mode"><button type="button" data-m="pvp">⚔️ 大乱斗</button><button type="button" data-m="boss">👹 打 Boss</button><button type="button" data-m="run">🏃 天天酷跑</button></div>
+      <div class="lSeg lDiff hidden" id="lDf" role="group" aria-label="Boss 难度 Difficulty"><button type="button" data-d="easy">简单</button><button type="button" data-d="normal">普通</button><button type="button" data-d="hard">困难</button></div>
+    </div>
     <ol id="lSlots"></ol>
     <footer class="hGo lGo">
       <p id="lHint" aria-live="polite"></p>
       <button type="button" id="startBtn" class="primary hidden" disabled></button>
       <button type="button" id="readyBtn" class="primary hidden"></button>
     </footer>
+    <aside id="lChat" aria-label="聊天 Chat">
+      <h3>💬 聊天 Chat</h3><button type="button" id="chClose" class="hX" aria-label="关闭 Close">✕</button>
+      <ol id="chLog" role="log" tabindex="0" aria-label="聊天记录 Chat history"></ol>
+      <form id="chForm"><input id="chIn" maxlength="80" autocomplete="off" enterkeyhint="send" placeholder="说点什么…" aria-label="输入消息 Message"><button type="submit" id="chSend">发送</button></form>
+    </aside>
     <div id="lSheet" class="hSheet hidden"><div class="hBox" role="dialog" aria-modal="true" aria-labelledby="lsTitle">
       <h2 id="lsTitle"></h2><button type="button" id="lsClose" class="hX" aria-label="关闭 Close">✕</button>
       <div class="hBody">
@@ -583,7 +632,6 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
           <p id="fileWarn" class="warn hidden">You opened this file from your computer, so phones cannot use this QR code. Publish it to GitHub Pages first (see README).</p>
           <button id="copyBtn" class="primary">复制邀请链接 Copy link</button>
         </div>
-        <div data-sheet="mode"></div>
         <div data-sheet="ride"></div>
       </div>
     </div></div>
@@ -643,12 +691,11 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
     <button id="stayPort" type="button">继续竖屏 Stay in portrait</button>
   </div>
 
-  <section id="final" class="panel hidden">
-    <h2 id="finalTitle">🏆 战斗结束 Battle over</h2>
-    <p id="finalSub"></p>
-    <ol class="podium" id="podium"></ol>
-    <button id="againBtn" class="primary hidden">再来一局 Play again</button>
-    <p id="finalWait" class="help">Waiting for the host to start a new battle…</p>
+  <section id="final" class="hidden" aria-label="颁奖台 Results">
+    <canvas id="finCv" aria-hidden="true"></canvas>
+    <header><h2 id="finalTitle"></h2><p id="finalSub"></p></header>
+    <ol id="podium"></ol>
+    <footer><button id="againBtn" class="primary hidden">再来一局 / 换模式</button><p id="finalWait">等房主开始下一局… Waiting for the host</p></footer>
   </section>
 
   <section id="error" class="panel hidden"><h2>Oops</h2><p id="errorText"></p><button id="homeBtn" class="primary">Back to start</button></section>
@@ -1230,7 +1277,7 @@ function show(id) {
   $('finalHome').classList.toggle('hidden', id !== 'final');
   $('titleBox').classList.toggle('hidden', play);
   $('wrap').classList.toggle('wide', play);
-  if (document.body) { document.body.classList.toggle('ingame', play); document.body.classList.toggle('home', id === 'menu' || id === 'hall'); }
+  if (document.body) { document.body.classList.toggle('ingame', play); document.body.classList.toggle('home', id === 'menu' || id === 'hall' || id === 'final'); }
   checkRotate();
 }
 // ---- phone landscape / full screen ----
@@ -1381,7 +1428,7 @@ $('hClose').onclick = closeSheet;
 $('hSheet').onclick = e => { if (e.target === $('hSheet')) closeSheet(); };
 $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('hSheet').classList.contains('hidden')) closeSheet(); });
-// ---- mode picker: one element, shown in the menu and moved into the waiting hall ----
+// ---- mode picker on the home screen (the waiting hall has its own bar, #lModes) ----
 function renderMode() {
   $('mPvp').classList.toggle('on', gMode === 'pvp'); $('mBoss').classList.toggle('on', gMode === 'boss'); $('mRun').classList.toggle('on', gMode === 'run');
   $('turnBox').classList.toggle('hidden', gMode === 'run'); $('windBox').classList.toggle('hidden', gMode === 'run');
@@ -1837,8 +1884,20 @@ function paintArena(c) {
 function carveVis(x, y, r) {
   if (!tctx) return;
   tctx.save(); if (arena) { const p = new Path2D(); p.rect(0, 0, W, H); p.rect(arena.x0, arena.y, arena.x1 - arena.x0, arena.h); tctx.clip(p, 'evenodd'); }
+  tctx.globalAlpha = 1; tctx.fillStyle = '#000'; // the erase strength is the fill's alpha, so it must be opaque
   tctx.globalCompositeOperation = 'destination-out'; tctx.beginPath(); tctx.arc(x, y, r, 0, Math.PI * 2); tctx.fill();
   tctx.globalCompositeOperation = 'source-atop'; tctx.strokeStyle = (THEMES[theme] || THEMES.hills).cr; tctx.lineWidth = 7; tctx.beginPath(); tctx.arc(x, y, r + 3, 0, Math.PI * 2); tctx.stroke(); tctx.restore();
+  sweepVis(x, y, r + 22);
+}
+// wipe outline and plants left hanging where the ground under them is gone
+function sweepVis(x, y, r) {
+  const x0 = Math.max(0, Math.floor((x - r) / C)), y0 = Math.max(0, Math.floor((y - r) / C)), w = Math.min(MW, Math.ceil((x + r) / C)) - x0, h = Math.min(MH, Math.ceil((y + r) / C)) - y0; if (w < 1 || h < 1) return;
+  const at = (cx, cy) => cx >= 0 && cx < MW && cy >= 0 && cy < MH && mask[cy * MW + cx];
+  const held = (cx, cy) => { for (let dy = -2; dy <= 9; dy++) { const k = dy > 2 ? 4 : 2; for (let dx = -k; dx <= k; dx++) if (at(cx + dx, cy + dy)) return true; } return false; };
+  const e = mkCv(w, h), ec = e.getContext('2d'), im = ec.createImageData(w, h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (!held(x0 + i, y0 + j)) im.data[(j * w + i) * 4 + 3] = 255;
+  ec.putImageData(im, 0, 0);
+  tctx.save(); tctx.globalAlpha = 1; tctx.imageSmoothingEnabled = false; tctx.globalCompositeOperation = 'destination-out'; tctx.drawImage(e, x0 * C, y0 * C, w * C, h * C); tctx.restore();
 }
 function applyPs(ps) {
   const ids = new Set();
@@ -1875,6 +1934,8 @@ function onMsg(d) {
     case 'shot': onShot(d); break;
     case 'fx': onFx(d); break;
     case 'log': addLog(d.m); break;
+    case 'chat': onChat(d.e); break;
+    case 'chatlog': $('chLog').replaceChildren(...d.l.map(chatRow)); $('chLog').scrollTop = 1e6; break;
     case 'ri': runInit(d); break;
     case 'rs': runState(d); break;
     case 'rend': runEnd(); break;
@@ -1982,6 +2043,7 @@ function frame(ts) {
   if (charging) updPow();
   if (!$('menu').classList.contains('hidden')) { drawHome(ts); return; }
   if (!$('hall').classList.contains('hidden')) { drawHall(ts); return; }
+  if (!$('final').classList.contains('hidden')) { drawFinal(ts); return; }
   if (runOpen()) { runFrame(ts); return; }
   if (!terr || $('game').classList.contains('hidden')) return;
   const r = cvSize(), dpr = Math.min(2, typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1);
@@ -2300,19 +2362,79 @@ setInterval(() => {
   $('timer').textContent = s === '' ? '··' : s; $('timer').classList.toggle('low', s !== '' && s <= 5);
   const m = myTank(); if (m && myTurn()) $('stamBar').style.width = clamp((m.st || 0) / STAM * 100, 0, 100) + '%';
 }, 200);
+// ---- results: 1st in the middle on the highest step, 2nd left, 3rd right on the lowest, everyone else beside the stage ----
+let FIN = null;
+const FIN_AT = [1.25, 0.7, 0.2], finAt = i => i < 3 ? FIN_AT[i] : 0.05; // seconds until each place jumps on stage
 function renderFinal(rank, d) {
   anim = null; show('final'); const co = d && d.mode === 'boss', run = d && d.mode === 'run';
-  $('finalTitle').textContent = run ? '🏁 酷跑结束 Run over' : !co ? '🏆 战斗结束 Battle over' : d.win ? '🎉 讨伐成功! Boss defeated!' : '💀 挑战失败… Defeat';
-  $('finalSub').textContent = run ? '按总分排名 · Ranked by score' : !co ? '' : d.win ? '按对 Boss 的伤害排名 · Ranked by damage' : '熔岩魔王还站着, 再试一次! 可以换成简单难度。';
-  const ol = $('podium'); ol.textContent = ''; const medals = ['🥇', '🥈', '🥉'];
+  FIN = { rank, t0: performance.now(), sad: co && !d.win, th: THEMES[theme] ? theme : 'hills', key: '' };
+  $('finalTitle').textContent = run ? '🏁 酷跑结束' : !co ? '🏆 战斗结束' : d.win ? '🎉 讨伐成功!' : '💀 挑战失败…';
+  $('finalSub').textContent = run ? '按总分排名 Ranked by score' : !co ? '恭喜 ' + (rank[0] ? rank[0].n : '') + ' 获胜!' : d.win ? '按对 Boss 的伤害排名 Ranked by damage' : 'Boss 还站着, 再试一次! 可以换成简单难度';
+  const ol = $('podium'); ol.textContent = '';
   rank.forEach((p, i) => {
-    const li = el('li'); const dot = avatar(p.ch | 0, p.c, 30, 33); dot.className = 'av';
-    const nm = el('span', 'nm', p.n + (p.id === myId ? ' (你 you)' : '') + (run ? ' ' + RIDES[rideOf(p.rd)].i + (i === 0 ? ' 👑' : '') : co ? (i === 0 && p.dmg > 0 ? ' 👑 MVP' : '') : p.al ? ' 👑' : ''));
-    li.append(el('span', null, medals[i] || (i + 1) + '.'), dot, nm, el('span', 'st', run ? '⭐' + p.sc + ' · ' + p.m + '米 · 🪙' + p.co : '💥' + p.dmg + (co ? (p.al ? ' · ❤️ 存活' : ' · 💀 倒下') : ' · 💀' + p.k)));
-    ol.append(li);
+    const li = el('li', (i > 2 ? 'side' : '') + (p.id === myId ? ' me' : '')), st = el('small');
+    if (run) st.append(el(i > 2 ? 'i' : 'span', null, RIDES[rideOf(p.rd)].i + ' '), '⭐' + p.sc, el('i', null, ' · ' + p.m + '米 · 🪙' + p.co));
+    else st.append('💥' + p.dmg, el('i', null, co ? (p.al ? ' · ❤️ 存活' : ' · 💀 倒下') : ' · 💀' + p.k));
+    if (i > 2) li.append(el('em', null, i + 1)); li.append(el('b', null, p.n), st); li.title = p.n; li.style.animationDelay = finAt(i) + 0.2 + 's'; ol.append(li);
   });
   $('againBtn').classList.toggle('hidden', role !== 'host'); $('finalWait').classList.toggle('hidden', role === 'host');
   if (co ? d.win : rank[0] && rank[0].id === myId) { SFX.heal(); }
+}
+function layFinal(w, h) { // positions inside #podium; the name plates are placed here, drawFinal paints the rest
+  const n = FIN.rank.length, m = Math.max(0, n - 3), tall = w < h * 1.15, cw = tall ? Math.min(w / 3, 190) : clamp(w * (m ? 0.155 : 0.21), 104, 270), F = { cw, steps: [], ppl: [] };
+  const cell = !m ? 0 : tall ? Math.min(w / m, 120) : Math.min((w - 3 * cw) / 2 / Math.ceil(m / 2), 150), oh = !m ? 0 : Math.min(cell * 0.98, h * (tall ? 0.17 : 0.4), 150);
+  const base = tall && m ? h - oh - 74 : h - 6, low = clamp(h * 0.17, 86, 116), up = clamp(h * 0.1, 18, 64), H = Math.max(40, Math.min((base - low - 2 * up) / 1.3, cw * 1.02, 330));
+  F.floor = (tall && m ? base : h - (m ? 58 : 44)) - 22; F.base = base;
+  [0, -1, 1].forEach((c, i) => F.steps.push({ x: w / 2 + c * cw, top: base - low - [2, 1, 0][i] * up }));
+  FIN.rank.forEach((p, i) => {
+    const li = $('podium').children[i], j = i - 3; let x, y, k;
+    if (i < 3) { x = F.steps[i].x; y = F.steps[i].top; k = H; li.style.top = base - 48 + 'px'; li.style.width = cw - 14 + 'px'; }
+    else { x = tall ? w / 2 + (j - (m - 1) / 2) * cell : w / 2 + (j % 2 ? 1 : -1) * (1.5 * cw + ((j >> 1) + 0.5) * cell); y = h - 58; k = oh; li.style.top = h - 52 + 'px'; li.style.width = cell - 6 + 'px'; }
+    li.style.left = x + 'px'; F.ppl.push({ x, y, H: k });
+  });
+  $('podium').classList.toggle('slim', cw < 150);
+  return F;
+}
+const STEP_COL = [['#fff3a8', '#ffc52e', '#d9820c', '#7a4206'], ['#ffffff', '#c9d5e6', '#8797b0', '#44506a'], ['#ffdcb4', '#e39a5c', '#a85a26', '#5c2c0e']];
+const calm = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion:reduce)').matches;
+function drawFinal(ts) {
+  const v = $('finCv'), w = v.clientWidth, h = v.clientHeight, o = $('podium').getBoundingClientRect(); if (!w || !h || !FIN) return;
+  const dpr = Math.min(w * h > 1.2e6 ? 1.5 : 2, window.devicePixelRatio || 1), pw = Math.round(w * dpr), ph = Math.round(h * dpr); if (v.width !== pw || v.height !== ph) { v.width = pw; v.height = ph; }
+  const key = [o.width, o.height].join(); if (FIN.key !== key) { FIN.key = key; FIN.F = layFinal(o.width, o.height); }
+  const F = FIN.F, c = v.getContext('2d'), t = ts / 1000, el0 = (ts - FIN.t0) / 1000, cx = o.left + o.width / 2, fy = o.top + F.floor, cw = F.cw, by = o.top + F.base;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); sceneBack(c, w, h, fy, FIN.th, t, cx, o.top + F.steps[0].top - F.ppl[0].H * 0.5);
+  if (FIN.sad) { c.fillStyle = 'rgba(24,14,50,.42)'; c.fillRect(0, 0, w, h); }
+  // spotlights
+  c.save(); c.globalCompositeOperation = 'lighter';
+  [-1, 1].forEach(s => { const x = cx + s * w * 0.48, tx = cx + s * Math.sin(t * 0.7) * cw * 0.35, g = c.createLinearGradient(x, 0, tx, fy); g.addColorStop(0, 'rgba(255,240,180,.5)'); g.addColorStop(1, 'rgba(255,240,180,.04)'); c.fillStyle = g; c.beginPath(); c.moveTo(x - 8, -10); c.lineTo(x + 8, -10); c.lineTo(tx + cw * 0.8, fy); c.lineTo(tx - cw * 0.8, fy); c.fill(); }); c.restore();
+  // stage floor with a red carpet
+  c.fillStyle = vgrad(c, fy, h, ['#a65a3a', '#7a3a2c', '#4a1f22']); c.fillRect(0, fy, w, h - fy);
+  c.strokeStyle = 'rgba(40,12,16,.35)'; c.lineWidth = 2; c.beginPath(); for (let i = -14; i <= 14; i++) { c.moveTo(cx + i * w * 0.06, fy); c.lineTo(cx + i * w * 0.1, h); } c.stroke();
+  poly(c, [cx - cw * 0.42, fy, cx + cw * 0.42, fy, cx + cw * 0.95, h + 4, cx - cw * 0.95, h + 4], vgrad(c, fy, h, ['#e8384a', '#a81430']), '#ffd05a', 3);
+  c.fillStyle = vgrad(c, fy - 5, fy + 5, ['#fff0a8', '#e09a2a']); c.fillRect(0, fy - 5, w, 8); c.fillStyle = 'rgba(60,20,10,.7)'; c.fillRect(0, fy + 3, w, 2);
+  // steps: sides first, the winner's step in front
+  [1, 2, 0].forEach(i => {
+    const S0 = F.steps[i], q = STEP_COL[i], x0 = o.left + S0.x - cw / 2, y = o.top + S0.top, bh = by - y, d = Math.min(12, cw * 0.08);
+    oval(c, x0 + cw / 2, by, cw * 0.56, 8, 'rgba(20,5,20,.35)');
+    rr(c, x0 + 1, y, cw - 2, bh, 6); c.fillStyle = vgrad(c, y, by, [q[1], q[1], q[2]]); c.fill(); c.strokeStyle = q[3]; c.lineWidth = 3.5; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(x0 + 7, y + d + 6, 5, bh - d - 14);
+    poly(c, [x0 + 1, y + d, x0 + cw - 1, y + d, x0 + cw - 1 - d, y - d, x0 + 1 + d, y - d], vgrad(c, y - d, y + d, [q[0], q[1]]), q[3], 3);
+    const sz = Math.min(bh - d - 54, cw * 0.62), ny = y + d + (bh - d - 50) / 2 + 2;
+    c.font = '900 ' + Math.max(16, sz) + 'px "Arial Black",system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = Math.max(4, sz * 0.14); c.strokeStyle = q[3]; c.strokeText(i + 1, o.left + S0.x, ny); c.fillStyle = '#fff'; c.fillText(i + 1, o.left + S0.x, ny); c.textBaseline = 'alphabetic';
+  });
+  F.ppl.map((p, i) => i).sort((a, b) => (a > 2) - (b > 2) || b - a).forEach(i => {
+    const p = F.ppl[i], r = FIN.rank[i], id = (r.ch | 0) % CHARS.length, e = calm ? 1 : clamp((el0 - finAt(i)) / 0.45, 0, 1); if (e <= 0) return;
+    const k = p.H / 80, tt = ts + i * 700, cy = i || FIN.sad || calm || el0 < 2 ? 0 : (el0 - 2) % 1.7, hop = cy > 0 && cy < 0.45 ? Math.sin(cy / 0.45 * Math.PI) * 9 : 0;
+    c.save(); c.translate(o.left + p.x, o.top + p.y); c.scale(k, k); if (!i) drawGlow(c, 0, -38, 58, '#fff2a0');
+    c.translate(0, -hop - 70 * Math.pow(1 - e, 2)); c.globalAlpha = clamp(e * 3, 0, 1);
+    drawChar(c, id, 28 + 8 * Math.sin(t + i), { outfit: COLORS[id % COLORS.length], t: tt, blink: tt % 3300 < 130, hurt: FIN.sad, hd: p.H * dpr > 190 ? 1 : 0 });
+    if (!i && !FIN.sad) { c.translate(0, -88 + Math.sin(t * 2.4) * 1.5); poly(c, [-12, 5, -14, -9, -6, -2, 0, -13, 6, -2, 14, -9, 12, 5], vgrad(c, -13, 5, ['#fff3a0', '#ffb81e']), '#8a4a06', 2.2); circ(c, 0, 0.5, 2, '#ff4d6d'); circ(c, -7, 1, 1.4, '#5ad0ff'); circ(c, 7, 1, 1.4, '#5ad0ff'); }
+    c.restore();
+  });
+  if (!FIN.sad && !calm && el0 > 1.5) for (let i = 0; i < 80; i++) { // confetti
+    const u = (i * 0.618) % 1, sp = 70 + (i * 37 % 60), y = (el0 - 1.5) * sp - 20 - (i * 97 % 100) / 100 * h; if (y < -20) continue;
+    c.save(); c.translate(u * w + Math.sin(t * 1.5 + i) * 18, y % (h + 40) - 20); c.rotate(t * 2 + i); c.scale(1, Math.cos(t * 5 + i)); c.fillStyle = ['#ff5a7a', '#ffd23a', '#5ad0ff', '#7ae06a', '#c98aff'][i % 5]; c.fillRect(-4, -6, 8, 12); c.restore();
+  }
 }
 function renderLobbyList(ul, list, onKick, offline) {
   ul.textContent = '';
@@ -2738,11 +2860,12 @@ buildRide();
 // ================= WAITING HALL (host and guests see the same room; everyone's character stands on a slot) =================
 let HALL = null, hallKey = '';
 const hallT = new Map(); // id -> {t: arrival time, r: ready, hop: last hop}
-const MODE_TX = { pvp: '⚔️ 个人大乱斗', boss: '👹 合作打 Boss', run: '🏃 天天酷跑' };
+const MODE_TX = { pvp: '⚔️ 个人大乱斗', boss: '👹 合作打 Boss', run: '🏃 天天酷跑' }, modeTx = d => MODE_TX[d.mode] + (d.mode === 'boss' ? ' · ' + (DIFF[d.diff] || DIFF.normal).zh.split(' ')[0] : '');
 function renderHall(d) {
   const first = $('hall').classList.contains('hidden'), host = role === 'host', now = performance.now(), list = d.list, need = d.mode === 'pvp' ? MINP : 1;
+  if (!first && !host && HALL && modeTx(HALL) !== modeTx(d)) { toast('房主换了模式: ' + modeTx(d)); SFX.jump(); }
   HALL = d;
-  if (first) { hallT.clear(); hallKey = ''; closeHall(); show('hall'); }
+  if (first) { hallT.clear(); hallKey = ''; closeHall(); openChat(false); show('hall'); $('chLog').scrollTop = 1e6; }
   for (const id of [...hallT.keys()]) if (!list.some(p => p.id === id)) hallT.delete(id);
   list.forEach(p => {
     const h = hallT.get(p.id);
@@ -2760,9 +2883,11 @@ function renderHall(d) {
     if (host && !isHost) { const k = el('button', 'sKick', '✕'); k.type = 'button'; k.setAttribute('aria-label', '移除 Remove ' + p.name); k.onclick = () => kickAsk(p); li.append(k); }
     ul.append(li);
   }
+  showSay();
   const guests = list.filter(p => p.id !== 'host'), rdy = guests.filter(p => p.rdy).length, all = rdy === guests.length, mine = list.find(p => p.id === myId), s = $('startBtn'), r = $('readyBtn');
   $('lCount').textContent = list.length + ' / ' + MAXP;
-  $('lMode').textContent = MODE_TX[d.mode] + (d.mode === 'boss' ? ' · ' + (DIFF[d.diff] || DIFF.normal).zh.split(' ')[0] : '') + (host ? ' ▾' : ''); $('lMode').disabled = !host;
+  for (const [box, k, v] of [['lMd', 'm', d.mode], ['lDf', 'd', d.diff]]) for (const b of $(box).children) { const on = b.dataset[k] === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.disabled = !host; }
+  $('lDf').classList.toggle('hidden', d.mode !== 'boss');
   $('lRide').classList.toggle('hidden', d.mode !== 'run'); $('rideBox').classList.toggle('hidden', d.mode !== 'run');
   if (d.mode !== 'run' && hallSheet === 'ride') closeHall();
   s.classList.toggle('hidden', !host); r.classList.toggle('hidden', host || !mine);
@@ -2797,20 +2922,59 @@ function drawHall(ts) {
     c.restore();
   });
 }
-// ---- hall pop-ups: invite, mode (host), ride ----
-const HALL_SHEETS = { invite: '邀请朋友 Invite', mode: '换模式 Mode', ride: '选座驾 Ride' };
+// ---- hall chat: the host keeps the history and hands it to everyone who joins ----
+const CHAT_MAX = 100, SAY_MS = 5000, say = new Map(); // id -> {m, end}: speech bubbles
+let chatNew = 0, chatAt = 0;
+const chatSeen = () => $('lChat').getClientRects().length > 0;
+function chatRow(e) {
+  const li = el('li', e.id === myId ? 'me' : ''), d = new Date(e.ts);
+  li.append(el('b', null, e.n), el('time', null, String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')), el('span', null, e.m)); return li;
+}
+function chatBadge() { const i = $('lTalk').querySelector('i'); i.textContent = chatNew > 99 ? '99+' : chatNew; i.classList.toggle('hidden', !chatNew); }
+function onChat(e) {
+  const ul = $('chLog'), low = ul.scrollHeight - ul.scrollTop - ul.clientHeight < 40;
+  ul.append(chatRow(e)); while (ul.children.length > CHAT_MAX) ul.firstChild.remove();
+  if (low || e.id === myId) ul.scrollTop = ul.scrollHeight; // do not pull someone down who is reading older lines
+  if (e.id !== myId) { if (!chatSeen()) { chatNew++; chatBadge(); } SFX.jump(); }
+  say.set(e.id, { m: e.m, end: Date.now() + SAY_MS }); showSay(); setTimeout(showSay, SAY_MS + 50);
+}
+function showSay() {
+  if (HALL) HALL.list.forEach((p, i) => {
+    const li = $('lSlots').children[i], s = say.get(p.id), old = li && li.querySelector('.sSay'); if (!li) return;
+    if (!s || s.end <= Date.now()) { if (old) old.remove(); return; }
+    if (old && old.textContent === s.m) return; if (old) old.remove();
+    const b = el('div', 'sSay'); b.setAttribute('aria-hidden', 'true'); b.append(el('span', null, s.m)); li.append(b);
+  });
+}
+function openChat(on) {
+  if (on) closeHall();
+  $('lChat').classList.toggle('open', on); $('lTalk').setAttribute('aria-expanded', on);
+  if (on) { chatNew = 0; chatBadge(); $('chLog').scrollTop = 1e6; $('chIn').focus({ preventScroll: true }); }
+}
+$('lTalk').onclick = () => openChat(true);
+$('chClose').onclick = () => { openChat(false); $('lTalk').focus({ preventScroll: true }); };
+$('chForm').onsubmit = e => {
+  e.preventDefault(); const m = $('chIn').value.trim(), now = Date.now(); if (!m) return;
+  if (now - chatAt < 700) { toast('说慢一点 Slow down'); return; }
+  chatAt = now; send({ t: 'chat', m }); $('chIn').value = ''; $('chIn').focus({ preventScroll: true });
+};
+if (window.visualViewport) visualViewport.addEventListener('resize', () => $('hall').style.setProperty('--vv', visualViewport.height + 'px'));
+// ---- hall pop-ups: invite, ride ----
+const HALL_SHEETS = { invite: '邀请朋友 Invite', ride: '选座驾 Ride' };
 let hallSheet = '', hallFrom = null;
 function openHall(n) {
   hallSheet = n; hallFrom = document.activeElement; $('lsTitle').textContent = HALL_SHEETS[n]; document.querySelectorAll('#lSheet [data-sheet]').forEach(x => x.classList.toggle('hidden', x.dataset.sheet !== n));
   $('lSheet').classList.remove('hidden'); $('lsClose').focus({ preventScroll: true });
 }
 function closeHall() { if (!hallSheet) return; hallSheet = ''; $('lSheet').classList.add('hidden'); if (hallFrom && hallFrom.isConnected) hallFrom.focus({ preventScroll: true }); hallFrom = null; }
-function setupHall() { // the pickers are the same elements the home screen uses
-  document.querySelector('#lSheet [data-sheet=mode]').append($('modeBox')); document.querySelector('#lSheet [data-sheet=ride]').append($('rideBox')); setupInvite();
+function setupHall() { // the ride picker is the same element the home screen uses
+  document.querySelector('#lSheet [data-sheet=ride]').append($('rideBox')); setupInvite();
 }
-$('lCode').onclick = () => openHall('invite'); $('lMode').onclick = () => openHall('mode'); $('lRide').onclick = () => openHall('ride'); $('lsClose').onclick = closeHall;
+$('lCode').onclick = () => openHall('invite'); $('lRide').onclick = () => openHall('ride'); $('lsClose').onclick = closeHall;
+for (const b of $('lMd').children) b.onclick = () => setMode(b.dataset.m, gDiff);
+for (const b of $('lDf').children) b.onclick = () => setMode('boss', b.dataset.d);
 $('lSheet').onclick = e => { if (e.target === $('lSheet')) closeHall(); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHall(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeHall(); openChat(false); } });
 $('readyBtn').onclick = () => { const m = HALL && HALL.list.find(p => p.id === myId); if (m) send({ t: 'ready', v: m.rdy ? 0 : 1 }); };
 
 // ================= HOST =================
@@ -2868,7 +3032,7 @@ function onHostData(conn, d) {
     const taken = new Set([...players.values()].map(x => x.name)); let nm = name, k = 2; while (taken.has(nm)) nm = name.slice(0, 10) + k++;
     const spec = G.ph !== 'lobby';
     players.set(id, { id, name: nm, ch: Math.abs(parseInt(d.ch, 10) || 0) % CHARS.length, rd: rideOf(d.rd), conn, seen: Date.now(), spec });
-    conn.send({ t: 'welcome', id }); toast(nm + ' joined');
+    conn.send({ t: 'welcome', id }); if (CHAT.length) conn.send({ t: 'chatlog', l: CHAT }); toast(nm + ' joined');
     if (!spec) hostLobby();
     else if (G.mode === 'run') conn.send(G.over || runInitMsg());
     else { conn.send({ t: 'init', seed: G.seed, theme: G.theme, boss: G.boss ? 1 : 0, craters }); conn.send(stMsg()); log('👀 ' + nm + ' 加入观战 joined as a spectator'); }
@@ -3059,7 +3223,15 @@ function killTank(u, by, how) {
   const m = u.boss ? '🏆 ' + by.name + ' 给了 ' + u.name + ' 最后一击! landed the final blow!' : how === 'fall' ? '🌊 ' + u.name + ' 掉下去了! fell off!' : by && by.id !== u.id ? '💀 ' + u.name + ' 被 ' + by.name + ' 击倒! was knocked out by ' + by.name : '💀 ' + u.name + ' 自爆了! blew themselves up!';
   return m;
 }
+const CHAT = [];
+function hostChat(from, d) {
+  const p = players.get(from), m = String(d.m == null ? '' : d.m).replace(/\s+/g, ' ').trim().slice(0, 80), now = Date.now(); if (!p || !m) return;
+  p.said = (p.said || []).filter(t => now - t < 5000); if (p.said.length >= 10) return; p.said.push(now); // flood guard
+  const e = { id: from, n: p.name, m, ts: now }; CHAT.push(e); if (CHAT.length > CHAT_MAX) CHAT.shift();
+  broadcast({ t: 'chat', e });
+}
 function hostIn(from, d) {
+  if (d.t === 'chat') { hostChat(from, d); return; }
   if (d.t === 'rd') { const p = players.get(from), v = rideOf(d.v); if (p && p.rd !== v) { p.rd = v; if (G.ph === 'lobby') hostLobby(); } return; }
   if (d.t === 'ready') { const p = players.get(from); if (p && from !== 'host' && G.ph === 'lobby' && !!p.rdy !== !!d.v) { p.rdy = !!d.v; hostLobby(); } return; }
   if (G.ph === 'lobby' || G.ph === 'over') return;
