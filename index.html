@@ -887,7 +887,7 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
         <div data-sheet="set">
     <div class="grid2">
       <div><label>地图 Map</label>
-        <select id="mapSel"><option value="random">🎲 随机 Random</option><option value="hills">⛰️ 草地山丘 Hills</option><option value="islands">🏝️ 空中小岛 Islands</option><option value="canyon">🏜️ 沙漠峡谷 Canyon</option><option value="beach">🏖️ 阳光海湾 Beach</option><option value="temple">🏛️ 神殿遗迹 Temple</option><option value="space">🚀 星际战舰 Space</option></select></div>
+        <select id="mapSel"><option value="random">🎲 随机 Random</option><option value="hills">⛰️ 草地山丘 Hills</option><option value="islands">🏝️ 空中小岛 Islands</option><option value="canyon">🏜️ 沙漠峡谷 Canyon</option><option value="beach">🏖️ 阳光海湾 Beach</option><option value="temple">🏛️ 神殿遗迹 Temple</option><option value="space">🚀 星际战舰 Space</option><option value="jungle">🌴 热带雨林 Rainforest</option></select></div>
       <div id="turnBox"><label>回合时间 Turn time</label>
         <select id="turnSel"><option value="20">20 秒</option><option value="30" selected>30 秒</option><option value="45">45 秒</option></select></div>
     </div>
@@ -1729,7 +1729,8 @@ const THEMES = {
   canyon: { zh: '🏜️ 沙漠峡谷', rim: [238, 200, 120], hi: [255, 232, 176], dirt: [210, 140, 80], deep: [150, 88, 46], out: '#6b3414', rimD: 3, water: ['#3d9bd0', '#1f5c8f'], cr: 'rgba(110,50,20,.6)' },
   beach: { zh: '🏖️ 阳光海湾', rim: [255, 228, 156], hi: [255, 246, 210], dirt: [240, 196, 112], deep: [214, 150, 80], out: '#9a5622', rimD: 3, water: ['#27c3da', '#0b7fb0'], cr: 'rgba(150,90,40,.55)' },
   temple: { zh: '🏛️ 神殿遗迹', rim: [244, 218, 158], hi: [255, 244, 214], dirt: [232, 208, 168], deep: [190, 150, 104], out: '#6e4a26', rimD: 3, water: ['#3a7cc0', '#1e3f78'], cr: 'rgba(110,70,30,.55)' },
-  space: { zh: '🚀 星际战舰', rim: [80, 226, 236], hi: [200, 255, 255], dirt: [96, 112, 146], deep: [40, 48, 78], out: '#070a1c', rimD: 2, water: ['#7a2bd6', '#2a0a5a'], cr: 'rgba(10,15,40,.7)', void: 1 }
+  space: { zh: '🚀 星际战舰', rim: [80, 226, 236], hi: [200, 255, 255], dirt: [96, 112, 146], deep: [40, 48, 78], out: '#070a1c', rimD: 2, water: ['#7a2bd6', '#2a0a5a'], cr: 'rgba(10,15,40,.7)', void: 1 },
+  jungle: { zh: '🌴 热带雨林', rim: [72, 164, 58], hi: [172, 232, 96], dirt: [122, 90, 60], deep: [62, 50, 40], out: '#1c3318', rimD: 6, water: ['#3fb8a0', '#135a52'], cr: 'rgba(40,28,14,.65)', jg: 1 }
 };
 const THEME_KEYS = Object.keys(THEMES);
 const $ = id => document.getElementById(id);
@@ -1864,7 +1865,7 @@ function sceneBack(c, w, h, gy, th, t, cx, cy) {
   c.drawImage(bg, (w - bw) / 2 + Math.sin(t / 9) * 28, Math.min(0, Math.max(h - bh, gy - bh * 0.86)), bw, bh);
   c.save(); c.translate(cx, cy); c.rotate(t / 9); c.globalAlpha = 0.16; c.fillStyle = '#fff'; const ray = Math.max(w, h);
   for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-ray * 0.09, -ray); c.lineTo(ray * 0.09, -ray); c.fill(); } c.restore();
-  if (th !== 'space') for (let i = 0; i < 4; i++) { const sz = 22 + i * 7, span = w + sz * 6; cloudShape(c, (i * 0.27 * span + t * (7 + i * 4)) % span - sz * 3, h * (0.13 + (i * 37 % 23) / 100), sz, 'rgba(255,255,255,.8)'); }
+  if (th !== 'space' && th !== 'jungle') for (let i = 0; i < 4; i++) { const sz = 22 + i * 7, span = w + sz * 6; cloudShape(c, (i * 0.27 * span + t * (7 + i * 4)) % span - sz * 3, h * (0.13 + (i * 37 % 23) / 100), sz, 'rgba(255,255,255,.8)'); }
 }
 let homeTh = '', homeFade = 0, homeKey = '';
 function drawHome(ts) {
@@ -1982,8 +1983,25 @@ function fillCol(cx, top, bot) { top = Math.max(0, Math.floor(top)); bot = Math.
 function blob(cx0, cy0, hw, th) {
   for (let dx = -hw; dx <= hw; dx++) { const cx = Math.round(cx0 + dx); if (cx < 0 || cx >= MW) continue; const q = 1 - (dx / hw) ** 2; fillCol(cx, cy0 - 8 * Math.sqrt(q) - 2, cy0 + th * q + 3); }
 }
-function genTerrain(seed, th) {
+// rainforest: rock ledges sticking out of both sides with a drop in the middle.
+// [side, top, end of the flat part, tip, thickness (0 = down to the bottom)], x measured from that side
+const JG_PVP = [[-1, 110, 540, 690, 128], [-1, 400, 610, 745, 118], [-1, 690, 620, 800, 0], [1, 215, 440, 575, 108], [1, 580, 540, 640, 92]];
+// boss mode: the left ledges step outwards like stairs so everybody has a shot at the boss, who stands on the lower right one
+const JG_BOSS = [[-1, 110, 540, 660, 118], [-1, 400, 800, 925, 112], [-1, 690, 1080, 1210, 0], [1, 215, 110, 175, 100], [1, 500, 490, 570, 104]];
+function genJungle(R, boss) {
+  (boss ? JG_BOSS : JG_PVP).forEach(([sd, top, flat, tip, th]) => {
+    const a = R() * 6.28, b = R() * 6.28, dy = boss ? 0 : (R() - 0.5) * 20, dx = boss ? 0 : (R() - 0.5) * 36, T = th || H - top, slope = Math.min(T, 110);
+    for (let cx = 0; cx * C < tip + dx; cx++) {
+      const u = cx * C, q = clamp((u - flat - dx) / (tip - flat), 0, 1), flatTop = boss && sd > 0;
+      const y0 = top + dy + (flatTop ? 0 : 5 * Math.sin(u / 75 + a) + 2.5 * Math.sin(u / 31 + b)) + slope * 0.86 * Math.pow(q, 1.25);
+      const y1 = th ? top + dy + T + 7 * Math.sin(u / 58 + b) + 4 * Math.sin(u / 23 + a) + 22 * (1 - u / tip) - 12 * Math.pow(q, 3) : H;
+      fillCol(sd < 0 ? cx : MW - 1 - cx, y0 / C, y1 / C);
+    }
+  });
+}
+function genTerrain(seed, th, boss) {
   const R = rng(seed); mask.fill(0);
+  if (th === 'jungle') { genJungle(R, boss); return; }
   if (th === 'beach') {
     const k = [R() * 6.28, R() * 6.28, R() * 6.28];
     for (let cx = 0; cx < MW; cx++) {
@@ -2043,8 +2061,9 @@ function solid(x, y) { if (x < 0 || x >= W || y < 0 || y >= H) return false; ret
 // boss mode: an unbreakable platform for the boss, with clear sky above it. null in PvP.
 let arena = null;
 function makeTerrain(seed, th, boss) {
-  arena = null; genTerrain(seed, th); if (!boss) return;
+  arena = null; genTerrain(seed, th, boss); if (!boss) return;
   arena = { x0: 1510, x1: 1770, y: 500, h: 90 };
+  if (th === 'jungle') { for (let cx = arena.x0 / C; cx < arena.x1 / C; cx++) fillCol(cx, arena.y / C, (arena.y + arena.h) / C); return; }
   const a0 = arena.x0 / C, a1 = arena.x1 / C, top = arena.y / C, floating = th === 'space' || th === 'islands' || th === 'temple';
   for (let cx = a0 - 70; cx < Math.min(MW, a1 + 70); cx++) {
     const d = cx < a0 ? a0 - cx : cx >= a1 ? cx - a1 + 1 : 0, y1 = Math.min(MH, Math.floor(top + d * 0.7));
@@ -2062,6 +2081,8 @@ function carveMask(x, y, r) {
 }
 const standing = t => solid(t.x, t.y + 1) || solid(t.x - 6, t.y + 1) || solid(t.x + 6, t.y + 1);
 function settle(t) { let g = 0; while (solid(t.x, t.y - 1) && t.y > 0 && g++ < 200) t.y -= 1; g = 0; while (!standing(t) && t.y < H + 30 && g++ < 2000) t.y += 1; }
+// every surface at x from top to bottom: {y: where feet stand, c: bottom of the rock above}
+function surfaces(x) { const o = []; let c = -300, was = false; for (let y = 0; y < H; y += 2) { const s = solid(x, y); if (s && !was) o.push({ y: y - 1, c }); if (!s && was) c = y; was = s; } return o; }
 function groundAt(x) { for (let y = 0; y < H; y += 2) if (solid(x, y)) return y - 1; return null; }
 
 // ---------- sound (made in the browser, no files) ----------
@@ -2227,6 +2248,97 @@ function balloon(c, x, y, s, a, b) {
   within(c, p, () => { oval(c, 0, -12, 13, 58, b); [-40, 40].forEach(q => oval(c, q, -12, 12, 54, b)); oval(c, -20, -36, 12, 16, 'rgba(255,255,255,.4)'); });
   c.strokeStyle = dark(a, 0.45); c.lineWidth = 2.5; c.stroke(p); c.beginPath(); c.moveTo(-9, 40); c.lineTo(-7, 54); c.moveTo(9, 40); c.lineTo(7, 54); c.stroke(); rr(c, -10, 53, 20, 14, 3); c.fillStyle = '#b87a3e'; c.fill(); c.stroke(); c.restore();
 }
+// ---------- rainforest art ----------
+// leaf sprites grow upwards from (0,0) and are about 110 tall. tone 0 = near and dark ... 3 = far and misty
+const JG_TONE = [['#1f6a3c', '#134a2c', '#4f9a58', '#0c2f1c'], ['#38a04a', '#23783a', '#93d870', '#14401f'], ['#6cc850', '#42a040', '#d2f28c', '#1f5a28'], ['#6fb48a', '#5ea37c', '#8fcba0', '']];
+function jLeaf(kind, tone) {
+  const [a, b, v, line] = JG_TONE[tone];
+  return sprite('jg' + kind + tone, 150, 150, 75, 128, 2, c => {
+    c.lineCap = c.lineJoin = 'round';
+    if (kind === 'f') { // fern frond
+      const at = t => [34 * t * t, -112 * t + 14 * t * t], leafs = (col, lw, dx) => { c.strokeStyle = col; for (let i = 2; i < 15; i++) { const t = i / 15, p = at(t), l = 30 * Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.12)) + 3; c.lineWidth = lw * (1.25 - t * 0.65); [-1, 1].forEach(q => { c.beginPath(); c.moveTo(p[0] + dx, p[1]); c.quadraticCurveTo(p[0] + q * l * 0.6, p[1] - l * 0.42, p[0] + q * l, p[1] + l * 0.06); c.stroke(); }); } };
+      if (line) leafs(line, 9, 0); leafs(b, 6, 0); leafs(a, 4, 0.6);
+      c.strokeStyle = v; c.lineWidth = 2.2; c.beginPath(); c.moveTo(0, 0); for (let i = 1; i <= 14; i++) { const p = at(i / 14); c.lineTo(p[0], p[1]); } c.stroke(); return;
+    }
+    const mon = kind === 'm', p = new Path2D(mon ? 'M0,-6 C-14,14 -56,8 -57,-32 C-58,-70 -26,-98 2,-118 C28,-98 58,-70 57,-32 C56,8 14,14 0,-6Z' : 'M0,0 C-26,-20 -30,-74 4,-122 C32,-74 26,-20 0,0Z');
+    if (!mon) { c.strokeStyle = b; c.lineWidth = 5; c.beginPath(); c.moveTo(0, 18); c.lineTo(0, -4); c.stroke(); }
+    c.fillStyle = a; c.fill(p); c.save(); c.clip(p); c.fillStyle = b; c.fillRect(1, -130, 80, 150);
+    c.strokeStyle = v; c.globalAlpha = 0.75; c.lineWidth = 1.6; for (let y = -12; y > -100; y -= mon ? 17 : 10) [-1, 1].forEach(q => { c.beginPath(); c.moveTo(1, y); c.quadraticCurveTo(q * 26, y - 8, q * 60, y - (mon ? 12 : 26)); c.stroke(); });
+    c.restore(); c.strokeStyle = v; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -2); c.lineTo(2, -112); c.stroke();
+    if (line) { c.strokeStyle = line; c.lineWidth = 2.6; c.stroke(p); }
+    // the splits
+    c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000';
+    if (mon) [[-14, 0.2], [-34, 0.05], [-54, -0.12], [-73, -0.3]].forEach(([y, r], i) => [-1, 1].forEach(q => { c.save(); c.translate(q * (66 - i * 5), y); c.rotate(-q * r); c.beginPath(); c.ellipse(0, 0, 38 - i * 2, 6, 0, 0, 7); c.fill(); c.restore(); c.beginPath(); c.ellipse(q * 12, y - 8, 4.5, 2.6, q * 0.5, 0, 7); c.fill(); }));
+    else [[-34, -1], [-60, 1], [-78, -1]].forEach(([y, q]) => { c.beginPath(); c.moveTo(q * 40, y - 30); c.lineTo(q * 9, y); c.lineTo(q * 40, y - 20); c.fill(); });
+  });
+}
+function jPut(c, kind, tone, x, y, a, k) { c.save(); c.translate(x, y); c.rotate(a); put(c, jLeaf(kind, tone), k); c.restore(); }
+function jVine(c, x, y, len, sway, col, leaf, lw) {
+  c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + sway * 0.15, y + len * 0.55, x + sway, y + len); c.stroke();
+  c.fillStyle = leaf; c.beginPath(); for (let d = 9, i = 0; d < len; d += 9 + lw, i++) { const t = d / len, q = i % 2 ? 1 : -1, vx = x + 2 * (1 - t) * t * sway * 0.15 + t * t * sway + q * lw * 1.9, vy = y + 2 * (1 - t) * t * len * 0.55 + t * t * len; c.moveTo(vx, vy); c.ellipse(vx, vy, lw * 2.1, lw * 1.15, q * 0.6, 0, 7); } c.fill();
+}
+function jungleBg(c, R, BW, BH) {
+  c.fillStyle = vgrad(c, 0, BH, ['#2f8a6c', '#79c795', '#dcf5b8', '#a9dda0']); c.fillRect(0, 0, BW, BH);
+  const g = c.createRadialGradient(1000, 280, 20, 1000, 280, 700); g.addColorStop(0, 'rgba(255,253,214,.98)'); g.addColorStop(0.4, 'rgba(246,252,190,.6)'); g.addColorStop(1, 'rgba(230,250,180,0)'); c.fillStyle = g; c.fillRect(0, 0, BW, BH);
+  const mist = (y0, y1, a) => { c.fillStyle = vgrad(c, y0, y1, ['rgba(228,250,214,0)', 'rgba(228,250,214,' + a + ')']); c.fillRect(0, y0, BW, BH - y0); };
+  const clump = (x, y, r, col) => { c.fillStyle = col; for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(x + (R() - 0.5) * r * 2.6, y + (R() - 0.5) * r * 0.9, r * (0.45 + R() * 0.4), 0, 7); c.fill(); } };
+  const tree = (x, w, col, dark, top) => {
+    c.fillStyle = col; c.beginPath(); c.moveTo(x - w * 1.9, BH); c.bezierCurveTo(x - w * 0.6, BH - 90, x - w * 0.55, BH - 230, x - w * 0.42, top); c.lineTo(x + w * 0.42, top); c.bezierCurveTo(x + w * 0.55, BH - 230, x + w * 0.6, BH - 90, x + w * 1.9, BH); c.fill();
+    c.fillStyle = dark; c.beginPath(); c.moveTo(x + w * 0.1, top); c.lineTo(x + w * 0.42, top); c.bezierCurveTo(x + w * 0.55, BH - 230, x + w * 0.6, BH - 90, x + w * 1.9, BH); c.lineTo(x + w * 0.5, BH); c.bezierCurveTo(x + w * 0.2, BH - 200, x + w * 0.2, BH - 400, x + w * 0.1, top); c.fill();
+    c.strokeStyle = col; c.lineCap = 'round'; [[-1, 0.3], [1, 0.4]].forEach(([q, f]) => { const y = top + (BH - top) * f * (0.5 + R() * 0.5); c.lineWidth = w * 0.26; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + q * w * 1.4, y - 30, x + q * w * 2.3, y - 110); c.stroke(); });
+  };
+  // far trees
+  ridge(c, R, 600, 90, 1.7, '#b4dfae', BW, BH);
+  for (let i = 0; i < 15; i++) { const x = i * 142 + R() * 60, y = 330 + R() * 120; if (Math.abs(x - 1010) < 130) continue; tree(x, 17 + R() * 10, '#a3d3a6', '#97c99c', y); clump(x, y, 70 + R() * 22, '#a3d3a6'); }
+  mist(480, 860, 0.7);
+  // waterfall between two mossy cliffs
+  const cliff = (x0, x1, y, q) => { c.fillStyle = vgrad(c, y, 800, ['#7dbb8b', '#5d9c7c']); c.beginPath(); c.moveTo(x0, y + 30); c.quadraticCurveTo((x0 + x1) / 2, y - 34, x1, y + 14); c.lineTo(x1 + 26 * q, 800); c.lineTo(x0 - 26 * q, 800); c.fill(); c.strokeStyle = 'rgba(40,100,80,.25)'; c.lineWidth = 4; for (let i = 1; i < 5; i++) { const x = x0 + (x1 - x0) * i / 5; c.beginPath(); c.moveTo(x, y + 40 + R() * 40); c.lineTo(x + (R() - 0.5) * 24, 500 + R() * 200); c.stroke(); } clump((x0 + x1) / 2, y + 4, 46, '#8fcb8a'); clump(x0 + 10, y + 24, 34, '#84c284'); };
+  c.fillStyle = vgrad(c, 330, 790, ['#f6fffb', '#cdf3ee', '#ffffff']); c.fillRect(945, 338, 130, 460);
+  c.lineCap = 'round'; for (let i = 0; i < 34; i++) { const x = 950 + R() * 120, y = 345 + R() * 330; c.strokeStyle = i % 2 ? 'rgba(120,205,205,.5)' : 'rgba(255,255,255,.95)'; c.lineWidth = 2 + R() * 4; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 60 + R() * 90); c.stroke(); }
+  cliff(800, 950, 330, 1); cliff(1070, 1230, 318, 1);
+  oval(c, 1010, 806, 330, 34, '#8edccd'); oval(c, 1010, 802, 210, 18, '#c9f4ea'); for (let i = 0; i < 14; i++) oval(c, 930 + R() * 160, 776 + R() * 26, 26 + R() * 26, 14 + R() * 12, 'rgba(255,255,255,.5)');
+  // middle trees
+  [90, 330, 560, 1370, 1560, 1790, 1960].forEach(x => { const y = 130 + R() * 120; x += R() * 50 - 25; tree(x, 34 + R() * 12, '#6db183', '#5fa277', y); clump(x, y, 105, '#6db183'); clump(x + 60, y - 40, 80, '#7dbf8c'); });
+  mist(560, 900, 0.55);
+  // sun shafts
+  c.save(); for (let i = 0; i < 7; i++) { const a = -0.62 + i * 0.2 + R() * 0.06, w = 26 + R() * 44, x = 1000 + (i - 3) * 60, l = 980; c.fillStyle = vgrad(c, 0, 820, ['rgba(255,255,214,.42)', 'rgba(255,255,214,.16)', 'rgba(255,255,214,0)']); c.beginPath(); c.moveTo(x - w * 0.3, -40); c.lineTo(x + w * 0.3, -40); c.lineTo(x + Math.sin(a) * l + w * 1.6, 860); c.lineTo(x + Math.sin(a) * l - w * 1.6, 860); c.fill(); } c.restore();
+  // giant near trunks on both sides
+  [[200, 62], [1690, 70]].forEach(([x, w], k) => { tree(x, w, '#3f7f5c', '#336c4e', -20); c.strokeStyle = 'rgba(20,60,42,.35)'; c.lineWidth = 3; for (let i = 0; i < 9; i++) { const q = x + (R() - 0.5) * w * 0.7, y = 60 + R() * 560; c.beginPath(); c.moveTo(q, y); c.quadraticCurveTo(q + 8, y + 50, q - 2, y + 100); c.stroke(); } for (let i = 0; i < 7; i++) { const y = 130 + i * 95 + R() * 30, q = i % 2 ? 1 : -1; jPut(c, 'm', 1, x + q * w * 0.2, y, q * (1.2 + R() * 0.5), 0.55 + R() * 0.2); } c.fillStyle = '#d9845a'; for (let i = 0; i < 3; i++) { const y = 300 + i * 26; c.beginPath(); c.ellipse(x + w * 0.3, y + k * 90, 17 - i * 3, 7, 0, Math.PI, 0); c.fill(); } });
+  // vines: loops between the trunks, and long ones hanging from the canopy
+  c.lineWidth = 6; c.strokeStyle = '#3f7f5c'; [[-20, 150, 560, 170, 240], [180, 60, 760, 30, 210], [1300, 40, 1700, 90, 230], [1660, 180, 2020, 120, 270]].forEach(([a, b, x, y, d]) => { c.beginPath(); c.moveTo(a, b); c.quadraticCurveTo((a + x) / 2, b + d, x, y); c.stroke(); });
+  for (let i = 0; i < 26; i++) { const x = i * 80 + R() * 50, mid = Math.abs(x - 1000) < 380; jVine(c, x, -10, (mid ? 90 : 210) + R() * (mid ? 90 : 230), (R() - 0.5) * 30, '#35734f', '#4d9a5c', 3 + R() * 2); }
+  // canopy along the top, bushes along the bottom
+  for (let i = 0; i < 44; i++) { const x = i * 47 + (R() - 0.5) * 40, e = Math.min(1, Math.abs(x - 1000) / 900); jPut(c, i % 3 ? 'b' : 'm', i % 4 === 1 ? 1 : 0, x, -34 + e * 24, Math.PI + (R() - 0.5) * 1.1, 0.75 + e * 0.75 + R() * 0.2); }
+  for (let i = 0; i < 46; i++) { const x = i * 45 + (R() - 0.5) * 40, e = Math.min(1, Math.abs(x - 1000) / 900); jPut(c, 'fbm'[i % 3], i % 2 ? 1 : 0, x, 915, (R() - 0.5) * 1.1, 0.85 + e * 1.0 + R() * 0.3); }
+  for (let i = 0; i < 14; i++) { const x = R() < 0.5 ? R() * 620 : 1380 + R() * 620, y = 800 + R() * 70, col = ['#ff5f7e', '#ffb03a', '#e07bff'][i % 3]; for (let k = 0; k < 5; k++) oval(c, x + Math.cos(k * 1.256) * 8, y + Math.sin(k * 1.256) * 8, 7, 7, col); oval(c, x, y, 4.5, 4.5, '#fff2a0'); }
+  // big leaves reaching in from both sides
+  [[-10, 300, 1.25, 'm', 1.9], [-20, 470, 1.6, 'b', 2.1], [-10, 640, 1.1, 'm', 2.0], [2010, 260, -1.3, 'b', 2.1], [2015, 430, -1.6, 'm', 2.0], [2010, 620, -1.1, 'b', 2.2]].forEach(([x, y, a, k, z], i) => jPut(c, k, i % 2, x, y, a, z));
+}
+// plants standing on the ledges and vines hanging under them; each one goes when its ground is blown away
+let JV = [];
+function plantJungle(R) {
+  JV = []; let last = -99;
+  for (let x = 14; x < W - 14; x += 9) {
+    if (arena && x > arena.x0 - 12 && x < arena.x1 + 12) continue; const edge = Math.min(x, W - x) < 130;
+    surfaces(x).forEach(q => {
+      const r = R(); if (r < (edge ? 0.5 : 0.13)) { const room = q.y - q.c, k = Math.min(edge ? 0.75 + R() * 0.4 : 0.3 + R() * 0.16, room / 150); JV.push({ x, y: q.y + 1, d: 4, k, p: edge ? 'mbf'[Math.floor(R() * 3)] : R() < 0.7 ? 'f' : 'b', a: (R() - 0.5) * 0.7, ph: R() * 6.28, n: edge ? 3 : 2 }); }
+      if (q.c > 0 && R() < 0.3 && x - last > 12) { last = x; JV.push({ x, y: q.c - 2, d: -4, len: 24 + R() * Math.min(96, (q.y - q.c) * 0.5), ph: R() * 6.28, w: 1.5 + R() * 0.9 }); }
+    });
+    let b = H - 1; while (b > 0 && !solid(x, b)) b--; if (b > 0 && b < H - 8 && R() < 0.34) JV.push({ x, y: b - 1, d: -4, len: 26 + R() * Math.min(120, (H - b) * 0.6), ph: R() * 6.28, w: 1.5 + R() * 0.9 });
+  }
+}
+function drawJungle(c, ts, x0, x1) {
+  const t = ts / 1000, wind = S ? (S.wind || 0) : 0;
+  for (const v of JV) {
+    if (v.x < x0 - 120 || v.x > x1 + 120) continue; const sw = Math.sin(t * 1.1 + v.ph);
+    if (v.len) jVine(c, v.x, v.y, v.len, sw * 5 + wind * 1.2, '#2f6b35', '#58b048', v.w);
+    else for (let i = 0; i < v.n; i++) jPut(c, v.p, v.n > 2 && i === 0 ? 1 : 2, v.x + (i - 0.5) * 3, v.y + 3, v.a + (i - (v.n - 1) / 2) * 0.75 + sw * 0.035, v.k * (i === 1 ? 1 : 0.85));
+  }
+  // drifting leaves and fireflies
+  for (let i = 0; i < 16; i++) { const y = (i * 197 + t * (26 + i % 5 * 7)) % (H + 300) - 280, x = (((i * 331 + t * (wind * 9 + 8) + Math.sin(t * 0.9 + i) * 34) % W) + W) % W; if (x < x0 - 20 || x > x1 + 20) continue; c.globalAlpha = 0.9; jPut(c, 'b', i % 3 ? 2 : 1, x, y, Math.sin(t * 1.4 + i) * 1.2 + i, 0.13); }
+  for (let i = 0; i < 22; i++) { const x = (i * 457) % W + Math.sin(t * 0.5 + i * 2) * 40, y = 60 + (i * 283) % (H - 120) + Math.cos(t * 0.7 + i) * 26; if (x < x0 - 20 || x > x1 + 20) continue; c.globalAlpha = 0.35 + 0.65 * Math.max(0, Math.sin(t * 1.7 + i * 1.9)); drawGlow(c, x, y, 13, '#e6ff7a'); circ(c, x, y, 1.8, '#fbffd0'); }
+  c.globalAlpha = 1;
+}
 function buildBg(th) {
   if (BGS[th]) return BGS[th];
   const BW = 2000, BH = 900, cv2 = mkCv(BW, BH), c = cv2.getContext('2d'), R = rng(th.length * 7919 + 17);
@@ -2250,6 +2362,7 @@ function buildBg(th) {
     const bg2 = c.createLinearGradient(sx0, 0, sx0, 400); bg2.addColorStop(0, 'rgba(120,240,255,0)'); bg2.addColorStop(1, 'rgba(120,240,255,.35)'); c.fillStyle = bg2; c.fillRect(sx0 - 8, 0, 16, 190);
     return BGS[th] = cv2;
   }
+  if (th === 'jungle') { jungleBg(c, R, BW, BH); return BGS[th] = cv2; }
   const sky = { hills: ['#3aa6ff', '#9fd6ff', '#e6f7ff'], islands: ['#6a6cff', '#b69cff', '#ffd0ea'], canyon: ['#ff7a45', '#ffb36b', '#ffe8b0'], beach: ['#2b9cf0', '#7fcaff', '#dff4ff'], temple: ['#ff9a3c', '#ffc76b', '#fff0c8'] }[th] || ['#3aa6ff', '#e6f7ff'];
   c.fillStyle = vgrad(c, 0, BH, sky); c.fillRect(0, 0, BW, BH);
   if (th === 'hills') {
@@ -2342,6 +2455,10 @@ function paintTex(c, P, th, R) {
         else { c.fillStyle = '#fff1e0'; c.beginPath(); c.moveTo(x, y + s * 0.6); c.arc(x, y, s, Math.PI * 1.1, Math.PI * 1.9); c.closePath(); c.fill(); c.strokeStyle = 'rgba(200,140,100,.7)'; c.lineWidth = 1; c.beginPath(); for (let k = -2; k <= 2; k++) { c.moveTo(x, y + s * 0.6); c.lineTo(x + k * s * 0.35, y - s * 0.8); } c.stroke(); }
       }
     } else {
+      if (th === 'jungle') {
+        c.lineCap = 'round'; for (let i = 0; i < 150; i++) { let x = R() * W, y = R() * H; c.strokeStyle = i % 3 ? 'rgba(176,132,84,.5)' : 'rgba(40,28,18,.45)'; c.lineWidth = 2 + R() * 4; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 3; k++) { const nx = x + (R() - 0.5) * 60, ny = y + 14 + R() * 22; c.quadraticCurveTo(x + (R() - 0.5) * 40, (y + ny) / 2, nx, ny); x = nx; y = ny; } c.stroke(); }
+        for (let i = 0; i < 260; i++) { const x = R() * W, y = R() * H, r = 5 + R() * 13; c.fillStyle = i % 2 ? 'rgba(86,150,62,.42)' : 'rgba(58,112,50,.42)'; c.beginPath(); c.ellipse(x, y, r * 1.5, r * 0.7, 0, 0, 7); c.fill(); }
+      }
       c.fillStyle = 'rgba(0,0,0,.12)'; for (let y = 60; y < H; y += 50 + R() * 40) { c.beginPath(); c.moveTo(0, y); for (let x = 0; x <= W; x += 50) c.lineTo(x, y + 6 * Math.sin(x / 70 + y)); c.lineTo(W, y + 4); c.lineTo(0, y + 4); c.fill(); }
       for (let i = 0; i < 120; i++) { const x = R() * W, y = R() * H, r = 4 + R() * 7; c.fillStyle = 'rgba(120,120,130,.8)'; c.beginPath(); c.ellipse(x, y, r, r * 0.7, R(), 0, Math.PI * 2); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(x - r * 0.3, y - r * 0.25, r * 0.35, r * 0.22, 0, 0, Math.PI * 2); c.fill(); }
     }
@@ -2371,6 +2488,10 @@ function deco(c, th, x, y, R) {
   } else if (th === 'temple') {
     if (r < 0.35) { c.strokeStyle = '#4f8f3a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y + 1); c.quadraticCurveTo(x + 4, y + 10, x + 1, y + 20); c.stroke(); c.fillStyle = '#5fa848'; for (let k = 0; k < 4; k++) { c.beginPath(); c.ellipse(x + (k % 2 ? 4 : -2), y + 4 + k * 4.5, 3, 1.8, k % 2 ? 0.6 : -0.6, 0, Math.PI * 2); c.fill(); } }
     else if (r < 0.6) { c.strokeStyle = '#7aa848'; c.lineWidth = 1.2; c.beginPath(); for (let k = -2; k <= 2; k++) { c.moveTo(x, y + 1); c.lineTo(x + k * 2.5, y - 6); } c.stroke(); }
+  } else if (th === 'jungle') {
+    if (r < 0.5) { c.strokeStyle = ['#3f9a3a', '#62bc44', '#2c7f34'][Math.floor(R() * 3)]; c.lineWidth = 1.9; c.lineCap = 'round'; c.beginPath(); for (let k = -2; k <= 2; k++) { c.moveTo(x + k * 1.5, y + 1); c.quadraticCurveTo(x + k * 2.6, y - 7, x + k * 5, y - 7 - R() * 6); } c.stroke(); }
+    else if (r < 0.68) { const h = 6 + R() * 5; c.fillStyle = '#fff0d8'; c.fillRect(x - 1.8, y - h, 3.6, h + 1); c.fillStyle = R() < 0.6 ? '#f0504a' : '#ffab3a'; c.beginPath(); c.ellipse(x, y - h, 6.5, 5, 0, Math.PI, 0); c.fill(); c.fillStyle = '#fff'; c.fillRect(x - 3.4, y - h - 3, 2, 1.6); c.fillRect(x + 1.2, y - h - 3.6, 2, 1.6); }
+    else if (r < 0.86) { c.strokeStyle = '#3f9a3a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y + 1); c.lineTo(x, y - 9); c.stroke(); c.fillStyle = ['#ff4f7a', '#ff9a2e', '#d873ff'][Math.floor(R() * 3)]; for (let k = 0; k < 5; k++) { c.beginPath(); c.arc(x + Math.cos(k * 1.256 - 1.57) * 3.2, y - 11 + Math.sin(k * 1.256 - 1.57) * 3.2, 2.6, 0, 7); c.fill(); } c.fillStyle = '#fff2a0'; c.beginPath(); c.arc(x, y - 11, 1.7, 0, 7); c.fill(); }
   } else if (th === 'space') {
     if (r < 0.35) { c.fillStyle = '#9aa8c8'; c.fillRect(x - 1, y - 14, 2, 14); c.fillStyle = R() < 0.5 ? '#ff4d6d' : '#5af0ff'; c.beginPath(); c.arc(x, y - 15, 2.6, 0, Math.PI * 2); c.fill(); }
     else if (r < 0.6) { c.fillStyle = '#3a4668'; c.fillRect(x - 7, y - 5, 14, 5); c.fillStyle = '#5af0ff'; c.fillRect(x - 5, y - 4, 10, 1.5); }
@@ -2402,6 +2523,7 @@ function buildTerr() {
   trimSurface(tctx, P);
   decorate(tctx, theme, R);
   if (arena) paintArena(tctx);
+  if (P.jg) plantJungle(R); else JV = [];
 }
 // thick scalloped grass / sand edge along every walkable surface (paint only, stays inside the terrain shape)
 function trimSurface(c, P) {
@@ -2428,6 +2550,7 @@ function carveVis(x, y, r) {
   tctx.globalCompositeOperation = 'destination-out'; tctx.beginPath(); tctx.arc(x, y, r, 0, Math.PI * 2); tctx.fill();
   tctx.globalCompositeOperation = 'source-atop'; tctx.strokeStyle = (THEMES[theme] || THEMES.hills).cr; tctx.lineWidth = 7; tctx.beginPath(); tctx.arc(x, y, r + 3, 0, Math.PI * 2); tctx.stroke(); tctx.restore();
   sweepVis(x, y, r + 22);
+  if (JV.length) JV = JV.filter(v => solid(v.x, v.y + v.d));
 }
 // wipe outline and plants left hanging where the ground under them is gone
 function sweepVis(x, y, r) {
@@ -2711,6 +2834,8 @@ function frame(ts) {
   cloudOff += ((S ? S.wind : 0) * 14 + 4) * dt;
   if (P.void) {
     for (let i = 0; i < 24; i++) { const a = 0.5 + 0.5 * Math.sin(ts / 400 + i * 1.7); ctx.fillStyle = 'rgba(255,255,255,' + a + ')'; const x = ((i * 733) % 997) / 997 * cw, y = ((i * 397) % 991) / 991 * ch * 0.7; ctx.fillRect(x, y, 2 * dpr, 2 * dpr); }
+  } else if (P.jg) { // leaves in the upper corners, between the backdrop and the ledges
+    const z = Math.min(cw, ch) / 420, q = Math.sin(ts / 1500) * 0.03; [[0, 2.5, 'm', 1.5], [0, 1.9, 'b', 1.7], [0, 3.0, 'f', 1.6]].forEach(([y, a, k, m], i) => { jPut(ctx, k, i === 1 ? 1 : 0, -6, y - 6, a + q, m * z); jPut(ctx, k, i === 2 ? 1 : 0, cw + 6, y - 6, -a - q, m * z); });
   } else {
     for (let i = 0; i < 4; i++) {
       const span = cw + 400, cx = (((i * 467 + cloudOff * dpr * (0.5 + i * 0.15)) % span) + span) % span - 200, cy = ch * (0.07 + ((i * 53) % 25) / 100);
@@ -2724,7 +2849,7 @@ function frame(ts) {
     ctx.fillStyle = P.void ? 'rgba(255,120,255,.75)' : 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(-600, H - 8);
     for (let x = -600; x <= W + 600; x += 20) ctx.lineTo(x, H - 9 + Math.sin(x * 0.03 + ts / 450) * 3); ctx.lineTo(W + 600, H - 4); ctx.lineTo(-600, H - 4); ctx.fill();
     ctx.fillStyle = P.void ? 'rgba(200,120,255,.35)' : 'rgba(255,255,255,.3)'; for (let x = -600; x < W + 600; x += 70) { ctx.fillRect(x + (cloudOff % 70), H + 14 + Math.sin(x * 0.05 + ts / 500) * 3, 26, 2); } }
-  ctx.drawImage(terr, 0, 0);
+  ctx.drawImage(terr, 0, 0); if (P.jg) drawJungle(ctx, ts, cam.x - cam.vw / 2, cam.x + cam.vw / 2);
   ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(-600, -1200, 600, 3200); ctx.fillRect(W, -1200, 600, 3200);
   const mine = myTurn();
   drawDrops(ts); drawWarn(ts);
@@ -4442,7 +4567,7 @@ let HALL = null, hallKey = '';
 const hallT = new Map(); // id -> {t: arrival time, r: ready, hop: last hop}
 const MODE_TX = { pvp: '⚔️ 个人大乱斗', boss: '👹 合作打 Boss', run: '🏃 天天酷跑', mum: '🏺 木乃伊迷宫', draw: '🎨 你画我猜' }, modeTx = d => (MODE_TX[d.mode] || '') + (d.mode === 'draw' ? ' · ' + dgSetTx(d.ds) : d.mode === 'mum' ? ' · ' + lvTx(d.lv | 0) : d.mode === 'boss' ? ' · ' + (DIFF[d.diff] || DIFF.normal).zh.split(' ')[0] + (d.bk ? ' · ' + bossTx(d.bk) : '') : '');
 function renderHall(d) {
-  const first = $('hall').classList.contains('hidden'), host = role === 'host', now = performance.now(), list = d.list, need = minOf(d.mode), old = d.mode === 'draw' && list.some(p => p.old);
+  const first = $('hall').classList.contains('hidden'), host = role === 'host', now = performance.now(), list = d.list, need = minOf(d.mode), old = list.some(p => d.mode === 'draw' ? p.old : jgMap(d) && p.jo);
   if (!first && !host && HALL && modeTx(HALL) !== modeTx(d)) { toast('房主换了模式: ' + modeTx(d)); SFX.jump(); }
   HALL = d;
   if (first) { hallT.clear(); hallKey = ''; closeHall(); openChat(false); show('hall'); $('chLog').scrollTop = 1e6; }
@@ -4458,7 +4583,7 @@ function renderHall(d) {
     if (!p) { const b = el('button', 'sAdd'); b.type = 'button'; b.append(el('b', null, '＋'), el('span', null, '等待加入')); b.onclick = () => openHall('invite'); li.append(b); ul.append(li); continue; }
     const isHost = p.id === 'host', me = p.id === myId, tag = el('div', 'sTag');
     li.className = (isHost ? 'host' : p.off ? 'off' : p.rdy ? 'ready' : '') + (me ? ' me' : '');
-    tag.append(el('b', null, p.name), el('small', null, p.old ? '⚠️ 旧版, 请刷新' : (me ? '你 · ' : '') + CHARS[p.ch % CHARS.length].n + (d.mode === 'run' ? ' · ' + RIDES[rideOf(p.rd)].i : '')));
+    tag.append(el('b', null, p.name), el('small', null, p.old || (p.jo && jgMap(d)) ? '⚠️ 旧版, 请刷新' : (me ? '你 · ' : '') + CHARS[p.ch % CHARS.length].n + (d.mode === 'run' ? ' · ' + RIDES[rideOf(p.rd)].i : '')));
     li.append(el('span', 'sBad', isHost ? '👑 房主' : p.off ? '离线' : p.rdy ? '✔ 已准备' : '未准备'), tag);
     if (host && !isHost) { const k = el('button', 'sKick', '✕'); k.type = 'button'; k.setAttribute('aria-label', '移除 Remove ' + p.name); k.onclick = () => kickAsk(p); li.append(k); }
     ul.append(li);
@@ -4603,7 +4728,7 @@ const isOffline = id => { const p = players.get(id); return !p || (id !== 'host'
 function sendTo(id, m) { if (id === 'host') { onMsg(m); return; } const p = players.get(id); if (p && p.conn && p.conn.open) { try { p.conn.send(m); } catch (_) {} } }
 function broadcast(m, except) { for (const id of [...players.keys()]) if (id !== except) sendTo(id, m); }
 function log(m) { broadcast({ t: 'log', m }); }
-function pubList() { return [...players.values()].map(p => ({ id: p.id, name: p.name, ch: p.ch | 0, rd: p.rd | 0, spec: !!p.spec, rdy: !!p.rdy, off: isOffline(p.id), old: !!p.old })); }
+function pubList() { return [...players.values()].map(p => ({ id: p.id, name: p.name, ch: p.ch | 0, rd: p.rd | 0, spec: !!p.spec, rdy: !!p.rdy, off: isOffline(p.id), old: !!p.old, jo: !!p.jo })); }
 let lobbyKey = '';
 function hostLobby(quiet) {
   const m = { t: 'lobby', list: pubList(), mode: gMode, diff: gDiff, bk: gBoss, lv: mLv, ds: dgSet(), map: $('mapSel').value, v: 1 }, key = JSON.stringify(m);
@@ -4620,7 +4745,7 @@ function onHostData(conn, d) {
     const name = String(d.name || '').trim().slice(0, 12) || 'Player';
     const taken = new Set([...players.values()].map(x => x.name)); let nm = name, k = 2; while (taken.has(nm)) nm = name.slice(0, 10) + k++;
     const spec = G.ph !== 'lobby';
-    players.set(id, { id, name: nm, ch: Math.abs(parseInt(d.ch, 10) || 0) % CHARS.length, rd: rideOf(d.rd), conn, seen: Date.now(), spec, old: !(d.v >= 4) });
+    players.set(id, { id, name: nm, ch: Math.abs(parseInt(d.ch, 10) || 0) % CHARS.length, rd: rideOf(d.rd), conn, seen: Date.now(), spec, old: !(d.v >= 4), jo: !(d.v >= 5) });
     conn.send({ t: 'welcome', id }); if (CHAT.length) conn.send({ t: 'chatlog', l: CHAT }); toast(nm + ' joined');
     if (!spec) hostLobby();
     else if (G.mode === 'run') conn.send(G.over || runInitMsg());
@@ -4665,20 +4790,33 @@ function spawnAt(i, n, lo, hi) {
   for (let k = 0; k < 160; k++) { const x = clamp(Math.round(base + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 12), 30, far), g = groundAt(x); if (g != null && solid(x, g + 20)) return { x, y: g }; }
   const x = Math.round(base), g = groundAt(x); return { x, y: g == null ? H / 2 : g };
 }
+// rainforest: share the players out over the ledges. Slots are filled in this order, so small games start with a fair pair
+function spawnJungle(n, boss) {
+  const L = boss ? JG_BOSS : JG_PVP, pr = [[1, 4], [0, 3], [1, 3]][Math.floor(Math.random() * 3)];
+  const use = (boss ? [1, 2, 0, 1, 0, 2, 1, 0] : n === 2 ? pr : [1, 4, 0, 3, 2, 4, 1, 0]).slice(0, n), cnt = {}, seen = {}; use.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; });
+  return use.map(k => {
+    const [sd, top, flat] = L[k], over = boss && k ? L[k - 1][3] - (k === 1 ? 20 : -5) : flat * 0.42, m = seen[k] = (seen[k] || 0) + 1, c = cnt[k], hi = flat - 24;
+    const u = c === 1 ? hi - 30 - Math.random() * 40 : over + (hi - over) * (m - 1) / (c - 1), x = Math.round(sd < 0 ? u : W - u);
+    const s = surfaces(x).reduce((b, q) => Math.abs(q.y - top) < Math.abs(b.y - top) ? q : b); return { x, y: s.y };
+  });
+}
+// people on an older page do not know this map and would see different ground
+const jgOld = () => [...players.values()].some(p => p.jo), jgMap = d => d.map === 'jungle' && (d.mode === 'pvp' || d.mode === 'boss');
 function startGame() {
   const ids = [...players.keys()]; if (ids.length < minP() || [...players.values()].some(p => p.id !== 'host' && !p.rdy)) return;
   if (gMode === 'run') { startRun(ids); return; }
   if (gMode === 'mum') { startMum(ids); return; }
   if (gMode === 'draw') { if (![...players.values()].some(p => p.old)) startDraw(ids); return; }
   const boss = gMode === 'boss';
-  const themes = THEME_KEYS, ms = $('mapSel').value;
+  const ms = $('mapSel').value, themes = jgOld() ? THEME_KEYS.filter(k => k !== 'jungle') : THEME_KEYS; if (ms === 'jungle' && jgOld()) return;
   G = { ph: 'turn', seed: Math.floor(Math.random() * 2e9), theme: ms === 'random' ? themes[Math.floor(Math.random() * themes.length)] : ms,
     wind: 0, cur: null, order: shuffle(ids.slice()), idx: -1, turnMs: (+$('turnSel').value || 30) * 1000, windOn: $('windSel').value === '1',
     round: 0, deaths: 0, usedNow: {}, turnNo: 0, dl: 0, nt: 0, dirty: false };
   makeTerrain(G.seed, G.theme, boss); craters = []; T.clear();
+  const js = G.theme === 'jungle' ? spawnJungle(G.order.length, boss) : null;
   G.order.forEach((id, i) => {
     const p = players.get(id); p.spec = false;
-    const sp = boss ? spawnAt(i, G.order.length, 480, 1280) : spawnAt(i, G.order.length, 0, W), it = {}; IK.forEach(k => { it[k] = ITEMS[k].n; });
+    const sp = js ? js[i] : boss ? spawnAt(i, G.order.length, 480, 1280) : spawnAt(i, G.order.length, 0, W), it = {}; IK.forEach(k => { it[k] = ITEMS[k].n; });
     const t = { id, name: p.name, x: sp.x, y: sp.y, hp: 100, a: 45, f: boss || sp.x < W / 2 ? 1 : -1, al: true, fz: false, sh: false, st: STAM, it, mv: 0, mvAt: 0, dmg: 0, kills: 0, c: COLORS[i % COLORS.length], ch: p.ch | 0, dOrd: 0, cd: 2, bu: 0 };
     settle(t); T.set(id, t);
   });
@@ -4720,14 +4858,14 @@ function bossFire() {
   if (B.regen && b.hp < b.mx) { const v = Math.min(b.mx - b.hp, Math.round(b.mx * B.regen)); b.hp += v; broadcast({ t: 'fx', k: 'rgn', id: b.id, v }); log('💚 ' + b.name + ' 回血 +' + v); }
   const add = (r, t0, rad, dmg) => {
     const sh = { p: r.path, t0, k, ex: null, hits: [], b: null };
-    if (r.end) { sh.ex = { x: Math.round(r.end.x), y: Math.round(r.end.y), r: rad }; sh.hits = explode(r.end.x, r.end.y, rad, dmg, k, b); }
+    if (r.end) { sh.ex = { x: Math.round(r.end.x), y: Math.round(r.end.y), r: rad }; sh.hits = explode(sh.ex.x, sh.ex.y, rad, dmg, k, b); }
     shells.push(sh); end = Math.max(end, t0 + (r.path.length / 2 - 1) / 30);
   };
   if (K.ty === 'b') {
     const n = clamp(Math.ceil(hs.length / 2) + (b.rg ? 1 : 0), 1, 5), ax = G.wind * WIND_A, ox = b.x + b.f * 34, oy = b.y - 60;
     for (let i = 0; i < n; i++) {
       const t = hs[i % hs.length], gx = t.x + (Math.random() * 2 - 1) * D.err, gy = t.y - 20; let best = null, bd = Infinity;
-      for (const s of [1.5, 1.9, 2.3, 2.7, 3.1]) {
+      for (const s of G.theme === 'jungle' ? [0.8, 1.1, 1.5, 1.9, 2.3, 2.7, 3.1] : [1.5, 1.9, 2.3, 2.7, 3.1]) {
         const r = simShell(ox, oy, (gx - ox) / s - ax * s / 2, (gy - oy) / s - GRAV * s / 2, false, BOSS_ID), e = r.end ? Math.hypot(r.end.x - gx, r.end.y - gy) : 1e6;
         if (e < bd) { bd = e; best = r; }
       }
@@ -4785,11 +4923,11 @@ function spawnDrop(forceFloat) {
   let tot = 0; BK.forEach(k => { tot += BUFFS[k].w; }); let r = Math.random() * tot, k = BK[0];
   for (const kk of BK) { r -= BUFFS[kk].w; if (r <= 0) { k = kk; break; } }
   for (let tries = 0; tries < 30; tries++) {
-    const x = 60 + Math.round(Math.random() * ((G.boss ? 1500 : W) - 120)), g = groundAt(x);
+    const x = 60 + Math.round(Math.random() * ((G.boss ? 1500 : W) - 120)), lv = G.theme === 'jungle' ? surfaces(x) : [], on = lv[Math.floor(Math.random() * lv.length)], g = on ? on.y : groundAt(x);
     if ([...T.values()].some(t => t.al && Math.abs(t.x - x) < (t.boss ? 110 : 50)) || G.drops.some(d => Math.abs(d.x - x) < 60)) continue;
     const fl = forceFloat || g == null || Math.random() < 0.35;
     let y;
-    if (fl) { const top = 110, bot = (g == null ? H * 0.6 : g - 90); if (bot <= top) continue; y = Math.round(top + Math.random() * (bot - top)); if (solid(x, y) || solid(x, y - 14)) continue; }
+    if (fl) { const top = on ? Math.max(110, on.c + 34) : 110, bot = (g == null ? H * 0.6 : g - 90); if (bot <= top) continue; y = Math.round(top + Math.random() * (bot - top)); if (solid(x, y) || solid(x, y - 14)) continue; }
     else { if (g < 40 || solid(x, g - 20)) continue; y = g; }
     const dp = { id: ++G.dropN, k, x, y, fl: fl ? 1 : 0 }; G.drops.push(dp); return dp;
   }
@@ -5117,7 +5255,7 @@ function joinGame(code) {
   peer.on('open', () => {
     hostConn = peer.connect(PREFIX + code, { reliable: true });
     hostConn.on('open', () => {
-      clearTimeout(timeout); hostConn.send({ t: 'join', name: getName(), ch: myChar, rd: myRide, v: 4 }); setupHall();
+      clearTimeout(timeout); hostConn.send({ t: 'join', name: getName(), ch: myChar, rd: myRide, v: 5 }); setupHall();
       setInterval(() => { if (hostConn.open) { try { hostConn.send({ t: 'ping' }); } catch (_) {} } }, 3000);
     });
     hostConn.on('data', onMsg);
