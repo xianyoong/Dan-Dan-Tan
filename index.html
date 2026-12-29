@@ -114,6 +114,18 @@ ol.plist{list-style:none;padding:0;margin:10px 0;text-align:start}
 .items .it-pow{--c:#ff7a2f}
 .items .it-heal{--c:#3ef08a}
 .items .it-shd{--c:#4da3ff}
+/* character skill button */
+.skb{--c:#7b6cff;position:relative;display:flex;align-items:center;gap:10px;inline-size:100%;margin:8px 0 0;padding:6px 12px;border:3px solid #ffe28a;border-radius:16px;color:#fff;text-align:start;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 60%,#fff),var(--c) 46%,color-mix(in srgb,var(--c) 62%,#10081f));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 40%,#10081f),inset 0 2px 0 rgba(255,255,255,.5)}
+.skb i{flex:none;display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:50%;font-size:24px;font-style:normal;background:radial-gradient(circle at 35% 28%,#fff,color-mix(in srgb,var(--c) 30%,#fff) 55%,var(--c));border:2px solid #fff}
+.skb span{flex:1;min-inline-size:0;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.skb b{display:block;font-size:16px;line-height:1.2;letter-spacing:1px}
+.skb small{display:block;font-size:11.5px;line-height:1.25;font-weight:700}
+.skb em{flex:none;padding:4px 8px;border-radius:12px;background:#fff3b0;color:#8a2a08;font-style:normal;font-size:13px;font-weight:900;text-align:center}
+.skb.on{filter:brightness(1.12);outline:3px solid #fff;animation:skP .7s infinite alternate}
+@keyframes skP{to{box-shadow:0 4px 0 color-mix(in srgb,var(--c) 40%,#10081f),0 0 18px 5px var(--c)}}
+.skb.wait{background:linear-gradient(180deg,#6a7290,#3a415e 50%,#232840);border-color:#8a90a8;box-shadow:0 4px 0 #14182c}
+.skb.wait i{filter:grayscale(1) brightness(.7)}
+.skb.wait em::after{content:" 回合"}
 .sel{font-size:13px;color:#ffd740;font-weight:700;min-block-size:18px;margin-block-start:4px}
 .log{padding:8px}
 .log ul{list-style:none;padding:0;margin:0;text-align:start;font-size:13px;max-block-size:150px;overflow:auto}
@@ -174,6 +186,12 @@ ol.plist{list-style:none;padding:0;margin:10px 0;text-align:start}
   body.ingame .fire .fbPow{inset-inline-end:auto;inset-block-start:auto;inset-block-end:-30px;inset-inline-start:50%;transform:translateX(-50%);font-size:20px}
   body.ingame .fire.chg .fbIcon{display:none}
   body.ingame .fire.chg .fbPow{inset-block-end:auto;inset-block-start:14px;font-size:26px;color:#fff}
+  body.ingame .skb{position:absolute;margin:0;inset-block-end:calc(136px + env(safe-area-inset-bottom));inset-inline-end:calc(98px + env(safe-area-inset-right));inline-size:70px;block-size:70px;border-radius:50%;padding:0;justify-content:center;z-index:2}
+  body.ingame .skb i{inline-size:58px;block-size:58px;font-size:29px;border:none;background:none;margin-block-start:-10px}
+  body.ingame .skb span{position:absolute;inset-inline:-14px;inset-block-end:3px;text-align:center;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 2px #000}
+  body.ingame .skb b{font-size:12px;letter-spacing:0;white-space:nowrap}
+  body.ingame .skb small{display:none}
+  body.ingame .skb em{position:absolute;inset-block-start:-7px;inset-inline-end:-8px;padding:2px 7px;font-size:11px}
   body.ingame .log{position:absolute;margin:0;inset-block-start:44px;inset-inline-start:calc(8px + env(safe-area-inset-left));inline-size:min(300px,36vw);padding:3px 6px;background:rgba(8,12,32,.4);border:none;border-radius:10px;box-shadow:none}
   body.ingame .log ul{max-block-size:32px;overflow:hidden;font-size:11px}
   body.ingame .log li{padding:1px 2px;border:none;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -225,6 +243,12 @@ ol.plist{list-style:none;padding:0;margin:10px 0;text-align:start}
   body.ingame.fland .fire .fbPow{inset-inline-end:auto;inset-block-start:auto;inset-block-end:-30px;inset-inline-start:50%;transform:translateX(-50%);font-size:20px}
   body.ingame.fland .fire.chg .fbIcon{display:none}
   body.ingame.fland .fire.chg .fbPow{inset-block-end:auto;inset-block-start:14px;font-size:26px;color:#fff}
+  body.ingame.fland .skb{position:absolute;margin:0;inset-block-end:calc(136px + env(safe-area-inset-left));inset-inline-end:calc(98px + env(safe-area-inset-top));inline-size:70px;block-size:70px;border-radius:50%;padding:0;justify-content:center;z-index:2}
+  body.ingame.fland .skb i{inline-size:58px;block-size:58px;font-size:29px;border:none;background:none;margin-block-start:-10px}
+  body.ingame.fland .skb span{position:absolute;inset-inline:-14px;inset-block-end:3px;text-align:center;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 2px #000}
+  body.ingame.fland .skb b{font-size:12px;letter-spacing:0;white-space:nowrap}
+  body.ingame.fland .skb small{display:none}
+  body.ingame.fland .skb em{position:absolute;inset-block-start:-7px;inset-inline-end:-8px;padding:2px 7px;font-size:11px}
   body.ingame.fland .log{position:absolute;margin:0;inset-block-start:44px;inset-inline-start:calc(8px + env(safe-area-inset-bottom));inline-size:min(300px,36vw);padding:3px 6px;background:rgba(8,12,32,.4);border:none;border-radius:10px;box-shadow:none}
   body.ingame.fland .log ul{max-block-size:32px;overflow:hidden;font-size:11px}
   body.ingame.fland .log li{padding:1px 2px;border:none;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -399,10 +423,10 @@ body.fland #qLv .hBox{max-block-size:calc(100vw - 20px)}
 #qLv .qlG button.on{outline:3px solid #ff4a10;outline-offset:1px}
 #qLv .qlG button:disabled{opacity:1;background:#8a6a40;filter:none}
 #qLv .qlG small{font-size:8px;letter-spacing:-1px;min-block-size:10px;margin:0}
-:is(#menu #mLvBtn,#hall #lLv){inline-size:auto;margin:0;padding:6px 14px;min-block-size:38px;border:3px solid #ffd98a;border-radius:20px;background:linear-gradient(180deg,#a8521c,#6a2c10);color:#fff;font-size:14px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #3a1a0c}
+:is(#menu #mLvBtn,#hall #lLv,#hall #lDs){inline-size:auto;margin:0;padding:6px 14px;min-block-size:38px;border:3px solid #ffd98a;border-radius:20px;background:linear-gradient(180deg,#a8521c,#6a2c10);color:#fff;font-size:14px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #3a1a0c}
 #menu #mLvBtn{inline-size:100%;margin-block-start:8px}
-:is(#menu #mLvBtn,#hall #lLv).hidden{display:none}
-#hall #lLv:disabled{opacity:1}
+:is(#menu #mLvBtn,#hall #lLv,#hall #lDs).hidden{display:none}
+#hall :is(#lLv,#lDs):disabled{opacity:1}.lSeg i{font-style:normal}
 #qPad{position:absolute;inset-block-end:calc(14px + env(safe-area-inset-bottom));inset-inline-end:calc(16px + env(safe-area-inset-right));display:grid;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,60px);gap:3px;direction:ltr}
 #mum #qPad button{inline-size:60px;block-size:60px;min-block-size:0;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:900;line-height:1;text-shadow:0 2px 0 rgba(60,20,10,.7);border:3px solid transparent;border-radius:18px;touch-action:none;box-shadow:0 0 0 2px #4a2408,0 4px 0 2px #4a2408;background:radial-gradient(ellipse 60% 30% at 50% 14%,rgba(255,255,255,.7),rgba(255,255,255,0)) padding-box,linear-gradient(180deg,#ffc14a,#f07a12 60%,#c84e0a) padding-box,linear-gradient(180deg,#fff0b0,#e8a22e 50%,#9a5a12) border-box}
 #mum #qPad svg{inline-size:32px;block-size:32px;fill:#fff;stroke:#4a2408;stroke-width:1.6;stroke-linejoin:round}
@@ -462,6 +486,10 @@ body:not(.ingame) #menu #name{padding:0 18px 0 0;margin:0;border:0;border-radius
 .hArrow svg{inline-size:86%;block-size:86%;fill:#fff;stroke:#5a2408;stroke-width:2;stroke-linejoin:round;paint-order:stroke}
 #menu .heroTag{inset:auto 0 0;margin:auto;inline-size:max-content;max-inline-size:100%;display:block;padding:3px 20px 5px;border:2px solid #e8b04a;border-radius:18px;background:rgba(14,28,66,.82);box-shadow:0 0 0 2px #4a2408;text-shadow:none;font-size:12px}
 #menu .heroTag b{font-size:18px;margin-inline-end:8px}
+#heroSkill{margin-inline-start:9px;font-size:12px;color:#ffe28a;white-space:nowrap}
+@media (max-width:480px){#menu .heroTag{padding-inline:12px}#heroWeapon{display:none}#heroSkill{margin:0}}
+.chars button small{display:block;font-size:11px;line-height:1.3;font-weight:800;color:#a8480c}
+#skInfo{margin:8px 0 0!important;padding:8px 12px;border-radius:12px;background:#fff3b0;color:#6a3208!important;font-size:14px;font-weight:700;line-height:1.5}
 .hModes{grid-area:modes;align-self:end;min-inline-size:0}
 :is(#menu,#hall) .modes button{position:relative;min-inline-size:0;padding:0 4px 7px;color:#fff;border:3px solid #fff6d8;border-radius:18px;box-shadow:0 0 0 2px #4a2408,0 5px 0 2px #4a2408;text-shadow:0 2px 0 rgba(50,15,40,.65);transition:transform .15s,filter .15s;filter:saturate(.8) brightness(.93)}
 :is(#menu,#hall) #mPvp{background:linear-gradient(180deg,#7fd0ff,#2f7fe6 60%,#1d5cc0)}
@@ -506,9 +534,9 @@ body:not(.ingame) #menu #code{font-size:28px;letter-spacing:8px;text-transform:u
   .hLogo{order:0;inline-size:auto;flex:none}
   .hLogo b{font-size:clamp(34px,9vh,78px)}
   .hModes{align-self:center}
-  :is(#menu,#hall) .modes{grid-template-columns:1fr;gap:clamp(9px,2vh,18px)}
+  :is(#menu,#hall) .modes{grid-template-columns:1fr;gap:clamp(9px,1.7vh,18px)}
   :is(#menu,#hall) .modes button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;align-items:center;column-gap:10px;padding:2px 12px 2px 8px;text-align:start}
-  :is(#menu,#hall) .modes canvas{grid-row:1/3;block-size:clamp(46px,10.5vh,100px);inline-size:auto}
+  :is(#menu,#hall) .modes canvas{grid-row:1/3;block-size:clamp(46px,8.4vh,100px);inline-size:auto}
   :is(#menu,#hall) .modes b{align-self:end;font-size:clamp(16px,2.9vh,25px)}
   :is(#menu,#hall) .modes small{align-self:start;font-size:clamp(11px,1.7vh,14px)}
   :is(#menu,#hall) .modes button.on{transform:translateX(-8px)}
@@ -527,14 +555,14 @@ body:not(.ingame) #menu #code{font-size:28px;letter-spacing:8px;text-transform:u
   .hSheet{padding:8px}.hBox{inline-size:min(100%,680px)}.hBox h2{padding-block:6px}:is(#menu,#hall) .hX{inset-block-start:1px;inline-size:36px;block-size:36px}
 }
 @media (orientation:landscape) and (max-height:640px){
-  #menu .modes{grid-template-columns:1fr 1fr;gap:9px 10px}
-  #menu .modes button{display:block;padding:0 2px 4px;text-align:center}
+  #menu .modes{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 8px}
+  #menu .modes button{display:block;grid-column:span 2;padding:0 0 4px;text-align:center}#menu .modes button:nth-child(n+4){grid-column:span 3}
   #menu .modes canvas{block-size:auto;inline-size:min(80px,19vh)}
-  #menu .modes b{font-size:15px}#menu .modes small{display:none}
+  #menu .modes b{font-size:clamp(12px,1.55vw,15px)}#menu .modes small{display:none}
   #menu .modes button.on{transform:translateY(-3px)}
 }
 @media (orientation:portrait) and (max-width:700px){
-  #menu .modes{grid-template-columns:1fr 1fr;gap:9px}
+  #menu .modes{grid-template-columns:1fr 1fr;gap:9px}#menu .modes button:nth-child(5){grid-column:1/-1;justify-content:center;grid-template-columns:auto auto}
   #menu .modes button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:5px;padding:1px 6px 1px 3px;text-align:start}
   #menu .modes canvas{grid-row:1/3;inline-size:62px}
   #menu .modes b{align-self:end;font-size:clamp(13px,3.9vw,17px)}#menu .modes small{align-self:start;font-size:11px}#menu .modes small u{display:none}
@@ -569,6 +597,156 @@ body:not(.ingame) #final h2{margin:0;white-space:nowrap;font-size:clamp(25px,5.4
 @keyframes finIn{from{opacity:0}}
 @media (orientation:landscape) and (max-height:480px){#final{gap:2px;padding-block:calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-bottom))}#final header{display:flex;justify-content:center;align-items:baseline;gap:12px}#final footer{min-block-size:42px}#final #againBtn{min-block-size:42px;font-size:18px}#finalHome span{display:none}}
 @media (prefers-reduced-motion:reduce){#podium li{animation:none}}
+/* ---------- draw & guess ---------- */
+#draw{position:fixed;inset-inline:0;top:var(--dt,0px);block-size:var(--dh,100%);z-index:4;overflow:hidden;display:grid;gap:8px;color:#fff;text-align:center;background:#3fa9f5;touch-action:manipulation;
+  padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+  grid-template:"top" auto "pad" minmax(0,calc(min(75vw - 15px,58vh) + 14px)) "act" auto "rank" auto "chat" minmax(38px,1fr) / minmax(0,1fr)}
+#draw.hidden{display:none}
+#draw *{-webkit-tap-highlight-color:transparent}
+#dBg{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1}
+#dTop{grid-area:top;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-inline-size:0}
+#dInfo,#dHint,#dTime,#draw .dBtn{border:2px solid #e8b04a;background:linear-gradient(180deg,rgba(38,78,142,.96),rgba(14,28,66,.96));box-shadow:0 0 0 2px #4a2408,inset 0 2px 0 rgba(255,255,255,.28);text-shadow:0 2px 0 #0c2048;font-weight:900}
+#dInfo{padding:7px 14px;border-radius:20px;font-size:15px;line-height:1.3;white-space:nowrap}
+#dHint{order:5;flex:1 1 100%;min-inline-size:0;padding:5px 12px;border-radius:16px;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+#dHint span{display:block;font-size:12px;letter-spacing:1px;color:#cfe0ff}
+#dHint em{font-style:normal;color:#ffe95c;font-size:13px}
+#dHint.mine{background:linear-gradient(180deg,#4fc85a,#1b8a4c)}
+#dTime{margin-inline-start:auto;min-inline-size:58px;padding:2px 12px;border-radius:18px;color:#ffe95c;font-size:24px;line-height:1.35;font-variant-numeric:tabular-nums}
+#dTime.low{color:#fff;background:linear-gradient(180deg,#ff7a6a,#c8203a)}
+#draw .dBtn{flex:none;display:grid;place-items:center;inline-size:40px;block-size:40px;margin:0;padding:0;border-radius:50%;color:#fff;font-size:18px;line-height:1}
+#draw .dBtn.hidden{display:none}#draw #dMan{background:linear-gradient(180deg,#fff3c4,#ffc65c)}
+#dWrap{grid-area:pad;display:grid;place-items:center;min-inline-size:0;min-block-size:0;container-type:size;inline-size:100%;block-size:100%}
+#dPad{position:relative;inline-size:min(100cqw,133.333cqh);aspect-ratio:4/3;border:5px solid #c67a34;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #ffd98a,0 0 0 5px #4a2408,0 8px 0 3px #4a2408}
+#dWrap{padding:5px 5px 9px}
+#dCv{position:absolute;inset:0;inline-size:100%;block-size:100%;display:block;touch-action:none}
+#dPad.can #dCv{cursor:crosshair}
+#dFx{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none;color:#222}
+#dTally{position:absolute;z-index:1;inset-block-start:6px;inset-inline-end:6px;padding:2px 10px;border-radius:12px;background:rgba(14,28,66,.78);font-size:13px;font-weight:900;pointer-events:none}
+#dTally:empty{display:none}
+/* who is drawing: picture and name at the bottom left of the board */
+#dWho{position:absolute;z-index:1;inset-block-end:8px;inset-inline-start:8px;display:flex;align-items:flex-end;pointer-events:none;--w:clamp(50px,15cqw,104px);--pc:#ffd23a;transition:opacity .25s}
+#dWho.hidden{display:none}
+#dWho.dim{opacity:.42}
+#dWho canvas{flex:none;inline-size:var(--w);block-size:var(--w);box-sizing:border-box;border:3px solid var(--pc);border-radius:22%;background:radial-gradient(circle at 50% 35%,#eaf7ff,#6fb2ea 70%,#2f6cb8);box-shadow:0 0 0 2px #fff6d8,0 0 0 4px #4a2408,0 4px 8px rgba(0,0,0,.35)}
+#dWho div{max-inline-size:min(150px,34cqw);margin-inline-start:4px;margin-block-end:3px;padding:2px 11px 4px 9px;border:2px solid #4a2408;border-inline-start:none;border-radius:0 13px 13px 0;background:rgba(14,28,66,.92);text-align:start}
+#dWho.me div{background:#a8440a}
+#dWho small{display:block;color:#ffe08a;font-size:11px;font-weight:700;line-height:1.25;white-space:nowrap}
+#dWho b{display:block;overflow:hidden;font-size:15px;font-weight:900;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+#dWho.in{animation:whoIn .45s cubic-bezier(.3,1.5,.5,1)}
+/* word choice and answer card */
+#dOv{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:6px;background:rgba(6,16,44,.38)}
+#dOv.hidden{display:none}
+#dOv.soft{background:none;place-items:start center;padding-block-start:8%;pointer-events:none}
+.dCard{display:flex;flex-direction:column;inline-size:min(100%,400px);max-block-size:100%;color:#5a2f12;border:3px solid #b8692a;border-radius:18px;background:linear-gradient(180deg,#fffaf0,#ffefc8);box-shadow:inset 0 0 0 2px #ffd98a,0 5px 0 #7a4216;animation:hPop .26s cubic-bezier(.3,1.5,.5,1)}
+.dCard h2{flex:none;margin:0;padding:5px 12px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,#ffb347,#f4710c);color:#fff!important;font-size:clamp(15px,3.6cqw,20px);font-weight:900;text-shadow:0 2px 0 #9a3408}
+.dCard>div{overflow:auto;padding:6px 10px 8px}
+.dCard p{margin:2px 0;color:#8a5a30;font-size:13px;font-weight:700}
+.dCard .ans{font-size:clamp(24px,7cqw,42px);line-height:1.15;font-weight:900;color:#d8480c}
+.dCard .ans small{display:block;font-size:14px;color:#8a5a30}
+#draw .dOpt{display:block;inline-size:100%;min-block-size:44px;margin:0 0 6px;padding:3px 8px 4px;color:#7a2c08;font-size:clamp(17px,4.4cqw,23px);font-weight:900;line-height:1.2;border:3px solid #e2b872;border-radius:14px;background:linear-gradient(180deg,#fffdf4,#ffe9bd);box-shadow:0 3px 0 #c98f45}
+#draw .dOpt:hover,#draw .dOpt:focus-visible{border-color:#ff6a1a;background:linear-gradient(180deg,#fff3b0,#ffc65c)}
+#draw .dOpt small{display:block;font-size:12px;font-weight:700;color:#8a5a30}
+#dGains{list-style:none;margin:4px auto 0;padding:0;max-inline-size:260px;font-size:14px;font-weight:800}
+#dGains li{display:flex;justify-content:space-between;gap:12px;padding:1px 4px}
+#dGains b{color:#1b8a3c}
+/* guess box, drawing tools, reactions */
+#dAct{grid-area:act;min-inline-size:0;display:grid;gap:6px}
+#dForm{display:flex;gap:6px}
+#draw :is(#dForm,#dTools,#dReact,#dStat).hidden{display:none}
+#draw #dGuess{flex:1 1 0;min-inline-size:0;margin:0;padding:9px 14px;font-size:17px;font-weight:700;text-align:start;color:#1d2a4d;background:#fff;border:3px solid #e8b04a;border-radius:18px;box-shadow:0 0 0 2px #4a2408}
+#dGuess::placeholder{color:#66718f}
+#draw #dSend{flex:none;inline-size:auto;min-block-size:46px;margin:0;padding:4px 20px;color:#fff;font-size:18px;font-weight:900;border:3px solid #fff6d8;border-radius:18px;background:linear-gradient(180deg,#ffd45c 0%,#ff9a26 48%,#f4710c 52%,#ff8f2a 100%);box-shadow:0 0 0 2px #8a2f06;text-shadow:0 2px 0 #9a3408}
+#dStat{padding:4px 12px;border-radius:14px;background:rgba(14,28,66,.88);font-size:15px;font-weight:900;overflow-wrap:anywhere}
+#dStat.no{background:#a8263e}#dStat.close{background:#a85a00}#dStat.ok{background:#157a3a}
+#dReact{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#draw #dReact button{margin:0;padding:2px 0 3px;min-block-size:46px;color:#fff;font-size:11px;font-weight:900;line-height:1.15;border:2px solid #fff6d8;border-radius:14px;background:linear-gradient(180deg,#7fd0ff,#2f7fe6 60%,#1d5cc0);box-shadow:0 0 0 2px #4a2408;text-shadow:0 1px 0 rgba(20,20,60,.7);white-space:nowrap}
+#dReact b{display:block;font-size:20px;line-height:1.1;text-shadow:none}
+#draw #dReact .rf{background:linear-gradient(180deg,#ff9cc4,#d83a7a)}#draw #dReact .re{background:linear-gradient(180deg,#ffe08a,#c98a1a)}
+#draw #dReact .rh{background:linear-gradient(180deg,#9df08a,#249a50)}#draw #dReact .rl{background:linear-gradient(180deg,#c99bff,#6428b0)}#draw #dReact .rb{background:linear-gradient(180deg,#ff9a8a,#b82a20)}
+#draw #dReact button:disabled{opacity:.5}
+#draw :is(#dReact button,.dOpt,.dT,#dSend,.dBtn):active{transform:translateY(2px)}
+#dTools{display:grid;gap:7px;padding:8px;border:3px solid #b8692a;border-radius:18px;background:linear-gradient(180deg,#fffaf0,#ffe9bd);box-shadow:inset 0 0 0 2px #ffd98a,0 0 0 2px #4a2408}
+#dCol{display:grid;grid-template-columns:repeat(10,minmax(0,38px));justify-content:center;gap:5px}
+#draw .dSw{inline-size:100%;block-size:auto;aspect-ratio:1;margin:0;padding:0;border:2px solid #7a4216;border-radius:50%;box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+#draw .dSw.on{outline:3px solid #ff6a1a;outline-offset:1px}
+#dBar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#draw .dT{display:grid;place-items:center;align-content:center;min-block-size:42px;margin:0;padding:1px 0;color:#7a2c08;font-size:12px;font-weight:900;line-height:1.15;border:2px solid #d9a760;border-radius:12px;background:linear-gradient(180deg,#fffdf4,#ffdf9e);box-shadow:0 2px 0 #c98f45}
+#draw .dT i{display:block;border-radius:50%;background:#5a2f12}
+#draw .dT b{font-size:16px;line-height:1.1}
+#draw .dT.on{border-color:#ff6a1a;background:linear-gradient(180deg,#fff3b0,#ffb84a);box-shadow:0 0 0 2px #ff6a1a}
+/* scores and guesses */
+#dRank{grid-area:rank;list-style:none;margin:0;padding:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;border:2px solid #e8b04a;border-radius:16px;background:rgba(14,28,66,.86);box-shadow:0 0 0 2px #4a2408}
+#dRank li{display:flex;align-items:center;gap:4px;min-inline-size:0;padding:0 8px 0 3px;border-radius:11px;background:rgba(255,255,255,.1);font-size:13px;font-weight:800;line-height:27px}
+#dRank canvas{flex:none}
+#dRank span{flex:1;min-inline-size:0;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dRank i{font-style:normal}#dRank b{color:#ffe95c;font-variant-numeric:tabular-nums}
+#dRank .g{background:#157a3a}#dRank .dr{background:#a85a00}#dRank .off{opacity:.55}
+#dRank .me{box-shadow:inset 0 0 0 2px #fff}
+#dLog{grid-area:chat;min-block-size:0;margin:0;padding:6px 10px;list-style:none;overflow-y:auto;overscroll-behavior:contain;text-align:start;font-size:14px;line-height:1.4;border:2px solid #e8b04a;border-radius:16px;background:rgba(14,28,66,.86);box-shadow:0 0 0 2px #4a2408}
+#dLog li{overflow-wrap:anywhere}
+#dLog b{color:#ffd76a}#dLog .me b{color:#8fe3ff}
+#dLog .ok{color:#8dffa6;font-weight:900}#dLog .close{color:#ffc46a;font-weight:900}#dLog .sys{color:#cfe0ff}
+@media (orientation:landscape){
+  #draw{grid-template:"top top" auto "pad rank" auto "pad chat" minmax(0,1fr) "pad act" auto / minmax(0,1fr) clamp(200px,31vw,350px)}
+  #dTop{flex-wrap:nowrap}
+  #dHint{order:0;flex:1 1 0}#dTime{margin-inline-start:0}
+  #dCol{grid-template-columns:repeat(5,minmax(0,42px))}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #draw{gap:5px 8px;padding-block:calc(5px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-bottom))}
+  #dInfo{padding:4px 10px;font-size:13px}#dHint{padding:2px 10px;font-size:15px;line-height:1.2}#dTime{font-size:19px;min-inline-size:48px;padding-inline:8px}#draw .dBtn{inline-size:34px;block-size:34px;font-size:15px}
+  #dRank i{display:none}#dRank li{line-height:22px;font-size:12px}#dRank canvas{inline-size:20px!important;block-size:22px!important}
+  #dLog{font-size:12.5px;padding:3px 8px}#dAct{gap:4px}
+  #draw #dReact button{min-block-size:32px;font-size:0;padding:0}#dReact b{font-size:18px}
+  #draw #dGuess{padding:5px 10px;font-size:16px}#draw #dSend{min-block-size:38px;padding-inline:12px;font-size:16px}#dStat{font-size:12.5px;padding:2px 8px}
+  #dTools{padding:5px;gap:5px}#draw .dT{min-block-size:36px}#dCol{grid-template-columns:repeat(5,minmax(0,32px));gap:4px 8px}
+  .dCard h2{padding-block:2px}.dCard>div{padding-block:4px}#draw .dOpt{min-block-size:40px;margin-block-end:4px;padding-block:1px}
+}
+@media (orientation:landscape) and (max-width:640px){#draw #dTools{gap:3px}#dBar{gap:3px}#draw .dT{font-size:10px}#dInfo u{display:none}}
+@media (orientation:portrait) and (max-height:640px){#draw{gap:6px}#draw #dReact button{min-block-size:36px;font-size:0;padding:0}#dRank li{line-height:22px;font-size:12px}#dRank canvas{inline-size:20px!important;block-size:22px!important}#dLog{padding-block:3px;font-size:13px}}
+@media (orientation:portrait) and (max-width:379px){#dTop{gap:5px 6px}#dInfo{padding:5px 10px;font-size:13px}#dInfo u{display:none}#dTime{min-inline-size:48px;padding-inline:8px;font-size:20px}#draw .dBtn{inline-size:34px;block-size:34px;font-size:15px}#dHint{padding:3px 8px;font-size:15px}#dHint span{font-size:11px;letter-spacing:0}}
+@media (orientation:portrait) and (max-width:359px){#draw .dOpt{min-block-size:38px;margin-block-end:4px;padding-block:1px}.dCard>div{padding-block:4px}#dWho small{display:none}}
+@media (orientation:portrait) and (min-width:700px){#dRank{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* phone keyboard is open: only the board and the guess box stay */
+#draw.kb :is(#dRank,#dLog,#dReact){display:none}
+@media (orientation:portrait){#draw.kb{grid-template:"top" auto "pad" minmax(0,1fr) "act" auto / minmax(0,1fr)}}
+@media (orientation:landscape){#draw.kb{grid-template:"top top" auto "pad act" minmax(0,1fr) / minmax(0,1fr) minmax(200px,40vw)}#draw.kb #dAct{align-content:center}#draw.kb #dWho{--w:32px;inset-block-end:5px;inset-inline-start:5px}#draw.kb #dWho small,#draw.kb #dTally{display:none}#draw.kb #dWho div{padding-block:0 1px}#draw.kb #dWho b{font-size:11px}}
+/* settings (home screen and waiting hall use the same box) */
+#dgBox textarea{inline-size:100%;min-block-size:84px;margin:4px 0;padding:10px 12px;border:2px solid #d9a760;border-radius:14px;background:var(--field);color:var(--text);font:700 16px/1.4 inherit;font-family:inherit;-webkit-user-select:text;user-select:text}
+#dgBox p{margin:0;font-size:13px}
+@media (orientation:portrait) and (min-width:701px){#menu .modes{grid-template-columns:repeat(5,minmax(0,1fr))!important}#menu .modes small u{display:none}}
+:is(#menu,#hall) #mDraw{background:linear-gradient(180deg,#ffb3d9,#e8559c 60%,#a82a6c)}
+#dFx .dx-pop{position:absolute;font-size:56px;line-height:1;margin:-28px 0 0 -28px;animation:dx-popUp 1.6s ease-out forwards}
+@keyframes dx-popUp{0%{transform:scale(.2) rotate(-25deg);opacity:0}15%{transform:scale(1.5) rotate(10deg);opacity:1}30%{transform:scale(1.1) rotate(-5deg)}75%{opacity:1}100%{transform:translateY(-70px) scale(1);opacity:0}}
+#dFx .dx-float{position:absolute;font-size:38px;line-height:1;animation:dx-floatUp 2s ease-out forwards}
+@keyframes dx-floatUp{0%{transform:translate(0,30px) scale(.5);opacity:0}15%{opacity:1}50%{transform:translate(-14px,-60px) rotate(-12deg) scale(1)}100%{transform:translate(12px,-150px) rotate(12deg) scale(1.1);opacity:0}}
+#dFx .dx-flash{position:absolute;inset:0;background:#fff;animation:dx-flash .7s ease-out forwards}
+@keyframes dx-flash{0%{opacity:.95}10%{opacity:.1}18%{opacity:.85}30%{opacity:.25;background:#203}100%{opacity:0;background:#203}}
+#dFx .dx-bolt{position:absolute;font-size:110px;line-height:1;margin:-55px 0 0 -55px;filter:drop-shadow(0 0 18px #ffe600);animation:dx-bolt .9s ease-out forwards}
+@keyframes dx-bolt{0%{transform:translateY(-160px) scaleY(1.6);opacity:0}12%{transform:translateY(0) scaleY(1.1);opacity:1}25%{opacity:.4}35%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
+#dFx .dx-cloud{position:absolute;inset-block-start:2%;font-size:60px;margin-inline-start:-30px;animation:dx-fadeOut 1.4s forwards}
+#dFx .dx-bomb{position:absolute;font-size:54px;line-height:1;margin:-27px 0 0 -27px;animation:dx-bombIn .5s ease-out forwards,dx-tick .15s .5s 6 alternate}
+@keyframes dx-bombIn{from{transform:translateY(320px) rotate(-360deg) scale(.4)}to{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes dx-tick{from{transform:scale(1)}to{transform:scale(1.25);filter:drop-shadow(0 0 10px #ff3b00)}}
+#dFx .dx-boom{position:absolute;font-size:120px;line-height:1;margin:-60px 0 0 -60px;animation:dx-boom .9s ease-out forwards}
+@keyframes dx-boom{0%{transform:scale(.2);opacity:1}25%{transform:scale(1.4)}100%{transform:scale(1.8);opacity:0}}
+#dFx .dx-ring{position:absolute;inline-size:40px;block-size:40px;margin:-20px 0 0 -20px;border-radius:50%;border:8px solid #ff8a00;animation:dx-ring .7s ease-out forwards}
+@keyframes dx-ring{to{transform:scale(9);opacity:0;border-width:1px}}
+#dFx .dx-smoke{position:absolute;inline-size:150px;block-size:120px;margin:-60px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,rgba(40,40,40,.75),rgba(40,40,40,.35) 55%,transparent 70%);animation:dx-smoke 2.6s ease-out forwards}
+@keyframes dx-smoke{0%{transform:scale(.4);opacity:0}15%{opacity:1}100%{transform:scale(1.6) translateY(-40px);opacity:0}}
+#dPad.dx-shake{animation:dx-shake .45s}
+@keyframes dx-shake{0%,100%{transform:translate(0)}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}
+#dFx .dx-fly{position:absolute;font-size:48px;line-height:1;margin:-24px 0 0 -24px;animation:dx-flyIn .5s ease-out forwards}
+#dFx .dx-fly.f{animation:dx-flyIn .5s ease-out forwards,dx-bloom 1.6s .5s ease-in forwards}
+@keyframes dx-flyIn{from{transform:translateY(320px) scale(.4) rotate(-200deg);opacity:.6}to{transform:translateY(0) scale(1.1) rotate(0);opacity:1}}
+@keyframes dx-bloom{0%{transform:scale(1.1)}30%{transform:scale(1.6)}100%{transform:translateY(-60px) scale(1.3);opacity:0}}
+#dFx .dx-splat{position:absolute;inline-size:110px;block-size:90px;margin:-45px 0 0 -55px;border-radius:48% 52% 45% 55%/55% 45% 58% 42%;background:radial-gradient(circle at 50% 50%,#ffb300 0 22%,#fff8dc 24% 60%,rgba(255,248,220,.85) 62%);box-shadow:18px 22px 0 -12px #fff8dc,-24px -10px 0 -14px #fff8dc,30px -18px 0 -16px #fff8dc;animation:dx-splat 3.2s ease-out forwards}
+#dFx .dx-splat::after{content:"💥";position:absolute;inset-block-start:-14px;inset-inline-end:-8px;font-size:26px;animation:dx-pop .4s forwards}
+@keyframes dx-splat{0%{transform:scale(.2)}10%{transform:scale(1.15)}18%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(30px) scale(1,1.15)}}
+@keyframes dx-pop{to{opacity:0;transform:scale(1.8)}}
+#dFx .dx-fromName{position:absolute;font-size:12px;font-weight:800;color:#222;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:8px;transform:translate(-50%,30px);white-space:nowrap;animation:dx-fadeOut 2s forwards}
+@keyframes dx-fadeOut{70%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#dPad.dx-shake,#dWho.in,.dCard{animation:none}}
 /* ===== waiting hall ===== */
 #hall{position:fixed;inset:0;z-index:3;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;color:#fff;text-align:center;
   padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
@@ -619,7 +797,9 @@ body.ingame.fland #who{--w:clamp(76px,16vw,128px);inset-block-end:calc(16px + en
 @media (orientation:landscape) and (max-height:345px){body.ingame #who{--w:60px;inset-block-end:calc(58px + env(safe-area-inset-bottom))}body.ingame #who.me{--w:40px}body.ingame #who.me small{display:none}}
 @media (orientation:portrait) and (max-width:345px){body.ingame.fland #who{--w:60px;inset-block-end:calc(58px + env(safe-area-inset-left))}body.ingame.fland #who.me{--w:40px}body.ingame.fland #who.me small{display:none}}
 @media (max-width:359px){#who{--w:62px}#who>div{max-inline-size:96px}}
-@media (prefers-reduced-motion:reduce){#who.in{animation:none}}
+@media (orientation:landscape) and (max-width:640px) and (max-height:560px){body.ingame .items{grid-template-columns:repeat(4,1fr);gap:3px 4px}body.ingame .items button{padding:2px 0 1px}body.ingame .items button .ico{inline-size:26px;block-size:26px;font-size:15px}body.ingame .sel{display:none}body.ingame .skb{inset-block-end:calc(138px + env(safe-area-inset-bottom));inline-size:54px;block-size:54px}body.ingame .skb i{font-size:23px}body.ingame .skb em{inset-block:12px auto;inset-inline:auto -26px}}
+@media (orientation:portrait) and (max-height:640px){body.ingame.fland .items{grid-template-columns:repeat(4,1fr);gap:3px 4px}body.ingame.fland .items button{padding:2px 0 1px}body.ingame.fland .items button .ico{inline-size:26px;block-size:26px;font-size:15px}body.ingame.fland .sel{display:none}body.ingame.fland .skb{inset-block-end:calc(138px + env(safe-area-inset-left));inline-size:54px;block-size:54px}body.ingame.fland .skb i{font-size:23px}body.ingame.fland .skb em{inset-block:12px auto;inset-inline:auto -26px}}
+@media (prefers-reduced-motion:reduce){#who.in,.skb.on{animation:none}}
 .lSeg{display:flex;gap:4px;padding:4px;border:2px solid #e8b04a;border-radius:20px;background:rgba(14,28,66,.88);box-shadow:0 0 0 2px #4a2408}
 #hall .lSeg button{inline-size:auto;min-block-size:44px;padding:2px 18px;color:#dbe7ff;font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap;border:2px solid transparent;border-radius:15px;background:none;box-shadow:none;text-shadow:0 2px 0 #0c2048}
 #hall .lSeg button:disabled{opacity:1;filter:none;cursor:default}
@@ -653,9 +833,9 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
 #lInvite{text-align:center}
 #lInvite .qr{inline-size:min(56vw,42vh,240px)}
 @keyframes hPop2{from{transform:translateX(-50%) scale(.4)}}
-@media (max-width:560px){.lTop #lCode{flex:1 1 auto}#lModes .lSeg{flex:1 1 100%}#hall .lSeg button{flex:1 1 0;min-inline-size:0;padding-inline:2px;font-size:clamp(12px,3.7vw,16px)}#lModes{gap:6px}.lSeg{padding:2px}#hall .lDiff button{min-block-size:36px}#hall #lBk{inline-size:100%;min-block-size:42px}#hall #lBi{font-size:13px}}@media (max-width:359px){.sBad{padding-inline:5px;font-size:11px}.lGo{flex-direction:column;align-items:stretch;gap:8px}#hall #lHint{font-size:13px;padding:6px 10px}}
+@media (max-width:560px){.lTop #lCode{flex:1 1 auto}#lModes .lSeg{flex:1 1 100%}#lMd{flex-wrap:wrap}#hall #lMd button{flex:1 1 30%;min-block-size:38px}#hall .lSeg button{flex:1 1 0;min-inline-size:0;padding-inline:2px;font-size:clamp(12px,3.7vw,16px)}#lModes{gap:6px}.lSeg{padding:2px}#hall .lDiff button{min-block-size:36px}#hall #lBk{inline-size:100%;min-block-size:42px}#hall #lBi{font-size:13px}}@media (max-width:359px){.sBad{padding-inline:5px;font-size:11px}.lGo{flex-direction:column;align-items:stretch;gap:8px}#hall #lHint{font-size:13px;padding:6px 10px}}
 @media (orientation:landscape) and (max-height:480px){#hall{gap:4px}#hall .lPill{min-block-size:40px;padding-inline:10px;font-size:13px}#lModes{flex-wrap:nowrap}.lSeg{padding:2px}#hall .lSeg button{min-block-size:36px;padding-inline:12px;font-size:14px}#hall #lBk{min-block-size:42px;padding-inline:8px;font-size:14px}#hall #lBi{display:none}#lCode b{font-size:17px}#hall .hGo.lGo button{min-block-size:46px;font-size:20px}#hall .lGo button small{display:none}}
-@media (orientation:landscape) and (max-width:760px) and (max-height:480px){#lModes{gap:4px}#hall .lSeg{gap:1px}#hall .lSeg button{padding-inline:4px;font-size:12px}#hall #lBk{min-inline-size:0;max-inline-size:118px;padding-inline:4px;font-size:12px}}
+@media (orientation:landscape) and (max-width:760px) and (max-height:480px){#lModes{gap:4px}#hall .lSeg{gap:1px}#hall .lSeg button{padding-inline:4px;font-size:12px}#lMd i{display:none}#hall #lBk{min-inline-size:0;max-inline-size:118px;padding-inline:4px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){#hall *,#hall *::after{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#menu *,#menu *::after{animation:none!important;transition:none!important}}
 </style>
@@ -680,7 +860,7 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
       <button type="button" id="hRide"><canvas id="hRideCv" width="168" height="138"></canvas><span>座驾</span></button>
       <button type="button" id="hSet"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 8l10-4 10 4 10-4v24l-10 4-10-4-10 4z" fill="#7fd36a" stroke="#4a2408" stroke-width="2" stroke-linejoin="round"/><path d="M13 4v24M23 8v24" stroke="#4a2408" stroke-width="1.500"/><path d="M4 24c6-6 9 0 15-5s8-3 13-7" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="4 3"/><path d="M23 6a5 5 0 0 1 5 5c0 4-5 9-5 9s-5-5-5-9a5 5 0 0 1 5-5z" fill="#ff4d4d" stroke="#4a2408" stroke-width="1.600"/><circle cx="23" cy="11" r="1.800" fill="#fff"/></svg><span>地图</span></button>
     </nav>
-    <div id="hStage"><button type="button" id="hPrev" class="hArrow" aria-label="上一个角色 Previous character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3 6 12l10 9z"/></svg></button><button type="button" id="hNext" class="hArrow" aria-label="下一个角色 Next character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l10 9-10 9z"/></svg></button><div class="heroTag"><b id="heroName"></b><span id="heroWeapon"></span></div></div>
+    <div id="hStage"><button type="button" id="hPrev" class="hArrow" aria-label="上一个角色 Previous character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3 6 12l10 9z"/></svg></button><button type="button" id="hNext" class="hArrow" aria-label="下一个角色 Next character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l10 9-10 9z"/></svg></button><div class="heroTag"><b id="heroName"></b><span id="heroWeapon"></span><small id="heroSkill"></small></div></div>
     <div class="hModes"><div id="modeBox">
       <label>模式 Game mode</label>
       <div class="modes">
@@ -688,6 +868,7 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
         <button type="button" id="mBoss"><canvas id="mBossCv" width="188" height="148"></canvas><b>合作打 Boss</b><small><u>5 种 Boss 等你打 · </u><i>1–8 人</i></small></button>
         <button type="button" id="mRun"><canvas id="mRunCv" width="188" height="148"></canvas><b>天天酷跑</b><small><u>同场跑酷比分数 · </u><i>1–8 人</i></small></button>
         <button type="button" id="mMum"><canvas id="mMumCv" width="188" height="148"></canvas><b>木乃伊迷宫</b><small><u>100 关解谜闯关 · </u><i>1–8 人</i></small></button>
+        <button type="button" id="mDraw"><canvas id="mDrawCv" width="188" height="148"></canvas><b>你画我猜</b><small><u>轮流画画抢答 · </u><i>2–8 人</i></small></button>
       </div>
       <div id="diffRow" class="diff hidden"><button type="button" data-d="easy">简单</button><button type="button" data-d="normal">普通</button><button type="button" data-d="hard">困难</button></div>
       <button type="button" id="mLvBtn" class="hidden"></button>
@@ -700,7 +881,7 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
     <div id="hSheet" class="hSheet hidden"><div class="hBox" role="dialog" aria-modal="true" aria-labelledby="hTitle">
       <h2 id="hTitle"></h2><button type="button" id="hClose" class="hX" aria-label="关闭 Close">✕</button>
       <div class="hBody">
-        <div data-sheet="char"><div id="charPick" class="chars"></div></div>
+        <div data-sheet="char"><div id="charPick" class="chars"></div><p id="skInfo"></p></div>
         <div data-sheet="ride"><div id="rideBox"><label>选座驾 Pick your ride</label><div id="ridePick" class="chars rides"></div></div></div>
         <div data-sheet="join"><p>输入主持人画面上的房间号。Enter the code on the host's screen.</p><input id="code" maxlength="6" placeholder="房间号 Room code" autocomplete="off"><button id="joinBtn" class="primary">加入游戏 Join game</button></div>
         <div data-sheet="set">
@@ -712,6 +893,15 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
     </div>
     <div id="windBox"><label>风 Wind</label>
     <select id="windSel"><option value="1">🌬️ 有风 Wind on (like the real game)</option><option value="0">无风 No wind (easier)</option></select></div>
+    <div id="dgBox" class="hidden">
+      <div class="grid2">
+        <div><label for="dgRd">轮数 Rounds</label><select id="dgRd"><option value="1">1 轮</option><option value="2" selected>2 轮</option><option value="3">3 轮</option><option value="4">4 轮</option><option value="5">5 轮</option></select></div>
+        <div><label for="dgDur">画画时间 Time</label><select id="dgDur"><option value="60">60 秒</option><option value="80" selected>80 秒</option><option value="100">100 秒</option><option value="120">120 秒</option></select></div>
+      </div>
+      <label for="dgWm">词库 Words</label><select id="dgWm"><option value="random">内置词库 (中文 + English)</option><option value="custom">自己出题</option><option value="mix">内置 + 自己出题</option></select>
+      <div id="dgLvBox"><label for="dgLv">难度 Difficulty</label><select id="dgLv"><option value="1">⭐ 简单</option><option value="2">⭐⭐ 中等</option><option value="3">⭐⭐⭐ 困难 (成语、生活情景)</option><option value="12" selected>⭐+⭐⭐ 简单 + 中等</option><option value="123">🎲 全部混合</option></select></div>
+      <div id="dgOwn" class="hidden"><label for="dgCw">自己的词: 一行一个。可以写 中文/英文#提示</label><textarea id="dgCw" placeholder="老板/boss#公司人物&#10;加班/overtime#上班的事&#10;咖啡机#办公室用品"></textarea><p id="dgCn"></p></div>
+    </div>
         </div>
         <div data-sheet="rules" id="hRulesBody"></div>
       </div>
@@ -730,9 +920,10 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
       <button type="button" id="lRide" class="lPill">换座驾</button>
     </header>
     <div id="lModes">
-      <div class="lSeg" id="lMd" role="group" aria-label="游戏模式 Game mode"><button type="button" data-m="pvp">⚔️ 大乱斗</button><button type="button" data-m="boss">👹 打 Boss</button><button type="button" data-m="run">🏃 天天酷跑</button><button type="button" data-m="mum">🏺 木乃伊</button></div>
+      <div class="lSeg" id="lMd" role="group" aria-label="游戏模式 Game mode"><button type="button" data-m="pvp"><i>⚔️ </i>大乱斗</button><button type="button" data-m="boss"><i>👹 </i>打 Boss</button><button type="button" data-m="run"><i>🏃 </i>天天酷跑</button><button type="button" data-m="mum"><i>🏺 </i>木乃伊</button><button type="button" data-m="draw"><i>🎨 </i>你画我猜</button></div>
       <div class="lSeg lDiff hidden" id="lDf" role="group" aria-label="难度 Difficulty"><button type="button" data-d="easy">简单</button><button type="button" data-d="normal">普通</button><button type="button" data-d="hard">困难</button></div>
       <button type="button" id="lLv" class="hidden" aria-label="选关 Pick a level"></button>
+      <button type="button" id="lDs" class="hidden"></button>
       <select id="lBk" class="hidden" aria-label="选 Boss Pick the boss"></select>
       <p id="lBi" class="hidden"></p>
     </div>
@@ -758,6 +949,7 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
           <button id="copyBtn" class="primary">复制邀请链接 Copy link</button>
         </div>
         <div data-sheet="ride"></div>
+        <div data-sheet="draw"></div>
       </div>
     </div></div>
   </section>
@@ -790,6 +982,7 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
           </div>
           <div class="pbar"><i id="powBar"></i><b id="lastMark"></b><span id="powTxt">力度 Power</span></div>
           <button id="fireBtn" class="fire" type="button" aria-label="按住蓄力, 放开发射 Hold to charge, release to fire"><span class="fbFill"></span><span class="fbIcon">GO!</span><span class="fbTxt"><b>SHOOT!</b><small>按住蓄力 · 放开发射 Hold &amp; release</small></span><span class="fbPow" id="fbPow"></span></button>
+          <button id="skBtn" class="skb" type="button"><i></i><span><b></b><small></small></span><em></em></button>
           <div class="items" id="items"></div>
           <div class="sel" id="selTxt"></div>
         </div>
@@ -820,6 +1013,15 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
     <div id="qPad" role="group" aria-label="走一步 Step"><button type="button" data-d="1" aria-label="上 Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 10h-5v8H8v-8H3z"/></svg></button><button type="button" data-d="4" aria-label="左 Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l10-9v5h8v8h-8v5z"/></svg></button><button type="button" data-d="0" aria-label="原地不动 Stay">不动</button><button type="button" data-d="2" aria-label="右 Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12L11 3v5H3v8h8v5z"/></svg></button><button type="button" data-d="3" aria-label="下 Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l9-10h-5V3H8v8H3z"/></svg></button></div>
   </section>
 
+  <section id="draw" class="hidden" aria-label="你画我猜 Draw and guess">
+    <canvas id="dBg" aria-hidden="true"></canvas>
+    <header id="dTop"><div id="dInfo"></div><div id="dHint" aria-live="polite"></div><div id="dTime" role="timer">--</div><button type="button" id="dMan" class="dBtn hidden" aria-label="管理玩家 Manage players">👥</button><button type="button" id="dFs" class="dBtn hidden" aria-label="全屏 Full screen">⛶</button><button type="button" id="dMute" class="dBtn" aria-label="声音开关 Sound on or off">🔊</button></header>
+    <div id="dWrap"><div id="dPad"><canvas id="dCv" width="1600" height="1200" aria-label="画板 Drawing board"></canvas><div id="dTally"></div><div id="dWho" class="hidden"><canvas id="dWhoCv" width="208" height="208" aria-hidden="true"></canvas><div><small id="dWhoT"></small><b id="dWhoN"></b></div></div><div id="dOv" class="hidden"></div><div id="dFx" aria-hidden="true"></div></div></div>
+    <ol id="dRank" aria-label="分数 Scores"></ol>
+    <ol id="dLog" role="log" aria-label="大家猜的答案 Guesses"></ol>
+    <div id="dAct"><div id="dStat" class="hidden" role="status"></div><form id="dForm" class="hidden"><input id="dGuess" maxlength="30" autocomplete="off" enterkeyhint="send" placeholder="猜猜画的是什么…" aria-label="输入答案 Your guess"><button type="submit" id="dSend">猜!</button></form><div id="dTools" class="hidden"><div id="dCol"></div><div id="dBar"></div></div><div id="dReact" class="hidden"></div></div>
+  </section>
+
   <div id="qLv" class="hidden"><div class="hBox" role="dialog" aria-modal="true" aria-labelledby="qlT"><h2 id="qlT">选关</h2><b id="qlSum"></b><button type="button" id="qlX" aria-label="关闭 Close">✕</button><div class="hBody" id="qlBody"></div></div></div>
 
   <div id="rotate" class="rotate hidden">
@@ -846,11 +1048,13 @@ body:not(.ingame) #hall .sAdd{position:absolute;inset-inline:0;inset-block-end:2
       <li>Watch the 🌬️ wind at the top of the map — it pushes your shell.</li>
       <li>Explosions dig holes in the ground. Fall into the water and you're out!</li>
       <li>Use items: 🔱 triple, ⏩ double, ❄️ freeze, 🕳️ drill, 🌀 teleport, 💪 power, 💚 heal, 🛡️ shield.</li>
+      <li><b>✨ 角色技能</b> (个人大乱斗 和 合作打 Boss): 每个角色的子弹外观、声音和爆炸都不同, 普通炮弹伤害一样。技能从自己的第 2 回合开始能用, 用过后等 3 回合 (小雪 4 回合)。先点技能按钮 (键盘 Q), 再发射: 🌵 刺刺 仙人掌爆刺 (炸开后弹出 5 根尖刺); 🌠 紫紫 流星雨 (落下 5 颗流星, 不怕遮挡); 🍭 圆圆 糖果补给 (自己回血 22, 打 Boss 时全队 15); ❄️ 小雪 绝对零度 (大范围冰冻); 🚀 飞飞 追踪火箭 (3 枚自动追踪); 🐾 喵喵 猫爪连跳 (连跳 3 次扑向敌人); 🎋 团团 翠竹护体 (穿地 + 自己有护盾); 🔥 小龙 龙焰吐息 (燃烧 3 回合)。技能可以加 💪, 不会用掉水果加成; 回血可以灭火。Each character has its own shell and one skill.</li>
       <li>Buffs drop on the map: walk over them or shoot them to collect. 🍉 西瓜 (2 shots, +30% damage), 🌶️ 辣椒 (2 shots, bigger blast), 🍌 香蕉 (2 shots, 2 bananas each), 🍔 汉堡 (+25 HP), 🎁 礼物 (random item).</li>
       <li><b>⚔️ 个人大乱斗</b>: 最后存活的人获胜 Last one standing wins! 🏆</li>
-      <li><b>👹 合作打 Boss</b>: 全部玩家同一队, 队友之间没有伤害。每个人打完一轮后 Boss 出手; 血条右上会预告下一招。打中额头的蓝色宝石 = 暴击。看到红圈快走开, 全体攻击前开 🛡️ (也能挡冰冻和中毒)。中毒会扣 3 回合血, 💚 回血可以解毒。房主可以在等候厅选 Boss 或随机: 🔥 熔岩魔王 (攻守平均 · 怕 ❄️ 冰冻弹 (伤害 ×2)); ❄️ 霜牙雪怪 (攻击会冻住人 · 自己不怕冻 · 怕 🌶️ 辣椒 (伤害 ×1.5)); ⚡ 雷霆雕王 (血最少, 但攻击最痛 · 落雷很多); 🍄 毒菇女王 (让人中毒 · 每回合回血 (冻住就不回) · 怕 🌶️ 辣椒 (伤害 ×1.5)); 🤖 钢铁泰坦 (铁甲减伤 40% · 打中宝石 ×2.2 · 怕 🕳️ 穿地弹 (穿透铁甲))。Boss 倒下全队获胜! All players fight one boss together.</li>
+      <li><b>👹 合作打 Boss</b>: 全部玩家同一队, 队友之间没有伤害。每个人打完一轮后 Boss 出手; 血条右上会预告下一招。打中额头的蓝色宝石 = 暴击。看到红圈快走开, 全体攻击前开 🛡️ (也能挡冰冻和中毒)。中毒会扣 3 回合血, 💚 回血可以解毒。房主可以在等候厅选 Boss 或随机: 🔥 熔岩魔王 (攻守平均 · 怕 ❄️ 冰冻弹和小雪技能 (伤害 ×2)); ❄️ 霜牙雪怪 (攻击会冻住人 · 自己不怕冻 · 怕 🌶️ 辣椒和小龙技能 (伤害 ×1.5)); ⚡ 雷霆雕王 (血最少, 但攻击最痛 · 落雷很多); 🍄 毒菇女王 (让人中毒 · 每回合回血 (冻住就不回) · 怕 🌶️ 辣椒和小龙技能 (伤害 ×1.5)); 🤖 钢铁泰坦 (铁甲减伤 40% · 打中宝石 ×2.2 · 怕 🕳️ 穿地弹和团团技能 (穿透铁甲))。Boss 倒下全队获胜! All players fight one boss together.</li>
       <li><b>🏃 天天酷跑</b>: 所有人同时跑同一条赛道, 自动向前跑。按「跳跃」(空格 / ↑), 空中再按一次二段跳; 按住「下滑」(↓) 从吊着的障碍下面滑过。每人 3 颗心, 撞到或掉坑扣一颗。踩扁小怪 +30, 🪙 +3, 💎 +50。道具: 🧲 吸金币、🚀 无敌冲刺、🍄 变大撞碎障碍、❤️ 加一颗心。座驾自己选, 各有特长: 👟 三段跳、🛹 金币每个 4 分、🏍️ 速度 +10%、🚲 道具时间 +40%、🏎️ 挡掉第一次撞击、🪄 自动吸附近金币。全部人出局或跑满 3 分钟就结束, 分数最高获胜! Same course for everyone, highest score wins.</li>
       <li><b>🏺 木乃伊迷宫</b>: 10 座金字塔, 一共 100 关。整张地图都看得见: 你走 1 步, 然后怪物走。走到有绿色箭头的楼梯就过关 (方向按钮 / 滑动 / 点旁边的格子 / 键盘 ↑↓←→ 或 WASD, 空格 = 不动)。白木乃伊走 2 步, 先左右追; 红木乃伊走 2 步, 先上下追; 蝎子走 1 步。它们会被墙卡住, 撞在一起会少一只。别踩骷髅陷阱; 踩到钥匙, 铁门会开或关。步数越少星星越多。一个人玩可以撤回和看提示; 多人时大家同时选一步 (30 秒), 怪物追最近的人, 有一个人逃出就全队过关, 出局的人下一关回来。Everyone takes one step, then the monsters move. Reach the stairs.</li>
+      <li><b>🎨 你画我猜</b>: 每轮每个人画一次。轮到你时从 3 个词里选 1 个 (15 秒), 然后在画板上画; 你的角色和名字会出现在画板左下角。其他人打字猜, 中文英文都算对。猜得越快分数越高, 每有一人猜中画家也加分; 难的词分数更多 (⭐⭐ ×1.25, ⭐⭐⭐ ×1.5)。开始 5 秒后会提示类别。看画的人可以送 🌹👍😂 或丢 🥚⚡💣。房主可以改轮数、时间、难度, 也可以自己出题。Take turns drawing; type your guess in Chinese or English, faster is better.</li>
     </ol>
   </section>
 </div>
@@ -877,6 +1081,18 @@ const CHARS = [
   { n: '团团', t: '熊猫小胖墩', w: '竹筒炮', hair: '#5e4438', eye: '#b06a3a', skin: '#ffe4cc', shoe: '#33303c' },
   { n: '小龙', t: '喷火小恐龙', w: '龙头炮', hair: '#7a4c2a', eye: '#1fb870', skin: '#ffe4cc', shoe: '#3f9a55' }
 ];
+// every character fires its own kind of shell (looks and sound only) and has one skill. cd: usable again after this many of your own turns, c: main colour, g: explosion colours
+const SKILLS = [
+  { i: '🌵', n: '仙人掌爆刺', sh: '仙人掌弹', cd: 3, c: '#3fae4e', g: ['#b8f07a', '#4fc45a', '#f4ffd0'], d: '爆炸后弹出 5 根尖刺, 扎伤附近的敌人' },
+  { i: '🌠', n: '流星雨', sh: '星月弹', cd: 3, c: '#9a5cf0', g: ['#ffe66a', '#b07cff', '#ff9ae8'], d: '打中的地方落下 5 颗流星, 遮挡物也挡不住' },
+  { i: '🍭', n: '糖果补给', sh: '棒棒糖弹', cd: 3, c: '#ff6fa8', g: ['#ff8fc4', '#7fe3ff', '#fff07a'], d: '爆炸, 同时自己回血 22 (打 Boss 时全队回血 15)' },
+  { i: '❄️', n: '绝对零度', sh: '冰晶弹', cd: 4, c: '#3fb4f0', g: ['#d8f8ff', '#7fdcff', '#ffffff'], d: '大范围冰爆, 打中的敌人冻住一回合' },
+  { i: '🚀', n: '追踪火箭', sh: '火箭弹', cd: 3, c: '#f07a2a', g: ['#ffe08a', '#ff9a2e', '#ff4a1e'], d: '连射 3 枚火箭, 靠近敌人会自动追踪' },
+  { i: '🐾', n: '猫爪连跳', sh: '猫爪弹', cd: 3, c: '#f0609c', g: ['#ffb0d4', '#ff6fae', '#fff0f8'], d: '连跳 3 次, 每次扑向最近的敌人' },
+  { i: '🎋', n: '翠竹护体', sh: '竹筒弹', cd: 3, c: '#4a9e3a', g: ['#c8f07a', '#6fc44a', '#f0ffd8'], d: '穿过一层地面再爆炸, 自己得到护盾' },
+  { i: '🔥', n: '龙焰吐息', sh: '龙焰弹', cd: 3, c: '#e8431e', g: ['#fff07a', '#ff8a1e', '#ff3a1e'], d: '大范围火焰, 打中的敌人燃烧 3 回合' }
+];
+const BURN = 5, BURN_BOSS = 9, skOf = ch => SKILLS[ch] || SKILLS[0];
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
 function circ(c, x, y, r, fill, line, lw) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); if (fill) { c.fillStyle = fill; c.fill(); } if (line) { c.strokeStyle = line; c.lineWidth = lw || 1.5; c.stroke(); } }
 function oval(c, x, y, rx, ry, fill, line, lw) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); if (fill) { c.fillStyle = fill; c.fill(); } if (line) { c.strokeStyle = line; c.lineWidth = lw || 1.5; c.stroke(); } }
@@ -1447,11 +1663,11 @@ function paintSteelBody(c, ex, rage) {
 }
 // kind -> looks and attributes. hp, dmg: multipliers. arm: share of damage that gets through. crit: gem multiplier. regen: share healed each turn. sk: normal skills, rs: added when enraged
 const BOSSES = {
-  lava: { n: '熔岩魔王', i: '🔥', c: '#ff3b2f', hp: 1, dmg: 1, weak: 'frz', wx: 2, sk: ['lava', 'meteor'], rs: 'quake', tip: '攻守平均 · 怕 ❄️ 冰冻弹 (伤害 ×2)', wing: paintBossWing, armP: paintBossArm, body: paintBossBody, au: ['#ff9a4a', '#ff5a1e'], fl: ['#ffd23a', '#ff6a1e'] },
-  ice: { n: '霜牙雪怪', i: '❄️', c: '#4fc4f4', hp: 1.1, dmg: 0.8, noFrz: 1, weak: 'chili', wx: 1.5, sk: ['icicle', 'hail'], rs: 'blizz', tip: '攻击会冻住人 · 自己不怕冻 · 怕 🌶️ 辣椒 (伤害 ×1.5)', armP: paintIceArm, body: paintIceBody, au: ['#9fe8ff', '#8a7aff'], fl: ['#ffffff', '#9fe8ff'] },
+  lava: { n: '熔岩魔王', i: '🔥', c: '#ff3b2f', hp: 1, dmg: 1, weak: 'frz', wx: 2, sk: ['lava', 'meteor'], rs: 'quake', tip: '攻守平均 · 怕 ❄️ 冰冻弹和小雪技能 (伤害 ×2)', wing: paintBossWing, armP: paintBossArm, body: paintBossBody, au: ['#ff9a4a', '#ff5a1e'], fl: ['#ffd23a', '#ff6a1e'] },
+  ice: { n: '霜牙雪怪', i: '❄️', c: '#4fc4f4', hp: 1.1, dmg: 0.8, noFrz: 1, weak: 'chili', wx: 1.5, sk: ['icicle', 'hail'], rs: 'blizz', tip: '攻击会冻住人 · 自己不怕冻 · 怕 🌶️ 辣椒和小龙技能 (伤害 ×1.5)', armP: paintIceArm, body: paintIceBody, au: ['#9fe8ff', '#8a7aff'], fl: ['#ffffff', '#9fe8ff'] },
   bolt: { n: '雷霆雕王', i: '⚡', c: '#a86bff', hp: 0.75, dmg: 1.25, sk: ['spark', 'bolt'], rs: 'storm', tip: '血最少, 但攻击最痛 · 落雷很多', wing: paintBirdWing, body: paintBirdBody, au: ['#c8a0ff', '#ffe14d'], fl: ['#ffe14d', '#c8a0ff'] },
-  toxic: { n: '毒菇女王', i: '🍄', c: '#b04fe0', hp: 0.95, dmg: 0.75, regen: 0.03, weak: 'chili', wx: 1.5, sk: ['spore', 'drain'], rs: 'acid', tip: '让人中毒 · 每回合回血 (冻住就不回) · 怕 🌶️ 辣椒 (伤害 ×1.5)', armP: paintVine, body: paintShroomBody, au: ['#d88aff', '#9aff3a'], fl: ['#b6ff5a', '#e08aff'] },
-  steel: { n: '钢铁泰坦', i: '🤖', c: '#8fa3cc', hp: 0.85, dmg: 1, arm: 0.6, crit: 2.2, weak: 'drl', wx: 1, sk: ['rocket', 'orbit'], rs: 'quake', tip: '铁甲减伤 40% · 打中宝石 ×2.2 · 怕 🕳️ 穿地弹 (穿透铁甲)', armP: paintSteelArm, body: paintSteelBody, au: ['#9fc4ff', '#ff5a3a'], fl: ['#dfe6f4', '#aab6cc'] }
+  toxic: { n: '毒菇女王', i: '🍄', c: '#b04fe0', hp: 0.95, dmg: 0.75, regen: 0.03, weak: 'chili', wx: 1.5, sk: ['spore', 'drain'], rs: 'acid', tip: '让人中毒 · 每回合回血 (冻住就不回) · 怕 🌶️ 辣椒和小龙技能 (伤害 ×1.5)', armP: paintVine, body: paintShroomBody, au: ['#d88aff', '#9aff3a'], fl: ['#b6ff5a', '#e08aff'] },
+  steel: { n: '钢铁泰坦', i: '🤖', c: '#8fa3cc', hp: 0.85, dmg: 1, arm: 0.6, crit: 2.2, weak: 'drl', wx: 1, sk: ['rocket', 'orbit'], rs: 'quake', tip: '铁甲减伤 40% · 打中宝石 ×2.2 · 怕 🕳️ 穿地弹和团团技能 (穿透铁甲)', armP: paintSteelArm, body: paintSteelBody, au: ['#9fc4ff', '#ff5a3a'], fl: ['#dfe6f4', '#aab6cc'] }
 };
 const BOSS_KEYS = Object.keys(BOSSES), bossKind = k => BOSSES[k] ? k : 'lava';
 // o = {k: kind, t, ex, rage, lift: how far the arms are raised 0..1}
@@ -1526,7 +1742,7 @@ function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.c
 let role = null, dead = false, peer = null, myId = null, roomCode = '', hostConn = null;
 
 // ---------- game mode ----------
-const DIFF = { easy: { zh: '简单 Easy', hp: 150, dmg: 0.7, err: 95 }, normal: { zh: '普通 Normal', hp: 230, dmg: 1, err: 60 }, hard: { zh: '困难 Hard', hp: 320, dmg: 1.3, err: 32 } };
+const DIFF = { easy: { zh: '简单 Easy', hp: 170, dmg: 0.7, err: 95 }, normal: { zh: '普通 Normal', hp: 265, dmg: 1, err: 60 }, hard: { zh: '困难 Hard', hp: 370, dmg: 1.3, err: 32 } };
 // ty: b = thrown at players, w = falls on the red circles, g = hits everyone. d: damage, r: blast radius, c: trail colours, fz: freeze chance, po: poisons
 const BOSS_SK = {
   lava: { i: '🌋', zh: '熔岩弹', en: 'Lava bombs', ty: 'b', d: 22, r: 36, c: ['#ffb02e', '#ff4a1e'] },
@@ -1547,13 +1763,13 @@ const BOSS_SK = {
 const POISON = 5;
 let gMode = 'pvp', gDiff = 'normal', gBoss = 'rand', lastBoss = '';
 const bossTx = k => BOSSES[k] ? BOSSES[k].i + ' ' + BOSSES[k].n : '🎲 随机 Boss';
-try { if (['boss', 'run', 'mum'].includes(localStorage.getItem('ddt_mode'))) gMode = localStorage.getItem('ddt_mode'); if (DIFF[localStorage.getItem('ddt_diff')]) gDiff = localStorage.getItem('ddt_diff'); if (BOSSES[localStorage.getItem('ddt_boss')]) gBoss = localStorage.getItem('ddt_boss'); } catch (_) {}
-const hasDiff = m => m === 'boss', minP = () => gMode === 'pvp' ? MINP : 1;
+try { if (['boss', 'run', 'mum', 'draw'].includes(localStorage.getItem('ddt_mode'))) gMode = localStorage.getItem('ddt_mode'); if (DIFF[localStorage.getItem('ddt_diff')]) gDiff = localStorage.getItem('ddt_diff'); if (BOSSES[localStorage.getItem('ddt_boss')]) gBoss = localStorage.getItem('ddt_boss'); } catch (_) {}
+const hasDiff = m => m === 'boss', minOf = m => m === 'pvp' || m === 'draw' ? MINP : 1, minP = () => minOf(gMode);
 
 // ---------- UI helpers ----------
-const PANELS = ['menu', 'connecting', 'hall', 'game', 'run', 'mum', 'final', 'error'];
+const PANELS = ['menu', 'connecting', 'hall', 'game', 'run', 'mum', 'draw', 'final', 'error'];
 function show(id) {
-  const play = id === 'game' || id === 'run' || id === 'mum';
+  const play = id === 'game' || id === 'run' || id === 'mum' || id === 'draw';
   PANELS.forEach(p => $(p).classList.toggle('hidden', p !== id));
   $('rules').classList.toggle('hidden', play);
   $('finalHome').classList.toggle('hidden', id !== 'final');
@@ -1583,14 +1799,14 @@ async function goFullLand() {
 function exitFull() { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {} try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (_) {} }
 function checkRotate() {
   const portrait = typeof innerHeight !== 'undefined' && innerHeight > innerWidth;
-  const g = !!document.body && document.body.classList.contains('ingame');
+  const g = !!document.body && document.body.classList.contains('ingame') && $('draw').classList.contains('hidden'); // draw & guess needs the keyboard, so it is never turned sideways
   const fl = g && portrait && isPhone() && forceLand && !stayPortrait;
   if (document.body) {
     document.body.classList.toggle('fland', fl);
     document.documentElement.style.setProperty && (document.documentElement.style.setProperty('--fw', innerWidth + 'px'), document.documentElement.style.setProperty('--fh', innerHeight + 'px'));
   }
   $('rotate').classList.toggle('hidden', !(g && portrait && isPhone() && !stayPortrait && !fl));
-  $('fsBtn').classList.toggle('hidden', !isPhone()); $('rFs').classList.toggle('hidden', !isPhone()); $('qFs').classList.toggle('hidden', !isPhone());
+  $('fsBtn').classList.toggle('hidden', !isPhone()); $('rFs').classList.toggle('hidden', !isPhone()); $('qFs').classList.toggle('hidden', !isPhone()); $('dFs').classList.toggle('hidden', !(isPhone() && canFs)); $('dMan').classList.toggle('hidden', role !== 'host');
 }
 function showError(msg) { dead = true; $('errorText').textContent = msg; show('error'); }
 let toastTimer = 0;
@@ -1622,7 +1838,7 @@ function buildPick() {
   const box = $('charPick'); if (!box) return; box.textContent = '';
   CHARS.forEach((C, i) => {
     const b = el('button'); b.type = 'button'; if (i === myChar) b.classList.add('on');
-    b.append(avatar(i, COLORS[i % COLORS.length], 72, 80), document.createTextNode(C.n));
+    b.append(avatar(i, COLORS[i % COLORS.length], 72, 80), document.createTextNode(C.n), el('small', null, SKILLS[i].i + ' ' + SKILLS[i].n));
     b.onclick = () => setChar(i);
     box.append(b);
   });
@@ -1635,7 +1851,7 @@ function setChar(i, dir) {
 }
 const stepChar = d => { setChar(myChar + d, d); SFX.jump(); };
 function heroText() {
-  const C = CHARS[myChar], col = COLORS[myChar % COLORS.length]; $('heroName').textContent = C.n; $('heroTitle').textContent = C.t; $('heroWeapon').textContent = '武器 · ' + C.w;
+  const C = CHARS[myChar], col = COLORS[myChar % COLORS.length]; $('heroName').textContent = C.n; $('heroTitle').textContent = C.t; $('heroWeapon').textContent = '武器 · ' + C.w; const K = SKILLS[myChar]; $('heroSkill').textContent = K.i + ' 技能「' + K.n + '」'; $('skInfo').textContent = K.i + ' ' + C.n + '的技能「' + K.n + '」: ' + K.d + '。用过后等 ' + K.cd + ' 回合能再用。';
   $('hAva').replaceChildren(avatar(myChar, col, 72, 80)); $('hChar').firstElementChild.replaceChildren(avatar(myChar, col, 72, 80));
 }
 // ---- home screen: a live scene behind the buttons, with the chosen character on stage ----
@@ -1667,12 +1883,13 @@ function drawHome(ts) {
   } else if (gMode === 'mum') {
     c.fillStyle = vgrad(c, 0, gy, ['rgba(30,12,70,.62)', 'rgba(120,50,60,.25)']); c.fillRect(0, 0, w, gy); const mk = Math.min(H / 88, R.width / 210);
     drawGlow(c, cx + H * 0.26, gy - H * 0.6, H * 0.95, '#b8ff6a'); c.save(); c.translate(cx + H * 0.26, gy - H * 0.04); c.scale(-mk, mk); drawMummy(c, ts, { mad: ts % 6000 > 4200 }); c.restore();
+  } else if (gMode === 'draw') { const q = (t % 7) / 4.5, z = Math.min(H / 118, R.width / 260); drawGlow(c, cx + H * 0.3, gy - H * 0.5, H * 0.9, '#ffd0ea'); c.save(); c.translate(cx + H * 0.34, gy + 2); c.scale(z, z); dgEasel(c, q); c.restore();
   } else drawGlow(c, cx, gy - H * 0.5, H * 0.9, '#ffffff');
   if (gMode === 'pvp') [[-1, 2, 0.62], [1, 5, 0.72]].forEach(([d, n, up]) => {
     const id = (myChar + n) % CHARS.length, y = gy - H * up + Math.sin(t * 1.3 + n) * 5; c.save(); c.translate(cx + d * Math.min(H * 0.78, R.width * 0.38), y); c.scale(k * 0.5, k * 0.5);
     drawGround(c, -34, 34, 0, 22, P, -34, 34); c.scale(-d, 1); drawChar(c, id, 28 + 8 * Math.sin(t + n), { outfit: COLORS[id % COLORS.length], t: ts + n * 700, blink: (ts + n * 700) % 3700 < 130 }); c.restore();
   });
-  const roll = gMode === 'run' ? (t * 190) % 4600 : 0, duo = gMode === 'boss' || gMode === 'mum';
+  const roll = gMode === 'run' ? (t * 190) % 4600 : 0, duo = gMode === 'boss' || gMode === 'mum' || gMode === 'draw';
   c.save(); c.translate(-roll * gk, gy); c.scale(gk, gk); drawGround(c, -1e7, 1e7, 0, (h - gy) / gk + 10, P, roll, roll + w / gk); c.restore();
   if (gMode === 'run') {
     for (let i = 0; i < 9; i++) { const sp = 74 * gk, x = ((i * sp - t * 190 * gk) % (9 * sp) + 9 * sp) % (9 * sp) + cx + H * 0.42 - sp; if (x > cx + H * 0.3) { c.save(); c.translate(x, gy - H * 0.32 - Math.sin(i * 0.7) * H * 0.12); c.scale(gk * Math.cos(t * 4 + i), gk); put(c, runSpr('coin', 28, 28, 14, 14), 1); c.restore(); } }
@@ -1715,8 +1932,8 @@ $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn')
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('hSheet').classList.contains('hidden')) closeSheet(); });
 // ---- mode picker on the home screen (the waiting hall has its own bar, #lModes) ----
 function renderMode() {
-  $('mPvp').classList.toggle('on', gMode === 'pvp'); $('mBoss').classList.toggle('on', gMode === 'boss'); $('mRun').classList.toggle('on', gMode === 'run'); $('mMum').classList.toggle('on', gMode === 'mum');
-  { const no = gMode === 'run' || gMode === 'mum'; $('turnBox').classList.toggle('hidden', no); $('windBox').classList.toggle('hidden', no); }
+  $('mPvp').classList.toggle('on', gMode === 'pvp'); $('mBoss').classList.toggle('on', gMode === 'boss'); $('mRun').classList.toggle('on', gMode === 'run'); $('mMum').classList.toggle('on', gMode === 'mum'); $('mDraw').classList.toggle('on', gMode === 'draw');
+  { const no = gMode === 'run' || gMode === 'mum' || gMode === 'draw'; $('dgBox').classList.toggle('hidden', gMode !== 'draw'); $('hSet').lastElementChild.textContent = gMode === 'draw' ? '设置' : '地图'; $('turnBox').classList.toggle('hidden', no); $('windBox').classList.toggle('hidden', no); }
   $('diffRow').classList.toggle('hidden', !hasDiff(gMode)); $('mLvBtn').classList.toggle('hidden', gMode !== 'mum'); $('rideBox').classList.toggle('hidden', gMode !== 'run'); $('hRide').classList.toggle('hidden', gMode !== 'run');
   [...$('diffRow').children].forEach(b => b.classList.toggle('on', b.dataset.d === gDiff));
   try { localStorage.setItem('ddt_mode', gMode); localStorage.setItem('ddt_diff', gDiff); localStorage.setItem('ddt_boss', gBoss); } catch (_) {}
@@ -1726,6 +1943,7 @@ $('mPvp').onclick = () => setMode('pvp', gDiff);
 $('mBoss').onclick = () => setMode('boss', gDiff);
 $('mRun').onclick = () => setMode('run', gDiff);
 $('mMum').onclick = () => setMode('mum', gDiff);
+$('mDraw').onclick = () => setMode('draw', gDiff);
 [...$('diffRow').children].forEach(b => { b.onclick = () => setMode(hasDiff(gMode) ? gMode : 'boss', b.dataset.d); });
 { const c = $('mBossCv').getContext('2d'); c.scale(2, 2); c.translate(47, 71); c.scale(0.33, 0.33); drawBossArt(c, { t: 900, ex: 'n', rage: false, lift: 0.5 }); }
 { const c = $('mPvpCv').getContext('2d'); c.scale(2, 2); c.translate(26, 69); c.scale(0.82, 0.82); drawChar(c, 0, 25, { outfit: COLORS[0] }); c.translate(54, 0); c.scale(-1, 1); drawChar(c, 5, 25, { outfit: COLORS[1] }); }
@@ -1876,7 +2094,30 @@ function noise(ac, t, dur, vol, ftype, f0, f1, q) {
 }
 const SFX = {
   roar() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; tone(ac, 'sawtooth', 130, 45, t, 0.9, 0.28); tone(ac, 'square', 85, 38, t, 0.8, 0.12); noise(ac, t, 0.8, 0.35, 'lowpass', 700, 120, 1); },
-  fire() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; tone(ac, 'sine', 160, 50, t, 0.25, 0.6); noise(ac, t, 0.3, 0.35, 'lowpass', 1600, 300, 0.8); },
+  // each character's gun, and an extra sound on top of the explosion
+  shot(w) {
+    const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01;
+    if (w === 0) { tone(ac, 'square', 210, 70, t, 0.16, 0.16); noise(ac, t, 0.2, 0.4, 'bandpass', 900, 300, 1.4); }
+    else if (w === 1) { [880, 1175, 1568, 2093].forEach((f, i) => tone(ac, 'sine', f, f * 1.2, t + i * 0.045, 0.2, 0.1)); tone(ac, 'sine', 180, 60, t, 0.2, 0.35); }
+    else if (w === 2) { tone(ac, 'sine', 260, 880, t, 0.13, 0.3); tone(ac, 'triangle', 880, 1320, t + 0.1, 0.12, 0.12); }
+    else if (w === 3) { [1568, 2349, 3136].forEach((f, i) => tone(ac, 'triangle', f, 0, t + i * 0.04, 0.22, 0.07)); noise(ac, t, 0.25, 0.25, 'highpass', 3000, 6000, 0.8); tone(ac, 'sine', 170, 60, t, 0.18, 0.35); }
+    else if (w === 4) { noise(ac, t, 0.7, 0.5, 'bandpass', 500, 2600, 0.8); tone(ac, 'sawtooth', 90, 260, t, 0.5, 0.1); }
+    else if (w === 5) { tone(ac, 'sawtooth', 620, 980, t, 0.1, 0.06); tone(ac, 'sawtooth', 980, 520, t + 0.1, 0.2, 0.06); tone(ac, 'sine', 200, 80, t, 0.15, 0.35); }
+    else if (w === 6) { [330, 262].forEach((f, i) => tone(ac, 'triangle', f, f * 0.7, t + i * 0.07, 0.12, 0.35)); noise(ac, t, 0.12, 0.35, 'bandpass', 1400, 700, 3); }
+    else { tone(ac, 'sawtooth', 110, 55, t, 0.5, 0.16); noise(ac, t, 0.6, 0.55, 'lowpass', 2400, 350, 0.8); }
+  },
+  hit(w) {
+    const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.02;
+    if (w === 1) [1568, 1976, 2637, 3136].forEach((f, i) => tone(ac, 'sine', f, 0, t + i * 0.06, 0.3, 0.07));
+    else if (w === 2) [784, 1047, 1319].forEach((f, i) => tone(ac, 'triangle', f, 0, t + i * 0.07, 0.18, 0.1));
+    else if (w === 3) [3136, 2637, 2093].forEach((f, i) => tone(ac, 'triangle', f, 0, t + i * 0.05, 0.3, 0.06));
+    else if (w === 5) { tone(ac, 'sawtooth', 700, 1050, t, 0.1, 0.07); tone(ac, 'sawtooth', 1050, 480, t + 0.1, 0.25, 0.07); }
+    else if (w === 6) [392, 523, 440].forEach((f, i) => tone(ac, 'triangle', f, f * 0.8, t + i * 0.08, 0.12, 0.25));
+    else if (w === 7) noise(ac, t, 1.2, 0.35, 'lowpass', 1200, 300, 0.7);
+    else if (w === 0) noise(ac, t, 0.25, 0.3, 'highpass', 2500, 1200, 1);
+  },
+  pop() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; noise(ac, t, 0.3, 0.45, 'lowpass', 1800, 200, 0.8); tone(ac, 'sine', 190, 60, t, 0.2, 0.35); },
+  skill() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; tone(ac, 'sawtooth', 160, 900, t, 0.5, 0.07); [523, 784, 1047, 1568].forEach((f, i) => tone(ac, 'triangle', f, 0, t + i * 0.09, 0.3, 0.1)); },
   boom() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; noise(ac, t, 1.1, 0.9, 'lowpass', 2200, 90, 0.7); tone(ac, 'sine', 120, 35, t, 0.8, 0.6); },
   turn() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; tone(ac, 'square', 660, 0, t, 0.12, 0.07); tone(ac, 'square', 990, 0, t + 0.12, 0.25, 0.07); },
   freeze() { const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.01; [2093, 2637, 3136, 2349].forEach((f, i) => tone(ac, 'triangle', f, 0, t + i * 0.06, 0.4, 0.06)); },
@@ -1896,7 +2137,7 @@ $('goLand').onclick = () => { goFullLand(); };
 $('stayPort').onclick = () => { stayPortrait = true; forceLand = false; checkRotate(); };
 $('fsBtn').onclick = () => { if (inFs() || isFland()) { forceLand = false; stayPortrait = true; exitFull(); setTimeout(checkRotate, 300); } else { stayPortrait = false; goFullLand(); } };
 if (typeof addEventListener !== 'undefined') { addEventListener('resize', checkRotate); addEventListener('orientationchange', () => setTimeout(checkRotate, 300)); }
-function renderMute() { $('muteBtn').textContent = $('rMute').textContent = $('qMute').textContent = muted ? '🔇' : '🔊'; $('hMute').classList.toggle('mute', muted); $('hMute').setAttribute('aria-pressed', muted); }
+function renderMute() { $('muteBtn').textContent = $('rMute').textContent = $('qMute').textContent = $('dMute').textContent = muted ? '🔇' : '🔊'; $('hMute').classList.toggle('mute', muted); $('hMute').setAttribute('aria-pressed', muted); }
 $('muteBtn').onclick = () => { muted = !muted; try { localStorage.setItem('ddt_mute', muted ? '1' : '0'); } catch (_) {} renderMute(); if (!muted) SFX.turn(); };
 renderMute();
 
@@ -2221,7 +2462,7 @@ function onMsg(d) {
     case 'welcome': myId = d.id; break;
     case 'full': showError('这个房间已经满了 This room is full.'); break;
     case 'kicked': showError('你被主持人移出房间了。You were removed from the room by the host. Scan the QR code again to rejoin.'); break;
-    case 'lobby': RUN = MUM = null; S = null; anim = null; TK.clear(); terr = null; renderHall(d); break;
+    case 'lobby': RUN = MUM = DG = null; S = null; anim = null; TK.clear(); terr = null; renderHall(d); break;
     case 'init':
       theme = d.theme;
       if (role !== 'host') { makeTerrain(d.seed, d.theme, d.boss); (d.craters || []).forEach(c => carveMask(c[0], c[1], c[2])); }
@@ -2241,7 +2482,8 @@ function onMsg(d) {
     case 'qi': mumInit(d); break;
     case 'qs': mumState(d); break;
     case 'qk': if (MUM) { MUM.done.add(d.id); mumHud(); } break;
-    case 'over': RUN = MUM = null; renderFinal(d.rank, d); break;
+    case 'dg': dgMsg(d); break;
+    case 'over': RUN = MUM = DG = null; renderFinal(d.rank, d); break;
   }
 }
 function onState(d) {
@@ -2267,16 +2509,18 @@ function onShot(d) {
   const t = TK.get(d.by); if (t) { t.a = d.a; t.f = d.f; }
   if (d.by === myId) lastPow = d.p;
   anim = { t: Date.now(), sh: d.sh.map(s => Object.assign({ done: false }, s)), after: d.after, dur: d.dur, focus: null, boss: d.by === BOSS_ID };
-  if (anim.boss) SFX.roar(); else SFX.fire();
+  if (anim.boss) SFX.roar();
+  const s0 = d.sh[0]; if (s0 && s0.sk && t) { const K = skOf(s0.w); t.skT = Date.now(); if (s0.sd) { t.sh = true; SFX.shield(); } banner(K.i + ' ' + K.n + '!'); SFX.skill(); }
   charging = false; updPow(); updCtl();
 }
 function hitFx(s) {
   (s.hits || []).forEach(h => {
     const t = TK.get(h.id); if (!t) return; t.hurtT = Date.now(); t.hp = Math.max(0, t.hp - h.d);
     const y = t.dy - (t.bs ? 175 : 74); floatAt(t.dx, y, (h.c ? '暴击! ' : h.w ? '克制! ' : h.ar ? '铁甲 ' : '') + '-' + h.d, h.c || h.w ? '#ffd23a' : h.ar ? '#c8d4ee' : t.bs ? '#ff9a3a' : '#ff4d4d', h.c ? 1.5 : 1.15);
-    if (h.im) floatAt(t.dx, y - 26, '不怕冰冻', '#9fe8ff'); else if (s.k === 'frz') floatAt(t.dx, y - 14, '❄️', '#9fe8ff');
+    if (h.im) floatAt(t.dx, y - 26, '不怕冰冻', '#9fe8ff'); else if (s.k === 'frz' && !s.sk) floatAt(t.dx, y - 14, '❄️', '#9fe8ff');
     if (h.fz) { floatAt(t.dx, y - 26, '❄️ 冻住了', '#9fe8ff'); SFX.freeze(); }
     if (h.po) floatAt(t.dx, y - 26, '☠️ 中毒', '#b6ff5a');
+    if (h.bu) { t.bu = 3; floatAt(t.dx, y - 26, '🔥 着火了', '#ffb02e'); }
   });
 }
 function land(s) {
@@ -2285,12 +2529,14 @@ function land(s) {
   (s.pk || []).forEach(g => { dropGone(g.id); gotBuffFx(g.x, g.y, g.k, g.ex); }); const n = s.p.length / 2, x = s.p[2 * n - 2], y = s.p[2 * n - 1];
   if (s.ex) {
     if (role !== 'host') carveMask(s.ex.x, s.ex.y, s.ex.r);
-    carveVis(s.ex.x, s.ex.y, s.ex.r); if (s.k === 'bolt' || s.k === 'orbit') parts.push({ x: s.ex.x, y: s.ex.y, vx: 0, vy: 0, life: 0.5, max: 0.5, bm: s.k === 'bolt' ? 'z' : 'l', sd: s.ex.x, r: 0, g: 0 }); boomFx(s.ex.x, s.ex.y, s.ex.r, s.k, s.b); SFX.boom(); if (s.b === 'melon' || s.b === 'banana') SFX.splat();
+    carveVis(s.ex.x, s.ex.y, s.ex.r); if (s.k === 'bolt' || s.k === 'orbit') parts.push({ x: s.ex.x, y: s.ex.y, vx: 0, vy: 0, life: 0.5, max: 0.5, bm: s.k === 'bolt' ? 'z' : 'l', sd: s.ex.x, r: 0, g: 0 }); boomFx(s.ex.x, s.ex.y, s.ex.r, s.k, s.b, ownLook(s) ? s : null); if (s.m) SFX.pop(); else SFX.boom(); if (ownLook(s) && !s.m) SFX.hit(s.w); if (s.b === 'melon' || s.b === 'banana') SFX.splat();
     if (s.k === 'frz') SFX.freeze();
-    hitFx(s); shake(clamp(s.ex.r / 6, 5, 12));
+    hitFx(s); shake(s.m ? 3 : clamp(s.ex.r / 6, 5, 12));
     anim.focus = { x: s.ex.x, y: s.ex.y };
   } else if (s.tp) { SFX.tp(); floatAt(s.tp.x, s.tp.y - 40, '🌀', '#f0f'); anim.focus = { x: s.tp.x, y: s.tp.y }; }
+  else if (s.mk === 1) { parts.push({ x, y, vx: 0, vy: 0, life: 1.3, max: 1.3, bg: 1, y0: y, r: 62, g: 0 }); SFX.hit(1); anim.focus = { x, y: y - 60 }; }
   else if (y > H - 10) { SFX.splash(); }
+  if (s.hl && s.hl.length) { SFX.heal(); s.hl.forEach(h => { const t = TK.get(h.id); if (!t) return; t.hp = Math.min(100, t.hp + h.v); t.po = t.bu = 0; floatAt(t.dx, t.dy - 58, '+' + h.v + ' 💚', '#4ade80', 1.15); for (let i = 0; i < 10; i++) parts.push({ x: t.dx + (Math.random() - 0.5) * 50, y: t.dy - Math.random() * 30, vx: 0, vy: -40 - Math.random() * 50, life: 1.1, max: 1.1, sp: 2, sd: i, r: 6, g: 0 }); }); }
 }
 // blizzard, thunderstorm and life drain: effects on every player at once
 function wideFx(s, b) {
@@ -2317,21 +2563,99 @@ function onFx(d) {
   if (d.k === 'heal') { floatAt(t.dx, t.dy - 40, '+35 💚', '#4ade80'); SFX.heal(); }
   if (d.k === 'rgn') { t.hp = Math.min(t.mx, t.hp + d.v); floatAt(t.dx, t.dy - 175, '+' + d.v + ' 💚', '#4ade80', 1.2); SFX.heal(); }
   if (d.k === 'psn') { t.hurtT = Date.now(); floatAt(t.dx, t.dy - 74, '☠️ -' + d.v, '#b6ff5a', 1.15); }
+  if (d.k === 'brn') { t.hurtT = Date.now(); floatAt(t.dx, t.dy - (t.bs ? 175 : 74), '🔥 -' + d.v, '#ffb02e', 1.15); }
   if (d.k === 'shd') { floatAt(t.dx, t.dy - 40, '🛡️', '#9fe8ff'); SFX.shield(); }
 }
 function bossDie(b) {
   b.dieT = Date.now(); banner('🎉 胜利! Victory!'); SFX.roar();
   for (let i = 0; i < 9; i++) setTimeout(() => { if (!terr) return; boomFx(b.dx + (Math.random() - 0.5) * 130, b.dy - 20 - Math.random() * 130, 46, 'n', null); SFX.boom(); shake(10); }, i * 230);
 }
-function boomFx(x, y, r, k, b) {
+// ---------- each character's own shell: shape, trail, muzzle flash and explosion ----------
+const ownLook = s => s.w != null && !s.b && (!!s.sk || s.k === 'n' || s.k === 'tri' || s.k === 'dbl');
+const CANDY = ['#ff6f9f', '#7fe3ff', '#ffe45c', '#a8f06a', '#c79aff'];
+// small bits used for trails and explosions, about 10 units in radius
+function bit(c, w, n, r) {
+  n = Math.abs(n | 0) % 5;
+  put(c, sprite('bit' + w + '_' + n, 26, 26, 13, 13, 3, g => {
+    if (w === 0) poly(g, [0, -11, 3.4, 8, -3.4, 8], n % 2 ? '#8be36a' : '#eaffc0', '#23622e', 1.6);
+    else if (w === 1) star(g, 0, 0, 10, n % 2 ? '#ffe66a' : '#e0b8ff', '#6a2fb0', 1.6, n === 2 ? 4 : 5);
+    else if (w === 2) { circ(g, 0, 0, 7.5, CANDY[n], '#7a2a50', 1.6); oval(g, -2.4, -3, 2.6, 1.7, '#ffffffd0'); }
+    else if (w === 3) { for (const [col, lw] of [['#2f86d0', 4], ['#ffffff', 2]]) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, X = Math.cos(a), Y = Math.sin(a); g.moveTo(0, 0); g.lineTo(X * 10, Y * 10); g.moveTo(X * 6 - Y * 3, Y * 6 + X * 3); g.lineTo(X * 4, Y * 4); g.lineTo(X * 6 + Y * 3, Y * 6 - X * 3); } g.stroke(); } }
+    else if (w === 4) poly(g, [0, -10, 3, -3, 10, 0, 3, 3, 0, 10, -3, 3, -10, 0, -3, -3], n % 2 ? '#ffe08a' : '#ff9a2e', '#a83a0a', 1.4);
+    else if (w === 5) pawPad(g, 9, n % 2 ? '#ff8fc0' : '#fff0f8', '#a02a64');
+    else if (w === 6) { pth(g, 'M-11,2 C-5,-7 5,-7 11,0 C4,6 -5,7 -11,2Z', n % 2 ? '#a8e05a' : '#5fb83a', '#24601e', 1.6); pth(g, 'M-9,1.5 L8,0', null, '#24601e', 1); }
+    else { pth(g, 'M0,-12 C3,-6 9,-3 8,4 C7,10 -7,10 -8,4 C-8.5,0 -4,-2 -4,-5 C-2,-4 -1,-8 0,-12Z', n % 2 ? '#ff8a1e' : '#ff4a1e', '#8a1a0a', 1.4); pth(g, 'M0,-3 C3,0 4,3 3,6 C1,8 -2,8 -3.5,5 C-3.5,2 -1,1 0,-3Z', '#fff07a'); }
+  }), r / 10);
+}
+function pawPad(c, r, a, b) { oval(c, 0, r * 0.32, r * 0.56, r * 0.46, a, b, r * 0.12); [[-0.72, -0.16], [-0.28, -0.62], [0.28, -0.62], [0.72, -0.16]].forEach(p => oval(c, p[0] * r, p[1] * r, r * 0.22, r * 0.27, a, b, r * 0.1)); }
+function shotBody(c, w, dir, now) { // about 12 units in radius, centred on (0,0)
+  const spin = now / 130;
+  if (w === 0) {
+    c.rotate(spin); for (let i = 0; i < 10; i++) { c.rotate(Math.PI / 5); poly(c, [-2.2, -9, 0, -16, 2.2, -9], '#f4ffd0', '#1f5a2a', 1.2); }
+    circ(c, 0, 0, 10.5, vgrad(c, -10, 10, ['#a0ea7a', '#4fb84e', '#2a7a3a']), '#1f5a2a', 2); c.strokeStyle = 'rgba(25,90,40,.7)'; c.lineWidth = 1.4; c.beginPath(); c.ellipse(0, 0, 4, 10, 0, 0, 7); c.moveTo(0, -10); c.lineTo(0, 10); c.stroke(); star(c, 0, -10, 5, '#ff7ab0', '#a0225a', 1.2); circ(c, 0, -10, 1.6, '#ffe45c');
+  } else if (w === 1) {
+    drawGlow(c, 0, 0, 26, '#b07cff'); c.save(); c.rotate(-spin * 0.7); pth(c, 'M-4,-15 A15,15 0 1 0 15,4 A12,12 0 1 1 -4,-15Z', '#ffe66a', '#8a4a1a', 1.6); c.restore(); c.rotate(spin); star(c, 0, 0, 9, '#fff6c0', '#7a3fc0', 1.8);
+  } else if (w === 2) {
+    c.rotate(spin * 0.8); rr(c, -1.8, 8, 3.6, 17, 1.8); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#8a4a5a'; c.lineWidth = 1.4; c.stroke();
+    for (let i = 0; i < 8; i++) { const q = i * Math.PI / 4, n = q + Math.PI / 4; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(Math.cos(q + 0.7) * 8, Math.sin(q + 0.7) * 8, Math.cos(q) * 12, Math.sin(q) * 12); c.arc(0, 0, 12, q, n); c.quadraticCurveTo(Math.cos(n + 0.7) * 8, Math.sin(n + 0.7) * 8, 0, 0); c.fillStyle = i % 2 ? '#fff6fa' : CANDY[i / 2]; c.fill(); }
+    circ(c, 0, 0, 12, null, '#8a2a5a', 2); oval(c, -4, -6, 3.4, 2, 'rgba(255,255,255,.85)');
+  } else if (w === 3) {
+    drawGlow(c, 0, 0, 25, '#7fdcff'); c.rotate(spin * 0.6); for (let i = 0; i < 6; i++) { c.rotate(Math.PI / 3); poly(c, [0, -16, 4, -8, 0, -3, -4, -8], '#eafcff', '#2f7fc8', 1.4); } poly(c, [0, -8, 7, -4, 7, 4, 0, 8, -7, 4, -7, -4], vgrad(c, -8, 8, ['#ffffff', '#8fe0ff', '#3f9fe8']), '#1f5f9a', 1.8); poly(c, [-3, -4, 1, -5, -2, 2], '#fff');
+  } else if (w === 4) {
+    c.rotate(dir); drawGlow(c, -19, 0, 14 + Math.random() * 6, '#ffb02e'); poly(c, [-14, -5, -24 - Math.random() * 7, 0, -14, 5], '#ffe45c'); poly(c, [-15, -11, -5, -5, -5, 5, -15, 11], '#3f7ad8', '#1a2448', 1.8); rr(c, -14, -6.5, 21, 13, 4); c.fillStyle = vgrad(c, -6, 6, ['#ffffff', '#dfe6f4', '#98a6c8']); c.fill(); c.strokeStyle = '#1a2448'; c.lineWidth = 1.8; c.stroke(); pth(c, 'M5,-6.5 C12,-6 17,-2 18,0 C17,2 12,6 5,6.5Z', '#ff4a3a', '#1a2448', 1.8); circ(c, -2, 0, 3, '#7fdcff', '#1a2448', 1.4);
+  } else if (w === 5) {
+    c.rotate(Math.sin(now / 90) * 0.5); circ(c, 0, 0, 14, vgrad(c, -14, 14, ['#ffffff', '#ffd6ea']), '#a02a64', 2); c.translate(0, 0.5); pawPad(c, 10, '#ff7ab4', '#ff7ab4');
+  } else if (w === 6) {
+    c.rotate(spin); rr(c, -15, -6, 30, 12, 4); c.fillStyle = vgrad(c, -6, 6, ['#d4f58a', '#7fc84a', '#3f8a2e']); c.fill(); c.strokeStyle = '#1f5220'; c.lineWidth = 1.8; c.stroke(); for (const x of [-5, 5]) { rr(c, x - 1.6, -7, 3.2, 14, 1.4); c.fillStyle = '#e8ffb0'; c.fill(); c.lineWidth = 1.1; c.stroke(); } c.save(); c.translate(7, -9); c.rotate(-0.6); bit(c, 6, 1, 8); c.restore();
+  } else {
+    c.rotate(dir); drawGlow(c, -4, 0, 30, '#ff7a1e'); const k = Math.sin(now / 45) * 3; pth(c, 'M13,0 C13,-9 4,-13 -5,-11 L-19,-13 L-14,-6 L' + (-28 - k) + ',-3 L-17,1 L' + (-25 + k) + ',8 L-12,7 L-14,13 L-4,11 C5,13 13,9 13,0Z', vgrad(c, -12, 12, ['#ffb02e', '#ff5a1e', '#d81e10']), '#7a120a', 1.8); oval(c, 1, 1, 8, 7, '#fff07a'); oval(c, 3, -3, 1.8, 2.8, '#7a120a'); oval(c, 8, -3, 1.6, 2.6, '#7a120a');
+  }
+}
+function drawShot(sh) {
+  const w = sh.w, K = skOf(w), i = sh.ci || 0, now = Date.now(), big = sh.m ? (w === 1 ? 1.15 : 0.75) : sh.sk ? 1.45 : 1, len = sh.m ? 7 : w === 7 || w === 4 ? 15 : 12, j0 = Math.max(0, i - len);
+  for (let j = j0; j <= i; j++) {
+    const q = (j - j0 + 1) / (i - j0 + 2), x = sh.p[2 * j], y = sh.p[2 * j + 1];
+    if (w === 4) { ctx.globalAlpha = q * 0.55; circ(ctx, x, y, (11 - q * 6) * big, '#efe6e0'); }
+    ctx.globalAlpha = q * 0.75; drawGlow(ctx, x, y, (w === 7 ? 8 + q * 14 : 4 + q * 9) * big, K.g[j % 2]);
+    if (j % 2 && j < i - 1) { ctx.globalAlpha = q; ctx.save(); ctx.translate(x + Math.sin(j * 2.3) * 7 * big, y + Math.cos(j * 3.1) * 7 * big); ctx.rotate(j + now / 260); bit(ctx, w, j >> 1, (3 + q * 4) * big); ctx.restore(); }
+  }
+  ctx.globalAlpha = 1; const dir = Math.atan2(sh.cy - sh.p[2 * i + 1], sh.cx - sh.p[2 * i] || 0.01);
+  ctx.save(); ctx.translate(sh.cx, sh.cy); ctx.lineJoin = 'round'; ctx.scale(big, big);
+  if (sh.m && w === 0) { ctx.rotate(dir + Math.PI / 2); poly(ctx, [0, -17, 5, 10, 0, 6, -5, 10], '#eaffc0', '#1f5a2a', 2); } else shotBody(ctx, w, dir, now);
+  ctx.restore();
+}
+// flash and sound at the gun when a shell leaves
+function muzzle(s) {
+  if (s.w == null || s.m || s.hop) return; const K = skOf(s.w), x = s.p[0], y = s.p[1], a = Math.atan2(s.p[3] - y, s.p[2] - x || 0.01), n = s.sk ? 12 : 7; SFX.shot(s.w);
+  parts.push({ x, y, vx: 0, vy: 0, life: 0.2, max: 0.2, gl: '#ffffff', r: 30, g: 0 }, { x, y, vx: 0, vy: 0, life: 0.32, max: 0.32, gl: K.g[1], r: s.sk ? 62 : 42, g: 0 }, { x, y, vx: 0, vy: 0, life: 0.3, max: 0.3, ring: s.sk ? 30 : 18, col: K.g[0], r: 0, g: 0 });
+  for (let i = 0; i < n; i++) { const q = a + (Math.random() - 0.5) * 1.1, v = 90 + Math.random() * 190; parts.push({ x, y, vx: Math.cos(q) * v, vy: Math.sin(q) * v, life: 0.5, max: 0.5, sp: s.w, sd: i, r: 5 + Math.random() * 4, g: 0 }); }
+}
+// the big shape in the middle of an explosion. u: 0 to 1 over its life
+function bigMark(c, w, r, u) {
+  const k = Math.min(1, u * 5), e = 1 - (1 - k) * (1 - k), up = r * 0.55; c.lineJoin = 'round'; if (e <= 0) return;
+  if (w === 0) for (let i = 0; i < 12; i++) { const l = r * (i % 2 ? 1.15 : 0.8) * e; c.save(); c.rotate(i * Math.PI / 6); poly(c, [-r * 0.09, -r * 0.2, 0, -l - r * 0.2, r * 0.09, -r * 0.2], i % 2 ? '#7fdc6a' : '#eaffc0', '#1f5a2a', 2); c.restore(); }
+  else if (w === 1) { c.rotate(u * 2.4); c.strokeStyle = '#ffe66a'; c.lineWidth = 3; for (const q of [1, 0.84]) { c.beginPath(); c.arc(0, 0, r * q * e, 0, 7); c.stroke(); } c.beginPath(); for (let i = 0; i <= 5; i++) { const a = i * Math.PI * 0.8 - Math.PI / 2, m = r * 0.84 * e; if (i) c.lineTo(Math.cos(a) * m, Math.sin(a) * m); else c.moveTo(Math.cos(a) * m, Math.sin(a) * m); } c.strokeStyle = '#e0b8ff'; c.stroke(); }
+  else if (w === 2) { c.rotate(u * 3); for (let i = 0; i < 10; i++) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r * e, i * 0.628, i * 0.628 + 0.4); c.fillStyle = CANDY[i % 5]; c.fill(); } circ(c, 0, 0, r * 0.4 * e, '#fff6fa', '#ff8fc4', 4); }
+  else if (w === 3) [[-0.85, -0.5, 0.75], [0.85, 0.5, 0.75], [-0.45, -0.25, 1.15], [0.45, 0.25, 1.15], [0, 0, 1.5]].forEach(([x, q, h]) => { c.save(); c.translate(x * r * 0.75, up); c.rotate(q); const l = h * r * e, b = r * 0.17; poly(c, [-b, 0, -b, -l * 0.7, 0, -l, b, -l * 0.7, b, 0], vgrad(c, -l, 0, ['#ffffff', '#8fe0ff', '#3f9fe8']), '#1f5f9a', 2.2); poly(c, [-b * 0.5, -l * 0.1, -b * 0.5, -l * 0.66, 0, -l * 0.8], 'rgba(255,255,255,.8)'); c.restore(); });
+  else if (w === 4) { c.rotate(0.3); star(c, 0, 0, r * 1.25 * e, '#ff7a1e', null, 0, 9); star(c, 0, 0, r * 0.85 * e, '#ffd23a', null, 0, 9); star(c, 0, 0, r * 0.45 * e, '#ffffff', null, 0, 9); }
+  else if (w === 5) { const z = r * (1.7 - 0.8 * e); c.rotate(-0.15); c.translate(0, r * 0.1); pawPad(c, z, '#ff8fc0', '#ffffff'); }
+  else if (w === 6) [-0.75, -0.36, 0, 0.4, 0.78].forEach((x, i) => { const l = r * [1, 1.6, 2, 1.45, 0.9][i] * e, b = r * 0.1; c.save(); c.translate(x * r, up); c.rotate(x * 0.28); rr(c, -b, -l, b * 2, l, b * 0.6); c.fillStyle = i % 2 ? '#8fd65a' : '#5fb048'; c.fill(); c.strokeStyle = '#1f5220'; c.lineWidth = 2; c.stroke(); for (let q = r * 0.36; q < l; q += r * 0.36) { c.beginPath(); c.moveTo(-b, -q); c.lineTo(b, -q); c.stroke(); } c.translate(b, -l * 0.8); c.rotate(-0.5); bit(c, 6, i, r * 0.3); c.restore(); });
+  else [-0.8, -0.42, 0, 0.42, 0.8].forEach((x, i) => { const z = r * [0.62, 0.95, 1.3, 0.9, 0.6][i] * e * (1 + 0.12 * Math.sin(u * 40 + i * 2)); c.save(); c.translate(x * r * 0.85, up - z * 0.75); c.scale(0.8, 1); bit(c, 7, i, z); c.restore(); });
+}
+function boomFx(x, y, r, k, b, own) {
   const P = THEMES[theme] || THEMES.hills, dc = 'rgb(' + P.dirt.join(',') + ')';
-  const K = BOSS_SK[k], fire = K && K.c ? [K.c[0], K.c[1], '#ffffff'] : k === 'frz' ? ['#bff3ff', '#7fdcff', '#ffffff'] : b === 'melon' ? ['#ff3d5a', '#2e9e3e', '#ff8a9a'] : b === 'banana' ? ['#ffe14d', '#fff3a0', '#c9a400'] : ['#fff2a0', '#ffb02e', '#ff5a1e'];
+  const K = BOSS_SK[k], fire = own ? skOf(own.w).g : K && K.c ? [K.c[0], K.c[1], '#ffffff'] : k === 'frz' ? ['#bff3ff', '#7fdcff', '#ffffff'] : b === 'melon' ? ['#ff3d5a', '#2e9e3e', '#ff8a9a'] : b === 'banana' ? ['#ffe14d', '#fff3a0', '#c9a400'] : ['#fff2a0', '#ffb02e', '#ff5a1e'];
   const put1 = (v0, v1, up, o) => { const a = Math.random() * Math.PI * 2, v = v0 + Math.random() * v1; parts.push(Object.assign({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up, g: 0 }, o)); };
-  for (let i = 0; i < 9; i++) { const l = 0.8 + Math.random() * 0.5; put1(15, 60, 25, { life: l, max: l, sm: 1, col: k === 'frz' ? '#d8f2ff' : '#6b5a66', r: r * 0.36 }); }
+  if (own && own.m) { // small follow-up hits
+    parts.push({ x, y, vx: 0, vy: 0, life: 0.3, max: 0.3, gl: '#ffffff', r: r * 1.6, g: 0 }, { x, y, vx: 0, vy: 0, life: 0.35, max: 0.35, ring: r, col: fire[0], r: 0, g: 0 });
+    for (let i = 0; i < 6; i++) put1(20, r * 4, 0, { life: 0.45, max: 0.45, gl: fire[i % 3], r: r * 0.8 }); for (let i = 0; i < 7; i++) put1(80, 150, 60, { life: 0.8, max: 0.8, sp: own.w, sd: i, r: 6 + Math.random() * 3, g: 1 }); return;
+  }
+  for (let i = 0; i < (own ? 4 : 9); i++) { const l = 0.8 + Math.random() * 0.5; put1(own ? r * 1.2 : 15, 60, 25, { life: l, max: l, sm: 1, col: own ? '#efe6ea' : k === 'frz' ? '#d8f2ff' : '#6b5a66', r: r * 0.36 }); }
   for (let i = 0; i < 16; i++) { const l = 0.4 + Math.random() * 0.3; put1(20, r * 3, 0, { life: l, max: l, gl: fire[i % 3], r: r * (0.45 + Math.random() * 0.35) }); }
   parts.push({ x, y, vx: 0, vy: 0, life: 0.22, max: 0.22, gl: '#ffffff', r: r * 2.1, g: 0 });
   for (let i = 0; i < 14; i++) put1(80, 220, 120, { life: 1.2, max: 1.2, col: dc, r: 3 + Math.random() * 3.5, g: 1, ol: P.out });
-  for (let i = 0; i < 8; i++) put1(120, 170, 90, { life: 0.9, max: 0.9, st: 1, col: k === 'frz' ? '#e8fbff' : '#ffe14d', r: 5 + Math.random() * 5, g: 1 });
+  if (own) { const n = own.sk ? 20 : 12, l = own.sk ? 1 : 0.65; for (let i = 0; i < n; i++) put1(110, own.sk ? 260 : 180, 100, { life: 1.1, max: 1.1, sp: own.w, sd: i, r: 7 + Math.random() * 6, g: 1 }); parts.push({ x, y, vx: 0, vy: 0, life: l, max: l, bg: own.w, y0: y, r: r * (own.sk ? 1.05 : 0.8), g: 0 }); }
+  else for (let i = 0; i < 8; i++) put1(120, 170, 90, { life: 0.9, max: 0.9, st: 1, col: k === 'frz' ? '#e8fbff' : '#ffe14d', r: 5 + Math.random() * 5, g: 1 });
   if (b === 'melon') for (let i = 0; i < 10; i++) put1(120, 160, 60, { life: 1, max: 1, col: i % 2 ? '#222222' : '#ff3d5a', r: 2.5, g: 1 });
   parts.push({ x, y, vx: 0, vy: 0, life: 0.4, max: 0.4, ring: r, col: '#fff', r: 0, g: 0 });
   if (parts.length > 400) parts.splice(0, parts.length - 400);
@@ -2343,7 +2667,7 @@ function stepAnim() {
     if (fe < 0) { alive = true; continue; }
     const fi = fe * 30;
     if (fi < n - 1) {
-      alive = true; const i = Math.floor(fi), u = fi - i;
+      alive = true; const i = Math.floor(fi), u = fi - i; if (s.cx == null) muzzle(s);
       s.cx = s.p[2 * i] + (s.p[2 * i + 2] - s.p[2 * i]) * u; s.cy = s.p[2 * i + 1] + (s.p[2 * i + 3] - s.p[2 * i + 1]) * u; s.ci = i;
       focus = { x: s.cx, y: s.cy };
     } else if (!s.done) land(s);
@@ -2363,6 +2687,7 @@ function frame(ts) {
   if (!$('final').classList.contains('hidden')) { drawFinal(ts); return; }
   if (runOpen()) { runFrame(ts); return; }
   if (mumOpen()) { mumFrame(ts); return; }
+  if (dgOpen()) { dgFrame(ts); return; }
   if (!terr || $('game').classList.contains('hidden')) return;
   const r = cvSize(), dpr = Math.min(2, typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1);
   const cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr); if (!cw || !ch) return;
@@ -2410,7 +2735,9 @@ function frame(ts) {
     const p = parts[i]; p.life -= dt; if (p.life <= 0) { parts.splice(i, 1); continue; }
     p.vy += (p.g ? 500 : -40) * dt; p.x += p.vx * dt; p.y += p.vy * dt; const a = p.life / p.max;
     ctx.globalAlpha = a;
-    if (p.bm === 'z') zap(ctx, p.x + 30, p.y - 700, p.x, p.y, p.sd + Math.floor(p.life * 14), 5 * a + 1);
+    if (p.bg != null) { ctx.globalAlpha = Math.min(1, a * 2.5); ctx.save(); ctx.translate(p.x, p.y0); bigMark(ctx, p.bg, p.r, 1 - a); ctx.restore(); }
+    else if (p.sp != null) { ctx.globalAlpha = Math.min(1, a * 2); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.sp === 7 ? Math.sin(p.life * 9) * 0.4 : p.life * 6 + p.sd); bit(ctx, p.sp, p.sd, p.r); ctx.restore(); }
+    else if (p.bm === 'z') zap(ctx, p.x + 30, p.y - 700, p.x, p.y, p.sd + Math.floor(p.life * 14), 5 * a + 1);
     else if (p.bm) { ctx.fillStyle = '#ff5a3a'; ctx.fillRect(p.x - 22 * a, p.y - 1000, 44 * a, 1000); ctx.fillStyle = '#fff2ea'; ctx.fillRect(p.x - 9 * a, p.y - 1000, 18 * a, 1000); }
     else if (p.ring) { ctx.strokeStyle = p.col; ctx.lineWidth = 6 * a; ctx.beginPath(); ctx.arc(p.x, p.y, p.ring * (1.6 - a), 0, Math.PI * 2); ctx.stroke(); }
     else if (p.gl) drawGlow(ctx, p.x, p.y, p.r * (0.7 + 0.5 * (1 - a)), p.gl);
@@ -2427,7 +2754,7 @@ function frame(ts) {
     if (!t.al || t.bs) continue;
     const x = sx(t.dx), y = sy(t.dy - 72) - 4;
     ctx.font = 'bold 13px "Microsoft YaHei","PingFang SC",system-ui,sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = '#3b1d2c'; ctx.fillStyle = t.id === myId ? '#ffe45c' : '#fff';
-    const nm = t.n + (t.id === myId ? ' (你)' : '') + (t.fz ? ' ❄️' : '') + (t.sh ? ' 🛡️' : '') + (t.po > 0 ? ' ☠️' : '') + (t.bf && BUFFS[t.bf.k] ? ' ' + BUFFS[t.bf.k].i + '×' + t.bf.n : '');
+    const nm = t.n + (t.id === myId ? ' (你)' : '') + (t.fz ? ' ❄️' : '') + (t.sh ? ' 🛡️' : '') + (t.po > 0 ? ' ☠️' : '') + (t.bu > 0 ? ' 🔥' : '') + (t.bf && BUFFS[t.bf.k] ? ' ' + BUFFS[t.bf.k].i + '×' + t.bf.n : '');
     ctx.strokeText(nm, x, y - 9); ctx.fillText(nm, x, y - 9);
     hpBar(x - 27, y - 5, 54, 9, t.hp / 100, t.hp > 50 ? '#4fd83f' : t.hp > 25 ? '#ffc021' : '#ff4030');
     if (S && S.cur === t.id && S.ph === 'turn') { const ay = y - 30 + Math.sin(ts / 180) * 4; poly(ctx, [x - 11, ay - 8, x + 11, ay - 8, x, ay + 8], vgrad(ctx, ay - 8, ay + 8, ['#fff2a0', '#ff8a1e']), '#7a2a10', 3); }
@@ -2480,7 +2807,7 @@ function drawBossBar(b, cssW, y) {
   hpBar(x + 4, y + 19, w - 8, 14, b.vh / b.mx, b.rg ? '#ff7a1e' : '#f0303c');
   ctx.font = 'bold 13px "Microsoft YaHei","PingFang SC",system-ui,sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = '#2a0a18';
   const say = (t, tx, ty, al, col) => { ctx.textAlign = al; ctx.strokeText(t, tx, ty); ctx.fillStyle = col; ctx.fillText(t, tx, ty); };
-  say(BOSSES[bossKind(b.bs)].i + ' ' + b.n + (b.rg ? ' · 狂暴' : '') + (b.fz ? ' ❄️' : ''), x + 4, y + 13, 'left', '#ffe9a8');
+  say(BOSSES[bossKind(b.bs)].i + ' ' + b.n + (b.rg ? ' · 狂暴' : '') + (b.fz ? ' ❄️' : '') + (b.bu > 0 ? ' 🔥' : ''), x + 4, y + 13, 'left', '#ffe9a8');
   const K = S.bo && BOSS_SK[S.bo.k]; if (K && b.al && !(anim && anim.boss)) say('下一招 ' + K.i + ' ' + K.zh.split(' — ')[0], x + w - 4, y + 13, 'right', '#ff9f8a');
   say(b.hp + ' / ' + b.mx, x + w / 2, y + 31, 'center', '#fff'); ctx.textAlign = 'center';
 }
@@ -2503,8 +2830,10 @@ function drawBoss(t) {
   oval(ctx, t.dx, t.dy, 92 - jump * 0.3, 9, 'rgba(20,5,20,.4)');
   ctx.save(); ctx.globalAlpha = Math.min(1, k * 1.6); ctx.translate(t.dx + (hurt ? Math.sin(now / 22) * 4 : 0), t.dy - jump + (1 - k) * 30); ctx.scale(t.f, 1);
   drawBossArt(ctx, { k: t.bs, t: now, ex: hurt ? 'h' : casting ? 'c' : 'n', rage: !!t.rg, lift: casting ? 0.75 + 0.25 * Math.sin(now / 120) : 0 }); ctx.restore();
+  if (t.bu > 0 && t.al) onFire(t.dx, t.dy, 130, 5, 24);
   if (t.fz && t.al) iceBox(t.dx, t.dy, 180, 172);
 }
+function onFire(x, y, w, n, r) { const now = Date.now(); for (let i = 0; i < n; i++) { const u = (now / 700 + i / n) % 1; ctx.save(); ctx.globalAlpha = Math.sin(u * Math.PI); ctx.translate(x + (i / (n - 1) - 0.5) * w, y - 8 - u * r * 1.6); bit(ctx, 7, i, r * (1 - u * 0.4)); ctx.restore(); } }
 function iceBox(x, y, w, h) {
   const l = x - w / 2, t = y - h; ctx.lineJoin = 'round';
   poly(ctx, [l + w * 0.12, t, l + w * 0.85, t + h * 0.03, l + w, t + h * 0.3, l + w * 0.97, y, l + w * 0.04, y, l, t + h * 0.25], 'rgba(150,225,255,.5)', 'rgba(240,252,255,.95)', 3);
@@ -2524,10 +2853,16 @@ function drawTank(t, isMe) {
   const hurt = t.hurtT && now - t.hurtT < 900;
   const blink = ((now + (t.id.length * 977)) % 3200) < 140;
   t.tilt = (t.tilt || 0) + (slopeAt(x, y) - (t.tilt || 0)) * 0.2;
+  const q = t.skT ? (now - t.skT) / 900 : 1, w = t.ch | 0;
+  if (q < 1 || (isMe && selShell === 'sk' && myTurn())) { // skill picked or being fired: aura in the character's colour
+    const out = q < 1 ? q : 0; ctx.globalAlpha = q < 1 ? Math.min(1, (1 - q) * 1.5) : 0.6 + 0.25 * Math.sin(now / 160); drawGlow(ctx, x, y - 24, 70 + out * 60, skOf(w).c);
+    for (let i = 0; i < 6; i++) { const r = now / 420 + i * Math.PI / 3, d = 48 + out * 34; ctx.save(); ctx.translate(x + Math.cos(r) * d, y - 24 + Math.sin(r) * d * 0.55); ctx.rotate(r); bit(ctx, w, i, 8); ctx.restore(); } ctx.globalAlpha = 1;
+  }
   ctx.save(); ctx.translate(x, y); ctx.scale(f, 1);
   drawProne(ctx, t.ch | 0, a, { outfit: t.c, hurt, blink, t: now + t.id.length * 311, walk: Math.abs(t.x - t.dx) > 1.2, tilt: t.tilt * f });
   ctx.restore();
   if (t.sh) { const g = ctx.createRadialGradient(x, y - 32, 14, x, y - 32, 44); g.addColorStop(0, 'rgba(140,230,255,.04)'); g.addColorStop(1, 'rgba(110,215,255,.5)'); circ(ctx, x, y - 32, 44, g, 'rgba(230,252,255,.95)', 2.5); oval(ctx, x - 17, y - 54, 9, 5, 'rgba(255,255,255,.7)'); }
+  if (t.bu > 0) onFire(x, y, 56, 4, 11);
   if (t.fz) iceBox(x, y, 84, 68);
   if (isMe) {
     const r = a * Math.PI / 180;
@@ -2564,6 +2899,7 @@ function drawDrops(ts) {
 }
 function drawShell(sh) {
   if (sh.qk) return;
+  if (ownLook(sh)) { drawShot(sh); return; }
   const i = sh.ci || 0, K = BOSS_SK[sh.k], hot = !!K, big = K ? K.ty === 'w' ? 2.6 : 1.9 : 1;
   if (sh.k === 'bolt') { zap(ctx, sh.p[0] + 30, sh.p[1], sh.cx, sh.cy, Math.floor(Date.now() / 60) % 997, 4); return; }
   if (sh.k === 'orbit') { ctx.fillStyle = 'rgba(255,90,58,.75)'; ctx.fillRect(sh.cx - 5, sh.p[1], 10, sh.cy - sh.p[1]); return; }
@@ -2652,6 +2988,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); if (!e.repeat) move(e.key === 'ArrowLeft' ? -1 : 1); else if (myTurn()) send({ t: 'mv', d: aim.f }); }
   else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); chAng(e.key === 'ArrowUp' ? 1 : -1); }
   else if (e.key === ' ') { e.preventDefault(); startCharge(); }
+  else if ((e.key === 'q' || e.key === 'Q') && !e.repeat && !$('game').classList.contains('hidden')) $('skBtn').click();
 });
 document.addEventListener('keyup', e => {
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') move(0);
@@ -2672,6 +3009,11 @@ document.addEventListener('keyup', e => {
     box.append(b);
   });
 })();
+$('skBtn').onclick = () => {
+  if (!myTurn()) return; const m = myTank(); if (!m) return; const K = skOf(m.ch | 0);
+  if (m.cd > 0) { toast(K.i + ' ' + K.n + ' 还要等 ' + m.cd + ' 回合'); return; }
+  selShell = selShell === 'sk' ? null : 'sk'; updCtl();
+};
 function updCtl() {
   const m = myTank(), mt = myTurn();
   $('myCtl').classList.toggle('hidden', !mt);
@@ -2697,8 +3039,11 @@ function updCtl() {
     b.lastChild.textContent = n; b.disabled = n <= 0 || (ITEMS[k].now && used.has(k));
     b.classList.toggle('on', selShell === k || (k === 'pow' && selPow));
   });
-  const parts2 = []; if (selShell) parts2.push(ITEMS[selShell].i + ' ' + ITEMS[selShell].zh + ' ' + ITEMS[selShell].en); if (selPow) parts2.push('💪 加力 +50%');
-  $('selTxt').textContent = parts2.length ? '已选 Selected: ' + parts2.join(' + ') : '普通炮弹 Normal shell';
+  const K = skOf(m.ch | 0), sb = $('skBtn'), wait = m.cd | 0, onS = selShell === 'sk', [ic, tx, tag] = sb.children; sb.style.setProperty('--c', K.c);
+  ic.textContent = K.i; tx.children[0].textContent = K.n; tx.children[1].textContent = K.d; tag.textContent = wait || (onS ? '已选' : '就绪');
+  sb.classList.toggle('wait', wait > 0); sb.classList.toggle('on', onS); sb.setAttribute('aria-pressed', onS); sb.setAttribute('aria-label', '技能 ' + K.n + ': ' + K.d + (wait ? ' (还要等 ' + wait + ' 回合)' : ''));
+  const parts2 = []; if (onS) parts2.push(K.i + ' ' + K.n + ' · ' + K.d); else if (selShell) parts2.push(ITEMS[selShell].i + ' ' + ITEMS[selShell].zh + ' ' + ITEMS[selShell].en); if (selPow) parts2.push('💪 加力 +50%');
+  $('selTxt').textContent = parts2.length ? (onS ? '' : '已选 Selected: ') + parts2.join(' + ') : K.sh + ' (普通炮弹 Normal shell)';
 }
 setInterval(() => {
   if (!S || $('game').classList.contains('hidden')) return;
@@ -2710,15 +3055,16 @@ setInterval(() => {
 let FIN = null;
 const FIN_AT = [1.25, 0.7, 0.2], finAt = i => i < 3 ? FIN_AT[i] : 0.05; // seconds until each place jumps on stage
 function renderFinal(rank, d) {
-  anim = null; show('final'); const co = d && d.mode === 'boss', run = d && d.mode === 'run', mum = d && d.mode === 'mum';
-  FIN = { rank, t0: performance.now(), sad: (co || mum) && !d.win, th: THEMES[theme] ? theme : 'hills', key: '' };
-  $('finalTitle').textContent = mum ? (d.win ? '🏺 探险结束!' : '💀 没人逃出来…') : run ? '🏁 酷跑结束' : !co ? '🏆 战斗结束' : d.win ? '🎉 讨伐成功!' : '💀 挑战失败…';
-  $('finalSub').textContent = mum ? (d.win ? '到了第 ' + (d.lv + 1) + ' 关! 逃出越多关, 名次越高' : '再试一次!') : run ? '按总分排名 Ranked by score' : !co ? '恭喜 ' + (rank[0] ? rank[0].n : '') + ' 获胜!' : d.win ? '打倒了' + (d.bn || ' Boss') + '! 按伤害排名 Ranked by damage' : (d.bn || 'Boss') + '还站着, 再试一次! 可以换成简单难度';
+  anim = null; show('final'); const co = d && d.mode === 'boss', run = d && d.mode === 'run', mum = d && d.mode === 'mum', dg = d && d.mode === 'draw';
+  FIN = { rank, t0: performance.now(), sad: (co || mum) && !d.win, th: !dg && THEMES[theme] ? theme : 'hills', key: '' };
+  $('finalTitle').textContent = dg ? '🎨 画画大赛结束!' : mum ? (d.win ? '🏺 探险结束!' : '💀 没人逃出来…') : run ? '🏁 酷跑结束' : !co ? '🏆 战斗结束' : d.win ? '🎉 讨伐成功!' : '💀 挑战失败…';
+  $('finalSub').textContent = dg ? '按总分排名 Ranked by score' : mum ? (d.win ? '到了第 ' + (d.lv + 1) + ' 关! 逃出越多关, 名次越高' : '再试一次!') : run ? '按总分排名 Ranked by score' : !co ? '恭喜 ' + (rank[0] ? rank[0].n : '') + ' 获胜!' : d.win ? '打倒了' + (d.bn || ' Boss') + '! 按伤害排名 Ranked by damage' : (d.bn || 'Boss') + '还站着, 再试一次! 可以换成简单难度';
   const ol = $('podium'); ol.textContent = '';
   rank.forEach((p, i) => {
     const li = el('li', (i > 2 ? 'side' : '') + (p.id === myId ? ' me' : '')), st = el('small');
     if (run) st.append(el(i > 2 ? 'i' : 'span', null, RIDES[rideOf(p.rd)].i + ' '), '⭐' + p.sc, el('i', null, ' · ' + p.m + '米 · 🪙' + p.co));
     else if (mum) st.append('🚪' + p.esc + ' 关', el('i', null, ' · 💀' + p.die + (p.st === 4 ? ' · 离开' : '')));
+    else if (dg) st.append('⭐' + p.sc, el('i', null, ' · 猜中 ' + p.ok));
     else st.append('💥' + p.dmg, el('i', null, co ? (p.al ? ' · ❤️ 存活' : ' · 💀 倒下') : ' · 💀' + p.k));
     if (i > 2) li.append(el('em', null, i + 1)); li.append(el('b', null, p.n), st); li.title = p.n; li.style.animationDelay = finAt(i) + 0.2 + 's'; ol.append(li);
   });
@@ -3650,12 +3996,453 @@ $('qMute').onclick = () => { $('muteBtn').click(); $('qMute').blur(); }; $('qFs'
 { const c = $('mMumCv').getContext('2d'); c.scale(2, 2); c.translate(52, 70); c.scale(0.74, 0.74); drawMummy(c, 900); }
 renderMute();
 
+// ================= DRAW & GUESS =================
+const DG_CHOOSE = 15000, DG_REVEAL = 6000, DG_HINT = 5000, DG_X = { 1: 1, 2: 1.25, 3: 1.5 }; // DG_X: harder words give more points
+const DG_COL = ['#111111', '#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa', '#8d6e63', '#ec407a', '#ffffff'], DG_SIZE = [4, 10, 22], DG_ERASE = 36;
+const DG_LV = { 1: '简单', 2: '中等', 3: '困难', 12: '简单+中等', 123: '全部混合' };
+const DG_W1 = [
+  // 🍉 水果 Fruit
+  '苹果/apple#🍉 水果 Fruit','香蕉/banana#🍉 水果 Fruit','西瓜/watermelon#🍉 水果 Fruit','葡萄/grapes|grape#🍉 水果 Fruit','草莓/strawberry#🍉 水果 Fruit','菠萝/pineapple#🍉 水果 Fruit','榴莲/durian#🍉 水果 Fruit','椰子/coconut#🍉 水果 Fruit',
+  // 🍔 食物 Food & drink
+  '汉堡/hamburger|burger#🍔 食物 Food & drink','披萨/pizza#🍔 食物 Food & drink','冰淇淋/ice cream#🍔 食物 Food & drink','蛋糕/cake#🍔 食物 Food & drink','寿司/sushi#🍔 食物 Food & drink','面条/noodles|noodle#🍔 食物 Food & drink','饺子/dumpling|dumplings#🍔 食物 Food & drink','鸡蛋/egg#🍔 食物 Food & drink','薯条/fries|french fries#🍔 食物 Food & drink','爆米花/popcorn#🍔 食物 Food & drink','珍珠奶茶/bubble tea|boba#🍔 食物 Food & drink','咖啡/coffee#🍔 食物 Food & drink','热狗/hot dog|hotdog#🍔 食物 Food & drink','甜甜圈/donut|doughnut#🍔 食物 Food & drink','棒棒糖/lollipop#🍔 食物 Food & drink','辣椒/chili|chilli#🍔 食物 Food & drink',
+  // 🐾 动物 Animal
+  '猫/cat#🐾 动物 Animal','狗/dog#🐾 动物 Animal','兔子/rabbit|bunny#🐾 动物 Animal','大象/elephant#🐾 动物 Animal','长颈鹿/giraffe#🐾 动物 Animal','熊猫/panda#🐾 动物 Animal','企鹅/penguin#🐾 动物 Animal','狮子/lion#🐾 动物 Animal','老虎/tiger#🐾 动物 Animal','猴子/monkey#🐾 动物 Animal','蛇/snake#🐾 动物 Animal','鱼/fish#🐾 动物 Animal','鲨鱼/shark#🐾 动物 Animal','章鱼/octopus#🐾 动物 Animal','螃蟹/crab#🐾 动物 Animal','蝴蝶/butterfly#🐾 动物 Animal','蜘蛛/spider#🐾 动物 Animal','鸡/chicken#🐾 动物 Animal','猪/pig#🐾 动物 Animal','牛/cow#🐾 动物 Animal','马/horse#🐾 动物 Animal','恐龙/dinosaur#🐾 动物 Animal','乌龟/turtle#🐾 动物 Animal','蜗牛/snail#🐾 动物 Animal','青蛙/frog#🐾 动物 Animal','猫头鹰/owl#🐾 动物 Animal','袋鼠/kangaroo#🐾 动物 Animal','斑马/zebra#🐾 动物 Animal','鲸鱼/whale#🐾 动物 Animal','蜜蜂/bee#🐾 动物 Animal',
+  // 🏠 日常用品 Everyday object
+  '手机/phone|mobile phone#🏠 日常用品 Everyday object','电脑/computer|laptop#🏠 日常用品 Everyday object','电视/tv|television#🏠 日常用品 Everyday object','雨伞/umbrella#🏠 日常用品 Everyday object','眼镜/glasses#🏠 日常用品 Everyday object','钥匙/key#🏠 日常用品 Everyday object','剪刀/scissors#🏠 日常用品 Everyday object','牙刷/toothbrush#🏠 日常用品 Everyday object','椅子/chair#🏠 日常用品 Everyday object','床/bed#🏠 日常用品 Everyday object','灯泡/light bulb|bulb#🏠 日常用品 Everyday object','时钟/clock#🏠 日常用品 Everyday object','书/book#🏠 日常用品 Everyday object','铅笔/pencil#🏠 日常用品 Everyday object','相机/camera#🏠 日常用品 Everyday object','耳机/headphones|earphones#🏠 日常用品 Everyday object','背包/backpack|bag#🏠 日常用品 Everyday object','马桶/toilet#🏠 日常用品 Everyday object','镜子/mirror#🏠 日常用品 Everyday object','门/door#🏠 日常用品 Everyday object','窗户/window#🏠 日常用品 Everyday object','锤子/hammer#🏠 日常用品 Everyday object',
+  // 👕 穿戴配饰 Clothing & accessory
+  '帽子/hat|cap#👕 穿戴配饰 Clothing & accessory','鞋子/shoes|shoe#👕 穿戴配饰 Clothing & accessory','袜子/socks|sock#👕 穿戴配饰 Clothing & accessory','领带/tie#👕 穿戴配饰 Clothing & accessory','戒指/ring#👕 穿戴配饰 Clothing & accessory','皇冠/crown#👕 穿戴配饰 Clothing & accessory',
+  // 🎉 节日玩具乐器 Party, toy & music
+  '吉他/guitar#🎉 节日玩具乐器 Party, toy & music','钢琴/piano#🎉 节日玩具乐器 Party, toy & music','气球/balloon#🎉 节日玩具乐器 Party, toy & music','礼物/gift|present#🎉 节日玩具乐器 Party, toy & music','蜡烛/candle#🎉 节日玩具乐器 Party, toy & music','风筝/kite#🎉 节日玩具乐器 Party, toy & music','圣诞树/christmas tree#🎉 节日玩具乐器 Party, toy & music',
+  // 👃 身体部位 Body part
+  '牙齿/tooth|teeth#👃 身体部位 Body part','眼睛/eye|eyes#👃 身体部位 Body part','鼻子/nose#👃 身体部位 Body part','耳朵/ear|ears#👃 身体部位 Body part',
+  // 🚗 交通工具 Transport
+  '汽车/car#🚗 交通工具 Transport','飞机/airplane|plane|aeroplane#🚗 交通工具 Transport','火车/train#🚗 交通工具 Transport','船/boat|ship#🚗 交通工具 Transport','自行车/bicycle|bike#🚗 交通工具 Transport','火箭/rocket#🚗 交通工具 Transport','直升机/helicopter#🚗 交通工具 Transport','巴士/bus#🚗 交通工具 Transport','摩托车/motorcycle|motorbike#🚗 交通工具 Transport','潜水艇/submarine#🚗 交通工具 Transport',
+  // 🌈 大自然 Nature & weather
+  '太阳/sun#🌈 大自然 Nature & weather','月亮/moon#🌈 大自然 Nature & weather','星星/star#🌈 大自然 Nature & weather','彩虹/rainbow#🌈 大自然 Nature & weather','云/cloud#🌈 大自然 Nature & weather','火山/volcano#🌈 大自然 Nature & weather','山/mountain#🌈 大自然 Nature & weather','树/tree#🌈 大自然 Nature & weather','花/flower#🌈 大自然 Nature & weather','闪电/lightning#🌈 大自然 Nature & weather','龙卷风/tornado#🌈 大自然 Nature & weather',
+  // 🏰 地方建筑 Place & building
+  '房子/house#🏰 地方建筑 Place & building','城堡/castle#🏰 地方建筑 Place & building','桥/bridge#🏰 地方建筑 Place & building','金字塔/pyramid#🏰 地方建筑 Place & building','灯塔/lighthouse#🏰 地方建筑 Place & building','帐篷/tent#🏰 地方建筑 Place & building','沙滩/beach#🏰 地方建筑 Place & building','岛/island#🏰 地方建筑 Place & building',
+  // ⚽ 运动动作 Sport & action
+  '足球/soccer|football#⚽ 运动动作 Sport & action','篮球/basketball#⚽ 运动动作 Sport & action','游泳/swimming|swim#⚽ 运动动作 Sport & action','跑步/running|run#⚽ 运动动作 Sport & action','睡觉/sleeping|sleep#⚽ 运动动作 Sport & action','跳舞/dancing|dance#⚽ 运动动作 Sport & action','唱歌/singing|sing#⚽ 运动动作 Sport & action','钓鱼/fishing#⚽ 运动动作 Sport & action',
+  // 🧑 人物角色 Person & character
+  '雪人/snowman#🧑 人物角色 Person & character','医生/doctor#🧑 人物角色 Person & character','警察/police|policeman#🧑 人物角色 Person & character','厨师/chef|cook#🧑 人物角色 Person & character','老师/teacher#🧑 人物角色 Person & character','宇航员/astronaut#🧑 人物角色 Person & character','海盗/pirate#🧑 人物角色 Person & character','机器人/robot#🧑 人物角色 Person & character','外星人/alien#🧑 人物角色 Person & character','鬼/ghost#🧑 人物角色 Person & character','美人鱼/mermaid#🧑 人物角色 Person & character','超人/superman#🧑 人物角色 Person & character','圣诞老人/santa|santa claus#🧑 人物角色 Person & character','骷髅/skeleton|skull#🧑 人物角色 Person & character','天使/angel#🧑 人物角色 Person & character','巫婆/witch#🧑 人物角色 Person & character','忍者/ninja#🧑 人物角色 Person & character','国王/king#🧑 人物角色 Person & character','公主/princess#🧑 人物角色 Person & character','小丑/clown#🧑 人物角色 Person & character'
+];
+const DG_W2 = {
+'🏠 日常用品 Everyday object': '吹风机/hair dryer, 洗衣机/washing machine, 冰箱/fridge|refrigerator, 微波炉/microwave, 电风扇/fan, 遥控器/remote|remote control, 插头/plug, 充电器/charger, 指甲刀/nail clipper|nail cutter, 衣架/hanger, 拖把/mop, 扫把/broom, 垃圾桶/trash can|dustbin|bin, 筷子/chopsticks, 叉子/fork, 平底锅/frying pan|pan, 电饭锅/rice cooker, 闹钟/alarm clock, 沙发/sofa|couch, 吸尘器/vacuum cleaner|vacuum, 订书机/stapler, 计算器/calculator, 口罩/mask|face mask, 梳子/comb, 水龙头/tap|faucet, 衣柜/wardrobe|closet, 熨斗/iron, 蚊香/mosquito coil, 打火机/lighter, 放大镜/magnifying glass',
+'🍔 食物 Food & drink': '粽子/rice dumpling|zongzi, 月饼/mooncake, 汤圆/tangyuan, 火锅/hotpot|hot pot, 烤鸭/roast duck, 炒饭/fried rice, 臭豆腐/stinky tofu, 糖葫芦/tanghulu, 椰浆饭/nasi lemak, 肉骨茶/bak kut teh, 叻沙/laksa, 沙爹/satay, 包子/bun|baozi, 巧克力/chocolate, 三明治/sandwich, 牛排/steak, 荷包蛋/fried egg, 意大利面/spaghetti|pasta, 烤鸡翅/chicken wing|chicken wings, 椰子水/coconut water',
+'🐾 动物 Animal': '刺猬/hedgehog, 啄木鸟/woodpecker, 孔雀/peacock, 变色龙/chameleon, 海马/seahorse, 水母/jellyfish, 蝙蝠/bat, 松鼠/squirrel, 骆驼/camel, 火烈鸟/flamingo, 树懒/sloth, 河马/hippo|hippopotamus, 犀牛/rhino|rhinoceros, 海豚/dolphin, 蚂蚁/ant, 蜻蜓/dragonfly, 萤火虫/firefly, 鹦鹉/parrot, 浣熊/raccoon, 独角兽/unicorn, 龙/dragon, 凤凰/phoenix',
+'🧑 人物角色 Person & character': '消防员/firefighter|fireman, 魔术师/magician, 理发师/barber|hairdresser, 快递员/courier|delivery man, 新娘/bride, 保安/security guard|guard, 画家/painter|artist, 牛仔/cowboy, 吸血鬼/vampire, 木乃伊/mummy, 僵尸/zombie, 婴儿/baby, 双胞胎/twins, 稻草人/scarecrow, 孙悟空/monkey king|sun wukong',
+'⚽ 运动动作 Sport & action': '打哈欠/yawn|yawning, 打喷嚏/sneeze|sneezing, 自拍/selfie, 刷牙/brushing teeth|brush teeth, 洗澡/shower|bath, 跳绳/jump rope|skipping, 滑雪/skiing|ski, 冲浪/surfing|surf, 拔河/tug of war, 捉迷藏/hide and seek, 打太极/tai chi, 骑马/horse riding, 举重/weightlifting, 下棋/chess, 做饭/cooking|cook, 遛狗/walking the dog|walk dog, 排队/queue|queuing, 打呼噜/snoring|snore, 化妆/makeup, 放屁/fart, 拥抱/hug, 鼓掌/clap|clapping',
+'🏰 地方建筑 Place & building': '医院/hospital, 机场/airport, 动物园/zoo, 游乐园/amusement park|theme park, 电影院/cinema|movie theater, 图书馆/library, 监狱/prison|jail, 加油站/gas station|petrol station, 夜市/night market, 摩天轮/ferris wheel, 过山车/roller coaster, 红绿灯/traffic light, 斑马线/zebra crossing|crosswalk, 电梯/elevator|lift, 滑梯/slide, 游泳池/swimming pool|pool, 风车/windmill, 埃菲尔铁塔/eiffel tower, 长城/great wall, 鱼尾狮/merlion',
+'🚗 交通工具 Transport': '救护车/ambulance, 消防车/fire truck|fire engine, 热气球/hot air balloon, 坦克/tank, 滑板/skateboard, 降落伞/parachute, 地铁/subway|mrt|metro, 出租车/taxi|cab, 拖拉机/tractor, 轮椅/wheelchair, 雪橇/sleigh|sled, 购物车/shopping cart|trolley, 缆车/cable car, 独木舟/canoe|kayak',
+'🌈 大自然 Nature & weather': '瀑布/waterfall, 沙漠/desert, 仙人掌/cactus, 蘑菇/mushroom, 椰子树/coconut tree|palm tree, 地震/earthquake, 日落/sunset, 流星/shooting star|meteor, 冰山/iceberg, 洞穴/cave, 雪花/snowflake, 海浪/wave|waves',
+'🎉 节日玩具乐器 Party, toy & music': '烟花/fireworks, 红包/red packet|angpao|ang pao, 灯笼/lantern, 鞭炮/firecracker|firecrackers, 生日蛋糕/birthday cake, 麦克风/microphone|mic, 魔方/rubiks cube|rubik cube, 溜溜球/yoyo|yo yo, 骰子/dice, 扑克牌/playing cards|cards, 鼓/drum, 小提琴/violin, 喇叭/trumpet, 不倒翁/roly poly, 积木/building blocks|lego'
+};
+const DG_W3 = {
+'💼 生活百态 Life situation': '加班/overtime|ot, 堵车/traffic jam, 失眠/insomnia, 减肥/diet|losing weight, 迟到/late|being late, 网购/online shopping, 求婚/proposal|propose, 吵架/argue|quarrel, 发烧/fever, 停电/blackout|power outage, 晕车/carsick|car sick, 做梦/dream|dreaming, 失恋/heartbreak|broken heart, 中彩票/win lottery|lottery, 地心引力/gravity, 时差/jet lag, 退休/retire|retirement, 打针/injection, 开会/meeting, 发工资/payday|salary, 搬家/moving house|move house, 偷吃/sneak eating, 剪头发/haircut',
+'📜 动物成语 Idiom with animals': '画蛇添足, 对牛弹琴, 守株待兔, 井底之蛙, 亡羊补牢, 狐假虎威, 一石二鸟, 鸡飞狗跳, 骑虎难下, 如鱼得水, 鹤立鸡群, 叶公好龙, 杯弓蛇影, 画龙点睛, 盲人摸象, 指鹿为马, 虎头蛇尾, 九牛一毛, 鸡同鸭讲, 狗急跳墙, 龙飞凤舞, 马到成功, 狼吞虎咽, 鼠目寸光, 天马行空, 车水马龙, 闻鸡起舞, 金鸡独立, 爱屋及乌, 呆若木鸡, 打草惊蛇, 引狼入室, 抱头鼠窜, 如虎添翼, 龙争虎斗, 鱼目混珠, 沉鱼落雁, 金蝉脱壳, 螳臂当车, 螳螂捕蝉, 鹬蚌相争, 一箭双雕, 走马观花, 鸟语花香',
+'📜 数字成语 Idiom with numbers': '七上八下, 三心二意, 一心一意, 十全十美, 五颜六色, 千军万马, 一举两得, 百发百中, 千钧一发, 一落千丈, 十万火急, 五体投地, 四面楚歌, 三头六臂, 七手八脚, 一刀两断, 一毛不拔, 一步登天, 一手遮天, 一针见血, 一叶障目, 三顾茅庐',
+'📜 故事成语 Idiom from a story': '掩耳盗铃, 拔苗助长, 望梅止渴, 胸有成竹, 刻舟求剑, 对症下药, 大海捞针, 海底捞月, 坐井观天, 釜底抽薪, 破釜沉舟, 卧薪尝胆, 草船借箭, 悬梁刺股, 凿壁偷光, 愚公移山, 精卫填海, 夸父逐日, 嫦娥奔月, 女娲补天, 纸上谈兵, 背水一战, 南辕北辙, 声东击西, 笑里藏刀, 半途而废',
+'📜 动作表情成语 Idiom with body & feelings': '手忙脚乱, 眉开眼笑, 目瞪口呆, 张牙舞爪, 心花怒放, 怒发冲冠, 口若悬河, 头重脚轻, 顶天立地, 东张西望, 左右为难, 披星戴月, 废寝忘食, 对酒当歌, 口蜜腹剑, 捧腹大笑, 垂头丧气, 摩拳擦掌, 交头接耳, 手舞足蹈',
+'📜 自然成语 Idiom with nature': '火上浇油, 雪中送炭, 雪上加霜, 水落石出, 人山人海, 风和日丽, 山清水秀, 春暖花开, 冰天雪地, 落花流水, 天花乱坠, 喜从天降, 晴天霹雳, 水中捞月, 风雨同舟, 翻山越岭, 石沉大海, 呼风唤雨'
+};
+function dgParse(s) {
+  const [main, cat] = String(s).split('#');
+  const [zh, en] = main.split('/');
+  const alts = (en || '').split('|').map(x => x.trim()).filter(Boolean);
+  return { zh: (zh || '').trim(), en: alts[0] || '', alts, cat: (cat || '').trim().slice(0, 30) };
+}
+function dgGroup(obj, lv) {
+  const out = [];
+  for (const cat in obj) obj[cat].split(',').map(x => x.trim()).filter(Boolean).forEach(x => { const w = dgParse(x + '#' + cat); w.lv = lv; out.push(w); });
+  return out;
+}
+const DG_FIX = {"🍉 水果 Fruit": "苹果 香蕉 西瓜 葡萄 草莓 菠萝 榴莲 椰子", "🥕 蔬菜菇类 Vegetable & mushroom": "辣椒 蘑菇", "🍔 食物 Food": "汉堡 披萨 寿司 面条 饺子 鸡蛋 薯条 热狗 粽子 汤圆 火锅 烤鸭 炒饭 臭豆腐 椰浆饭 肉骨茶 叻沙 沙爹 包子 三明治 牛排 荷包蛋 意大利面 烤鸡翅", "🍭 零食甜点 Snack & dessert": "冰淇淋 蛋糕 爆米花 甜甜圈 棒棒糖 巧克力 糖葫芦 月饼", "🥤 饮料 Drink": "珍珠奶茶 咖啡 椰子水", "🐾 哺乳动物 Mammal": "猫 狗 兔子 大象 长颈鹿 熊猫 狮子 老虎 猴子 猪 牛 马 袋鼠 斑马 刺猬 蝙蝠 松鼠 骆驼 树懒 河马 犀牛 浣熊", "🐦 鸟类 Bird": "企鹅 鸡 猫头鹰 啄木鸟 孔雀 火烈鸟 鹦鹉", "🐟 海洋动物 Sea creature": "鱼 鲨鱼 章鱼 螃蟹 鲸鱼 海马 水母 海豚", "🐞 昆虫小虫 Insect & bug": "蝴蝶 蜘蛛 蜜蜂 蜗牛 蚂蚁 蜻蜓 萤火虫", "🦎 爬行两栖动物 Reptile & amphibian": "蛇 乌龟 青蛙 变色龙 恐龙", "🦄 神话动物 Mythical creature": "独角兽 龙 凤凰", "🔌 电器电子 Electronics & appliance": "手机 电脑 电视 相机 耳机 灯泡 时钟 闹钟 吹风机 洗衣机 冰箱 微波炉 电风扇 遥控器 插头 充电器 电饭锅 吸尘器 计算器 熨斗 麦克风", "🛋️ 家具 Furniture": "椅子 床 沙发 衣柜 镜子 马桶", "🚪 建筑部分 Part of a building": "门 窗户 电梯", "🍴 厨房用品 Kitchenware": "筷子 叉子 平底锅", "✏️ 文具 Stationery": "书 铅笔 订书机 剪刀 放大镜", "🔧 工具 Tool": "锤子 钥匙 打火机", "🧴 日常用品 Everyday item": "雨伞 眼镜 牙刷 背包 指甲刀 衣架 拖把 扫把 垃圾桶 口罩 梳子 水龙头 蚊香 购物车", "👕 穿戴配饰 Clothing & accessory": "帽子 鞋子 袜子 领带 戒指 皇冠", "👃 身体部位 Body part": "牙齿 眼睛 鼻子 耳朵", "🚗 交通工具 Vehicle": "汽车 飞机 火车 船 自行车 火箭 直升机 巴士 摩托车 潜水艇 救护车 消防车 热气球 坦克 地铁 出租车 拖拉机 轮椅 雪橇 缆车 独木舟", "🛹 运动用品 Sports gear": "滑板 降落伞", "🌌 天空宇宙 Sky & space": "太阳 月亮 星星 流星 日落", "🌪️ 天气灾害 Weather & disaster": "彩虹 云 闪电 龙卷风 雪花 地震", "⛰️ 地形景观 Landscape": "火山 山 瀑布 沙漠 冰山 洞穴 海浪 沙滩 岛", "🌳 植物 Plant": "树 花 仙人掌 椰子树", "🏠 建筑物 Building": "房子 城堡 桥 灯塔 帐篷 医院 机场 图书馆 监狱 加油站 风车", "🗺️ 地点场所 Place": "动物园 游乐园 电影院 夜市 游泳池", "🗼 著名地标 Famous landmark": "金字塔 埃菲尔铁塔 长城 鱼尾狮", "🎡 游乐设施 Playground & ride": "摩天轮 过山车 滑梯", "🚦 街道设施 Street thing": "红绿灯 斑马线", "⚽ 运动 Sport": "足球 篮球 游泳 跑步 滑雪 冲浪 拔河 举重 骑马 跳绳", "🙋 动作 Action": "睡觉 跳舞 唱歌 打哈欠 打喷嚏 自拍 刷牙 洗澡 做饭 遛狗 排队 打呼噜 化妆 放屁 拥抱 鼓掌", "🎣 休闲游戏 Hobby & game": "钓鱼 捉迷藏 下棋 打太极", "🎸 乐器 Musical instrument": "吉他 钢琴 鼓 小提琴 喇叭", "🧸 玩具 Toy": "气球 风筝 溜溜球 魔方 骰子 扑克牌 不倒翁 积木", "🎉 节日用品 Festive item": "礼物 蜡烛 圣诞树 烟花 红包 灯笼 鞭炮 生日蛋糕", "👩‍⚕️ 职业 Job": "医生 警察 厨师 老师 宇航员 消防员 魔术师 理发师 快递员 保安 画家 牛仔 小丑", "🧙 虚构角色 Fictional character": "海盗 机器人 外星人 鬼 美人鱼 超人 圣诞老人 骷髅 天使 巫婆 忍者 国王 公主 吸血鬼 木乃伊 僵尸 孙悟空 稻草人 雪人", "👶 人物 People": "新娘 婴儿 双胞胎", "🔬 科学 Science": "地心引力"};
+const DG_OF = {}; for (const c in DG_FIX) DG_FIX[c].split(' ').forEach(z => { DG_OF[z] = c; });
+let DG_BANK = null;
+function dgBank() {
+  if (!DG_BANK) {
+    DG_BANK = { 1: DG_W1.map(dgParse).map(w => (w.lv = 1, w)), 2: dgGroup(DG_W2, 2), 3: dgGroup(DG_W3, 3) };
+    for (const k in DG_BANK) DG_BANK[k].forEach(w => { if (DG_OF[w.zh]) w.cat = DG_OF[w.zh]; });
+  }
+  return DG_BANK;
+}
+function dgBuiltIn() { const lv = $('dgLv').value || '12'; return [...lv].flatMap(k => dgBank()[k] || []); }
+// remember recently used words on this device so new games don't repeat them
+function dgUsedGet() { try { return JSON.parse(localStorage.getItem('dg_used') || '[]'); } catch (_) { return []; } }
+function dgUsedAdd(ws) { try { const u = dgUsedGet().concat(ws.map(w => w.zh)); localStorage.setItem('dg_used', JSON.stringify(u.slice(-1500))); } catch (_) {} }
+function dgPool() {
+  const mode = $('dgWm').value, custom = dgCustom().map(w => (w.lv = w.lv || 1, w));
+  let all = mode === 'custom' ? custom : mode === 'mix' ? dgBuiltIn().concat(custom) : dgBuiltIn();
+  if (!all.length) all = dgBank()[1];
+  const used = new Set(dgUsedGet());
+  let fresh = all.filter(w => !used.has(w.zh));
+  if (fresh.length < 9) {            // almost everything used: forget these words and start over
+    const names = new Set(all.map(w => w.zh));
+    try { localStorage.setItem('dg_used', JSON.stringify(dgUsedGet().filter(z => !names.has(z)))); } catch (_) {}
+    fresh = all.slice();
+  }
+  return shuffle(fresh.slice());
+}
+function dgCustom() {
+  return ($('dgCw').value || '').split(/[\n,，、;；]+/).map(s => s.trim()).filter(Boolean).slice(0, 300).map(dgParse).filter((w, i, a) => w.zh && a.findIndex(x => x.zh === w.zh) === i);
+}
+const dgNorm = s => String(s || '').toLowerCase().replace(/[\s\p{P}\p{S}]/gu, '');
+function dgLev(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  const d = []; for (let i = 0; i <= a.length; i++) d[i] = [i];
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function dgJudge(guess, w) {
+  const g = dgNorm(guess); if (!g) return 'no';
+  const zh = dgNorm(w.zh), alts = [zh].concat(w.alts.map(dgNorm)).filter(Boolean);
+  if (alts.includes(g)) return 'ok';
+  if (zh.length >= 2 && /[^\x00-\x7f]/.test(zh) && g.includes(zh) && g.length <= zh.length + 3) return 'ok';
+  for (const a of alts) {
+    if (/^[a-z0-9]+$/.test(a) && a.length >= 4 && dgLev(g, a) <= 1) return 'close';
+    if (!/^[a-z0-9]+$/.test(a) && a.length >= 2) {
+      let same = 0; for (const ch of new Set(a)) if (g.includes(ch)) same++;
+      if (same >= Math.ceil(a.length / 2) && Math.abs(g.length - a.length) <= 1) return 'close';
+    }
+  }
+  return 'no';
+}
+// ---- settings: the same box is used on the home screen and in the waiting hall ----
+const DG_SET = { dgRd: 'ddt_dgrd', dgDur: 'ddt_dgdur', dgLv: 'ddt_dglv', dgWm: 'ddt_dgwm', dgCw: 'ddt_dgcw' };
+const dgSet = () => [+$('dgRd').value || 2, +$('dgDur').value || 80, $('dgLv').value || '12', $('dgWm').value];
+const dgSetTx = s => Array.isArray(s) ? s[0] + ' 轮 · ' + s[1] + ' 秒 · ' + (s[3] === 'custom' ? '自己出题' : (DG_LV[s[2]] || '') + (s[3] === 'mix' ? '+自己出题' : '')) : '';
+for (const id in DG_SET) {
+  const e = $(id); try { const v = localStorage.getItem(DG_SET[id]); if (v && (id === 'dgCw' || [...e.options].some(o => o.value === v))) e.value = v; } catch (_) {}
+  e.onchange = () => { try { localStorage.setItem(DG_SET[id], e.value); } catch (_) {} dgBoxShow(); if (role === 'host' && G.ph === 'lobby') hostLobby(); };
+}
+function dgBoxShow() { const own = $('dgWm').value !== 'random'; $('dgOwn').classList.toggle('hidden', !own); $('dgLvBox').classList.toggle('hidden', $('dgWm').value === 'custom'); }
+dgBoxShow();
+$('dgCw').oninput = () => { $('dgCn').textContent = '已写 ' + dgCustom().length + ' 个词, 至少要 3 个'; }; $('dgCw').oninput();
+
+// ---- the board ----
+let DG = null, dgWord = null, dgEnd = 0, dgTurn = -1, dgStrokes = [], dgHurt = 0;
+const dgOpen = () => !$('draw').classList.contains('hidden'), dcv = $('dCv'), dcx = dcv.getContext('2d'); dcx.scale(2, 2);
+function dgSeg(s, from) {
+  const p = s.p; dcx.strokeStyle = dcx.fillStyle = s.c; dcx.lineWidth = s.w; dcx.lineCap = dcx.lineJoin = 'round';
+  if (p.length <= 2) { dcx.beginPath(); dcx.arc(p[0], p[1], s.w / 2, 0, Math.PI * 2); dcx.fill(); return; }
+  let i = Math.max(0, from - 2); i -= i % 2;
+  dcx.beginPath(); dcx.moveTo(p[i], p[i + 1]); for (i += 2; i < p.length; i += 2) dcx.lineTo(p[i], p[i + 1]); dcx.stroke();
+}
+function dgRedraw() { dcx.fillStyle = '#fff'; dcx.fillRect(0, 0, 800, 600); dgStrokes.forEach(s => dgSeg(s, 0)); dgDim(); }
+// the picture at the bottom left turns see-through when there is a drawing under it
+let dgDimT = 0;
+function dgDim() {
+  clearTimeout(dgDimT); dgDimT = setTimeout(() => {
+    const w = $('dWho'), k = 800 / (dcv.clientWidth || 800), x = (w.offsetWidth + 16) * k, y = 600 - (w.offsetHeight + 16) * k;
+    w.classList.toggle('dim', dgStrokes.some(s => { if (s.c === '#ffffff') return false; for (let i = 0; i < s.p.length; i += 2) if (s.p[i] < x && s.p[i + 1] > y) return true; return false; }));
+  }, 80);
+}
+function dgPts(p) {
+  const out = []; if (!Array.isArray(p)) return out;
+  for (let i = 0; i + 1 < p.length && i < 4000; i += 2) out.push(clamp(Math.round(+p[i] || 0), 0, 800), clamp(Math.round(+p[i + 1] || 0), 0, 600));
+  return out;
+}
+// b = new stroke, p = more points, u = undo, c = clear. Returns the checked message, or null
+function dgApply(m) {
+  if (m.k === 'b') {
+    const s = { id: m.id | 0, c: DG_COL.includes(m.c) ? m.c : '#111111', w: DG_SIZE.includes(m.w) || m.w === DG_ERASE ? m.w : 10, p: dgPts(m.p) };
+    if (!s.p.length || dgStrokes.length > 3000) return null;
+    dgStrokes.push(s); dgSeg(s, 0); dgDim(); return { t: 'dg', k: 'b', id: s.id, c: s.c, w: s.w, p: s.p.slice() };
+  }
+  if (m.k === 'p') {
+    const s = dgStrokes.findLast ? dgStrokes.findLast(x => x.id === (m.id | 0)) : dgStrokes.slice().reverse().find(x => x.id === (m.id | 0)), p = dgPts(m.p); if (!s || !p.length || s.p.length > 20000) return null;
+    const from = s.p.length; for (const v of p) s.p.push(v); dgSeg(s, from); dgDim(); return { t: 'dg', k: 'p', id: s.id, p };
+  }
+  if (m.k === 'u') { dgStrokes.pop(); dgRedraw(); return { t: 'dg', k: 'u' }; }
+  if (m.k === 'c') { dgStrokes = []; dgRedraw(); return { t: 'dg', k: 'c' }; }
+  return null;
+}
+// ---- drawing with finger or mouse ----
+const dgTool = { c: DG_COL[0], w: DG_SIZE[1], er: false }; let dgCur = 0, dgPid = null, dgPend = [], dgSid = 0, dgFl = 0, dgX = 0, dgY = 0;
+const dgCan = () => !!DG && DG.st === 'draw' && DG.dr === myId;
+function dgPos(e) { const r = dcv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 800), Math.round((e.clientY - r.top) / r.height * 600)]; }
+function dgFlush() { if (dgCur && dgPend.length) { send({ t: 'dg', k: 'p', id: dgCur, p: dgPend }); dgPend = []; } }
+function dgStop() { if (!dgCur) return; dgFlush(); dgCur = 0; dgPid = null; clearInterval(dgFl); }
+dcv.addEventListener('pointerdown', e => {
+  if (!dgCan() || dgCur || e.button > 0) return; e.preventDefault(); try { dcv.setPointerCapture(e.pointerId); } catch (_) {}
+  const [x, y] = dgPos(e); dgCur = ++dgSid; dgPid = e.pointerId; dgPend = []; dgX = x; dgY = y;
+  const m = dgApply({ k: 'b', id: dgCur, c: dgTool.er ? '#ffffff' : dgTool.c, w: dgTool.er ? DG_ERASE : dgTool.w, p: [x, y] }); if (!m) { dgCur = 0; return; }
+  send(m); clearInterval(dgFl); dgFl = setInterval(dgFlush, 50);
+});
+dcv.addEventListener('pointermove', e => {
+  if (!dgCur || e.pointerId !== dgPid) return; if (!dgCan()) { dgCur = 0; clearInterval(dgFl); return; } e.preventDefault();
+  const pts = []; for (const q of e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]) { const [x, y] = dgPos(q); if (Math.abs(x - dgX) + Math.abs(y - dgY) >= 3) { dgX = x; dgY = y; pts.push(x, y); } }
+  if (pts.length) { dgPend.push(...pts); dgApply({ k: 'p', id: dgCur, p: pts }); }
+});
+for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) dcv.addEventListener(k, e => { if (e.pointerId === dgPid) dgStop(); });
+$('dPad').addEventListener('contextmenu', e => e.preventDefault());
+function dgTools() {
+  const col = $('dCol'), bar = $('dBar'); col.textContent = bar.textContent = '';
+  const names = ['黑色', '红色', '橙色', '黄色', '绿色', '蓝色', '紫色', '棕色', '粉色', '白色'];
+  DG_COL.forEach((c, i) => { const on = !dgTool.er && dgTool.c === c, b = el('button', 'dSw' + (on ? ' on' : '')); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', names[i]); b.setAttribute('aria-pressed', on); b.onclick = () => { dgTool.c = c; dgTool.er = false; dgTools(); }; col.append(b); });
+  DG_SIZE.forEach((w, i) => { const on = !dgTool.er && dgTool.w === w, b = el('button', 'dT' + (on ? ' on' : '')), d = el('i'); b.type = 'button'; d.style.width = d.style.height = Math.max(5, w * 0.95) + 'px'; b.append(d); b.setAttribute('aria-label', ['细笔', '中笔', '粗笔'][i]); b.setAttribute('aria-pressed', on); b.onclick = () => { dgTool.w = w; dgTool.er = false; dgTools(); }; bar.append(b); });
+  const act = (i, tx, f, on) => { const b = el('button', 'dT' + (on ? ' on' : '')); b.type = 'button'; b.append(el('b', null, i), tx); b.onclick = f; bar.append(b); }, go = k => () => { dgStop(); if (!dgCan()) return; const m = dgApply({ k }); if (m) send(m); };
+  act('🧽', '橡皮', () => { dgTool.er = !dgTool.er; dgTools(); }, dgTool.er); act('↩️', '撤销', go('u')); act('🗑️', '清空', go('c'));
+}
+dgTools();
+
+// ---- what everybody sees ----
+function dgMsg(d) {
+  switch (d.k) {
+    case 'st': dgState(d); break;
+    case 'sync': dgStrokes = []; (d.l || []).forEach(s => dgApply(Object.assign({}, s, { k: 'b' }))); dgRedraw(); break;
+    case 'opts': dgOpts(d.w || []); break;
+    case 'word': dgWord = d.w; dgHintShow(); break;
+    case 'ln': dgLine(d); break;
+    case 'res': dgResult(d); break;
+    case 'rx': if (DG) { DG.rx = d.rx || {}; $('dTally').textContent = dgRxTx(DG.rx); } dgFx(d.r, d.n); break;
+    case 'b': case 'p': case 'u': case 'c': if (role !== 'host') dgApply(d); break;
+  }
+}
+function dgLine(d) { // c: g = a guess, ok, close, sys
+  const ul = $('dLog'), low = ul.scrollHeight - ul.scrollTop - ul.clientHeight < 40, li = el('li', d.c); if (d.n) li.append(el('b', null, d.n + ': ')); li.append(d.m); ul.append(li);
+  while (ul.children.length > 60) ul.firstChild.remove(); if (low) ul.scrollTop = 1e6;
+}
+const dgP = id => DG && DG.list.find(p => p.id === id);
+function dgState(d) {
+  const prev = DG, fresh = !prev || prev.turn !== d.turn; DG = d; dgEnd = Date.now() + (d.ms || 0);
+  if (!dgOpen()) { $('dLog').textContent = ''; dgTurn = -1; show('draw'); try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {} dgFit(); dgBack(); }
+  if (d.turn !== dgTurn) { dgTurn = d.turn; dgWord = null; dgCur = 0; clearInterval(dgFl); if (role !== 'host') dgStrokes = []; dgRedraw(); $('dFx').textContent = ''; dgHurt = 0; }
+  const me = dgP(myId), mine = d.dr === myId, draw = d.st === 'draw', can = draw && !mine && me && !me.g, a = dgP(d.dr);
+  if (!draw && dgCur) { dgCur = 0; clearInterval(dgFl); }
+  $('dInfo').replaceChildren(el('u', null, '🎨 '), '第 ' + d.rd + ' / ' + d.rds + ' 轮'); $('dInfo').firstChild.style.textDecoration = 'none';
+  $('dPad').classList.toggle('can', draw && mine); $('dTools').classList.toggle('hidden', !(draw && mine)); $('dReact').classList.toggle('hidden', mine || d.st === 'choose');
+  const was = !$('dForm').classList.contains('hidden'); $('dForm').classList.toggle('hidden', !can);
+  if (can && !was) { $('dGuess').value = ''; $('dStat').className = 'hidden'; clearTimeout(dgGt); if (!isPhone()) $('dGuess').focus({ preventScroll: true }); }
+  if (!can && was) { $('dGuess').blur(); dgFit(); }
+  if (fresh) $('dStat').className = 'hidden';
+  $('dTally').textContent = dgRxTx(d.rx);
+  const w = $('dWho'); if (a) {
+    if (fresh || w.dataset.id !== d.dr) { w.dataset.id = d.dr; w.className = mine ? 'me' : ''; void w.offsetWidth; w.classList.add('in'); w.style.setProperty('--pc', a.c); $('dWhoN').textContent = a.n; }
+    $('dWhoT').textContent = d.st === 'reveal' ? '✏️ 画家' : mine ? '轮到你画!' : draw ? '✏️ 正在画' : '✏️ 轮到';
+  }
+  w.classList.toggle('hidden', !a || (mine && d.st === 'choose')); dgDim();
+  const ul = $('dRank'); ul.textContent = '';
+  d.list.slice().sort((x, y) => y.sc - x.sc).forEach(p => {
+    const nm = el('span'); nm.append(el('i', null, p.id === d.dr ? '✏️ ' : p.g ? '✅ ' : p.off ? '🔴 ' : ''), p.n); const li = el('li', (p.id === d.dr ? 'dr' : p.g ? 'g' : '') + (p.id === myId ? ' me' : '') + (p.off ? ' off' : '')); li.append(avatar(p.ch, p.c, 24, 27), nm, el('b', null, p.sc)); ul.append(li);
+  });
+  dgHintShow(); dgOver(d); dgClock();
+  if (fresh && !mine) SFX.jump();
+  if (prev && prev.st === 'choose' && draw && mine) SFX.turn();
+}
+function dgHintShow() {
+  const h = $('dHint'), d = DG; if (!d) return; h.textContent = ''; const a = dgP(d.dr), w = d.st === 'reveal' ? d.word : dgWord; h.classList.toggle('mine', !!w);
+  if (w) h.append((d.st === 'reveal' ? '答案: ' : d.dr === myId ? '请画: ' : '✅ ') + w.zh + (w.en ? ' · ' + w.en : ''));
+  else if (d.st === 'choose') h.append(d.dr === myId ? '选一个词来画' : '等 ' + (a ? a.n : '') + ' 选词…');
+  else if (d.hint) { h.append('＿'.repeat(d.hint.zn) + ' ', el('em', null, d.hint.zn + ' 个字 ' + '⭐'.repeat(d.hint.lv || 1))); if (d.hint.en || d.hint.cat) h.append(el('span', null, [d.hint.en, d.hint.cat && '💡 ' + d.hint.cat].filter(Boolean).join('  ·  '))); }
+}
+function dgCard(title, ...kids) { const c = el('div', 'dCard'), b = el('div'); b.append(...kids); c.append(el('h2', null, title), b); return c; }
+function dgOver(d) {
+  const o = $('dOv'), a = dgP(d.dr), key = d.turn + d.st; if (d.st === 'draw') { o.className = 'hidden'; o.dataset.k = ''; return; }
+  if (o.dataset.k === key) return; o.dataset.k = key; o.textContent = '';
+  if (d.st === 'choose') { o.className = 'soft'; if (d.dr !== myId) o.append(dgCard('✏️ 准备猜!', el('p', null, (a ? a.n : '') + ' 正在选词, 马上开始画'))); return; }
+  o.className = ''; const ul = el('ul'), g = d.gains || {}, ids = Object.keys(g).filter(dgP).sort((x, y) => g[y] - g[x]), ans = el('div', 'ans', d.word ? d.word.zh : ''); ul.id = 'dGains'; if (d.word && d.word.en) ans.append(el('small', null, d.word.en));
+  ids.forEach(id => { const li = el('li'); li.append(el('span', null, (id === d.dr ? '✏️ ' : '✅ ') + dgP(id).n), el('b', null, '+' + g[id])); ul.append(li); }); if (!ids.length) ul.append(el('li', null, '没有人猜中 😅'));
+  const rx = dgRxTx(d.rx); o.append(dgCard(d.why || '⏰ 时间到!', el('p', null, '答案是'), ans, ul, ...(rx ? [el('p', null, (a ? a.n : '画家') + ' 收到 ' + rx)] : []))); if (g[myId]) SFX.pick();
+}
+function dgOpts(ws) {
+  const o = $('dOv'); o.className = ''; o.textContent = ''; o.dataset.k = DG.turn + 'choose';
+  o.append(dgCard('轮到你画了! 选一个词', ...ws.map((w, i) => { const b = el('button', 'dOpt', w.zh); b.type = 'button'; b.append(el('small', null, ['⭐'.repeat(w.lv || 1) + (w.lv > 1 ? ' ×' + DG_X[w.lv] : ''), w.en, w.cat].filter(Boolean).join(' · '))); b.onclick = () => { o.textContent = ''; o.className = 'soft'; send({ t: 'dg', k: 'pick', i }); }; return b; })));
+  SFX.turn(); try { navigator.vibrate && navigator.vibrate([80, 60, 80]); } catch (_) {}
+}
+function dgClock() { if (!DG || !dgOpen()) return; const s = Math.max(0, Math.ceil((dgEnd - Date.now()) / 1000)), t = $('dTime'); if (t.textContent !== String(s)) t.textContent = s; t.classList.toggle('low', DG.st === 'draw' && s <= 10); }
+setInterval(dgClock, 200);
+function dgBack() { // still picture of the chosen map behind the board
+  const v = $('dBg'), w = v.clientWidth, h = v.clientHeight, th = DG && THEMES[DG.th] ? DG.th : 'hills', P = THEMES[th]; if (!w || !h) return; v.width = w; v.height = h; const c = v.getContext('2d'), gy = h * 0.86, gk = Math.max(1, h / 420);
+  sceneBack(c, w, h, gy, th, 3, w / 2, h * 0.4); c.save(); c.translate(0, gy); c.scale(gk, gk); drawGround(c, -1e7, 1e7, 0, (h - gy) / gk + 10, P, 0, w / gk); c.restore();
+}
+function dgFit() { // keep the board and the guess box above the phone keyboard
+  const s = $('draw'), v = window.visualViewport; if (!dgOpen() || !v || v.scale > 1.05) return; const kb = document.activeElement === $('dGuess') && v.height < Math.max(document.documentElement.clientHeight, (innerWidth > v.height * 1.9 ? Math.min(screen.width, screen.height) : screen.height) * 0.85) * 0.8 && isPhone();
+  s.classList.toggle('kb', kb); s.style.setProperty('--dh', kb ? v.height + 'px' : '100%'); s.style.setProperty('--dt', kb ? v.offsetTop + 'px' : '0px'); $('dLog').scrollTop = 1e6;
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', dgFit); visualViewport.addEventListener('scroll', dgFit); }
+addEventListener('resize', () => { if (dgOpen()) { dgFit(); dgBack(); dgDim(); } }); $('dGuess').addEventListener('blur', () => setTimeout(dgFit, 50));
+let dgWt = 0;
+function dgFrame(ts) { // the drawer's picture
+  const a = DG && dgP(DG.dr); if (!a || ts - dgWt < 30) return; dgWt = ts; const c = $('dWhoCv').getContext('2d'), hurt = Date.now() < dgHurt;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 208, 208); c.translate(100 + (hurt ? Math.sin(ts / 25) * 6 : 0), 236 + Math.sin(ts / 420) * 3); c.scale(2.8, 2.8); drawChar(c, a.ch, 20 + 8 * Math.sin(ts / 260), { hd: 1, outfit: a.c, hurt, blink: ts % 3200 < 140, t: ts });
+}
+// ---- guessing ----
+let dgGt = 0;
+function dgStat(c, m) { $('dStat').className = c; $('dStat').textContent = m; }
+$('dForm').onsubmit = e => {
+  e.preventDefault(); const g = $('dGuess'), m = g.value.trim().slice(0, 30); g.focus({ preventScroll: true }); if (!m) return; g.value = '';
+  dgLine({ c: 'g me', n: '我', m }); dgStat('', '「' + m + '」发送中…'); clearTimeout(dgGt); dgGt = setTimeout(() => dgStat('no', '房主没有回应, 请检查网络'), 4000); send({ t: 'dg', k: 'guess', m });
+};
+$('dGuess').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) e.preventDefault(); }); // Enter that only confirms Chinese input does not submit
+function dgResult(d) {
+  clearTimeout(dgGt); const m = '「' + String(d.m || '') + '」';
+  if (d.r === 'ok') { dgStat('ok', '✅ 答对了! +' + (d.pts || 0)); SFX.heal(); } else if (d.r === 'close') dgStat('close', '🔥 ' + m + '很接近了!'); else if (d.r === 'late') dgStat('no', '⏰ 现在不能猜'); else dgStat('no', '❌ ' + m + '不对, 再猜!');
+}
+// ---- reactions ----
+const DG_RX = { f: ['🌹', '送花', ' 送花给 '], t: ['👍', '点赞', ' 点赞给 '], h: ['😂', '笑死', ' 笑死, 看着 '], e: ['🥚', '鸡蛋', ' 丢鸡蛋给 '], l: ['⚡', '打雷', ' 打雷劈 '], b: ['💣', '炸弹', ' 丢炸弹给 '] }, DG_RK = Object.keys(DG_RX);
+const dgRxTx = rx => DG_RK.filter(k => rx && rx[k]).map(k => DG_RX[k][0] + rx[k]).join(' ');
+DG_RK.forEach(k => { const b = el('button', 'r' + k); b.type = 'button'; b.append(el('b', null, DG_RX[k][0]), DG_RX[k][1]); b.setAttribute('aria-label', DG_RX[k][1]); b.onclick = () => { const all = [...$('dReact').children]; all.forEach(x => { x.disabled = true; }); setTimeout(() => all.forEach(x => { x.disabled = false; }), 1000); send({ t: 'dg', k: 'rx', r: k }); }; $('dReact').append(b); });
+function dgSndFlower() {
+  const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.02;
+  noise(ac, t, 0.35, 0.05, 'highpass', 3000, 8000, 0.7);                        // soft whoosh
+  [1046.5, 1318.5, 1568, 2093].forEach((f, i) => {                               // sparkly chime C-E-G-C
+    tone(ac, 'sine', f, 0, t + 0.12 + i * 0.07, 0.6, 0.18);
+    tone(ac, 'triangle', f * 2, 0, t + 0.12 + i * 0.07, 0.25, 0.04);
+  });
+}
+function dgSndEgg() {
+  const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.02;
+  noise(ac, t, 0.42, 0.12, 'bandpass', 500, 2200, 1.5);                          // whoosh as it flies
+  const s = t + 0.46;
+  noise(ac, s, 0.28, 0.6, 'lowpass', 1800, 300, 0.8);                             // splat
+  tone(ac, 'sine', 190, 55, s, 0.22, 0.5);                                        // thump
+  noise(ac, s + 0.05, 0.35, 0.12, 'bandpass', 900, 400, 3);                       // squish
+}
+function dgSndLike() {
+  const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.02;
+  tone(ac, 'square', 880, 0, t, 0.12, 0.08); tone(ac, 'square', 1320, 0, t + 0.1, 0.3, 0.08);   // "ding-ding!"
+  tone(ac, 'sine', 1760, 0, t + 0.1, 0.35, 0.1);
+}
+function dgSndThunder() {
+  const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.02;
+  noise(ac, t, 0.18, 0.7, 'highpass', 1500, 600, 0.6);         // crack
+  noise(ac, t + 0.08, 0.12, 0.5, 'bandpass', 2500, 800, 1);    // second crack
+  noise(ac, t + 0.1, 2.2, 0.9, 'lowpass', 400, 60, 0.7);       // long rumble
+  tone(ac, 'sine', 70, 35, t + 0.1, 1.4, 0.4);                 // deep boom
+}
+function dgSndLaugh() {
+  const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.02;
+  [0, 0.16, 0.32, 0.48].forEach((d, i) => { const f = 620 - i * 50; tone(ac, 'triangle', f, f * 0.8, t + d, 0.12, 0.16); tone(ac, 'sawtooth', f / 2, f * 0.4, t + d, 0.1, 0.03); });   // "ha-ha-ha-ha"
+}
+function dgSndBomb() {
+  const ac = audio(); if (!ac) return; const t = ac.currentTime + 0.02;
+  noise(ac, t + 0.3, 0.9, 0.12, 'highpass', 4000, 6000, 0.5);   // fuse hiss
+  for (let i = 0; i < 6; i++) tone(ac, 'square', 1500, 0, t + 0.5 + i * 0.15, 0.03, 0.05);   // tick-tick
+  const s = t + 1.4;
+  noise(ac, s, 1.6, 1.0, 'lowpass', 2500, 80, 0.7);              // BOOM
+  tone(ac, 'sine', 110, 30, s, 1.0, 0.7);                        // deep thump
+  noise(ac, s + 0.02, 0.25, 0.5, 'highpass', 2000, 500, 0.6);    // crack
+}
+const DG_SND = { f: dgSndFlower, t: dgSndLike, h: dgSndLaugh, e: dgSndEgg, l: dgSndThunder, b: dgSndBomb };
+function dgFx(k, name) {
+  if (!DG_RX[k] || !dgOpen()) return; DG_SND[k](); const box = $('dFx'); if (box.children.length > 40) return;
+  const who = k === 'e' || k === 'b' || k === 'l', x = who && Math.random() < 0.5 ? 9 + Math.random() * 8 : 12 + Math.random() * 76, y = who && x < 18 ? 78 + Math.random() * 8 : 15 + Math.random() * 65; // half of the eggs, bombs and bolts aim at the drawer's picture
+  const add = (cls, tx, ms, px, py) => { const e = el('div', 'dx-' + cls, tx); e.style.left = (px == null ? x : px) + '%'; e.style.top = (py == null ? y : py) + '%'; box.append(e); setTimeout(() => e.remove(), ms); return e; };
+  const shake = () => { const w = $('dPad'); w.classList.remove('dx-shake'); void w.offsetWidth; w.classList.add('dx-shake'); setTimeout(() => w.classList.remove('dx-shake'), 500); };
+  const hit = ms => { dgHurt = Date.now() + 1100; if (DG && DG.dr === myId) { try { navigator.vibrate && navigator.vibrate(ms); } catch (_) {} } };
+  add('fromName', name || '', 2000);
+  if (k === 'f') add('fly f', ['🌹', '💐', '🌸', '🌷'][Math.floor(Math.random() * 4)], 2200);
+  else if (k === 't') add('pop', '👍', 1700);
+  else if (k === 'h') for (let i = 0; i < 5; i++) setTimeout(() => add('float', ['😂', '🤣', '😆'][i % 3], 2100, clamp(x + Math.random() * 30 - 15, 3, 92), clamp(y + 10, 20, 85)), i * 110);
+  else if (k === 'e') { add('fly', '🥚', 480); setTimeout(() => { add('splat', null, 3300); hit(150); }, 480); }
+  else if (k === 'l') { const f = add('flash', null, 750, 0, 0); f.style.left = f.style.top = ''; add('cloud', '🌩️', 1450, null, 2); add('bolt', '⚡', 950, null, Math.max(30, y)); shake(); hit([60, 40, 200]); }
+  else { add('bomb', '💣', 1400); setTimeout(() => { add('ring', null, 750); add('smoke', null, 2700); add('boom', '💥', 950); const f = add('flash', null, 750, 0, 0); f.style.left = f.style.top = ''; f.style.background = '#ffb347'; shake(); hit(300); }, 1400); }
+}
+$('dMute').onclick = () => { $('muteBtn').click(); $('dMute').blur(); };
+$('dFs').onclick = () => { if (inFs()) exitFull(); else try { const r = fsEl.requestFullscreen ? fsEl.requestFullscreen({ navigationUI: 'hide' }) : fsEl.webkitRequestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (_) {} };
+$('dMan').onclick = () => {
+  const ul = el('ol', 'plist'); renderLobbyList(ul, pubList(), p => { $('modal').classList.add('hidden'); kickAsk(p); }, isOffline);
+  modal([el('h2', null, '👥 玩家 Players'), el('p', 'help', '点 ✕ 移除已经离开的玩家。也可以现在就结束这局, 直接看排名。'), ul], '🏁 结束这局', () => dgFinish(), '继续玩');
+};
+// ---- picture for the home screen and the mode button: an easel, q = how much of the cat is drawn (0-1). Stands on (0, 0), about 100 wide and 124 high ----
+const DG_CAT = [['#4a2408', 3.4, [-24, -88, -27, -106, -14, -97, 0, -99, 14, -97, 27, -106, 24, -88, 28, -74, 20, -60, 0, -55, -20, -60, -28, -74, -24, -88]], ['#1e88e5', 4.4, [-11, -82, -11, -76]], ['#1e88e5', 4.4, [11, -82, 11, -76]], ['#ec407a', 4, [-3, -71, 3, -71, 0, -68, -3, -71]], ['#4a2408', 2.6, [-8, -65, -4, -62, 0, -66, 4, -62, 8, -65]], ['#fb8c00', 2.6, [-17, -71, -36, -75]], ['#fb8c00', 2.6, [-17, -67, -36, -65]], ['#fb8c00', 2.6, [17, -71, 36, -75]], ['#fb8c00', 2.6, [17, -67, 36, -65]]];
+function dgEasel(c, q) {
+  c.save(); c.lineCap = c.lineJoin = 'round';
+  for (const [col, w] of [['#4a2408', 9], ['#c67a34', 5]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(-22, -48); c.lineTo(-34, 0); c.moveTo(22, -48); c.lineTo(34, 0); c.moveTo(0, -122); c.lineTo(0, -112); c.stroke(); }
+  rr(c, -52, -116, 104, 74, 7); c.fillStyle = '#4a2408'; c.fill(); rr(c, -49, -113, 98, 68, 5); c.fillStyle = '#e0954a'; c.fill(); rr(c, -44, -108, 88, 58, 3); c.fillStyle = '#fff'; c.fill();
+  rr(c, -56, -46, 112, 8, 4); c.fillStyle = '#4a2408'; c.fill(); rr(c, -54, -44.5, 108, 4.5, 2); c.fillStyle = '#f0b06a'; c.fill();
+  const n = DG_CAT.length * clamp(q, 0, 1); DG_CAT.forEach(([col, w, p], i) => {
+    const f = clamp(n - i, 0, 1) * (p.length / 2 - 1); if (f <= 0) return; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(p[0], p[1]);
+    for (let j = 1; j <= Math.ceil(f); j++) { const e = Math.min(1, f - j + 1); c.lineTo(p[j * 2 - 2] + (p[j * 2] - p[j * 2 - 2]) * e, p[j * 2 - 1] + (p[j * 2 + 1] - p[j * 2 - 1]) * e); } c.stroke();
+  }); c.restore();
+}
+{ const c = $('mDrawCv').getContext('2d'); c.scale(2, 2); c.save(); c.translate(61, 73); c.scale(0.57, 0.57); dgEasel(c, 1); c.restore(); c.translate(20, 71); c.scale(0.68, 0.68); drawChar(c, 5, 30, { outfit: COLORS[5] }); }
+renderMute();
+
+// ---- host: G.D = players of this game (id -> {id, n, ch, c, sc, ok, g}) ----
+const dgAdd = id => { const p = players.get(id); p.spec = false; G.D.set(id, { id, n: p.name, ch: p.ch | 0, c: COLORS[(p.ch | 0) % COLORS.length], sc: 0, ok: 0, g: false }); };
+const dgCast = (m, except) => broadcast(Object.assign({ t: 'dg' }, m), except), dgTo = (id, m) => sendTo(id, Object.assign({ t: 'dg' }, m)), dgSay = (m, c, except) => dgCast({ k: 'ln', c: c || 'sys', m }, except);
+function startDraw(ids) {
+  if ($('dgWm').value === 'custom' && dgCustom().length < 3) { toast('自己出题至少要写 3 个词'); openHall('draw'); return; }
+  const s = dgSet(), ms = $('mapSel').value; G = { ph: 'draw', mode: 'draw', D: new Map(), st: '', turn: 0, rd: 1, rds: s[0], dur: s[1] * 1000, q: shuffle(ids.slice()), pool: dgPool(), th: ms === 'random' ? THEME_KEYS[Math.floor(Math.random() * THEME_KEYS.length)] : ms, dr: null, end: 0 };
+  closeHall(); ids.forEach(dgAdd); DG = null; dgTurn = -1; dgNext();
+}
+function dgTake(n) {
+  const out = [];
+  for (let i = 0; i < 50 && out.length < n; i++) {
+    if (!G.pool.length) G.pool = dgPool(); let k = G.pool.length - 1;
+    for (let t = k; t >= Math.max(0, k - 11); t--) if (!out.some(x => x.cat && x.cat === G.pool[t].cat)) { k = t; break; } // three words from different categories when possible
+    const w = G.pool.splice(k, 1)[0]; if (w && !out.some(x => x.zh === w.zh)) out.push(w);
+  }
+  return out;
+}
+function dgNext() {
+  if (G.D.size < 2) { dgFinish(); return; }
+  G.q = G.q.filter(id => G.D.has(id)); if (!G.q.length) { if (++G.rd > G.rds) { G.rd = G.rds; dgFinish(); return; } G.q = shuffle([...G.D.keys()]); if (G.q[0] === G.dr) G.q.push(G.q.shift()); }
+  G.dr = G.q.shift(); G.turn++; G.st = 'choose'; G.end = Date.now() + DG_CHOOSE; G.word = null; G.gains = {}; G.why = ''; G.rx = {}; G.hs = 0; G.opts = dgTake(3); dgUsedAdd(G.opts);
+  for (const p of G.D.values()) p.g = false; dgStrokes = []; dgRedraw(); dgPush();
+  dgTo(G.dr, { k: 'opts', w: G.opts.map(w => ({ zh: w.zh, en: w.en, cat: w.cat, lv: w.lv || 1 })) });
+}
+const dgList = () => [...G.D.values()].map(p => ({ id: p.id, n: p.n, ch: p.ch, c: p.c, sc: p.sc, g: p.g, off: isOffline(p.id) }));
+function dgSt() {
+  const s = { t: 'dg', k: 'st', st: G.st, turn: G.turn, rd: G.rd, rds: G.rds, dr: G.dr, ms: Math.max(0, G.end - Date.now()), list: dgList(), rx: G.rx, th: G.th };
+  if (G.st === 'draw') s.hint = { zn: [...G.word.zh].length, en: G.word.en ? [...G.word.en].map(c => c === ' ' ? '\u00a0\u00a0' : '_').join(' ') : '', lv: G.word.lv || 1, cat: G.hs ? G.word.cat || '' : '' };
+  if (G.st === 'reveal') { if (G.word) s.word = { zh: G.word.zh, en: G.word.en }; s.gains = G.gains; s.why = G.why; }
+  return s;
+}
+function dgPush() { G.off = dgList().map(p => p.off).join(); broadcast(dgSt()); }
+function dgPick(from, i) {
+  if (G.st !== 'choose' || from !== G.dr) return; G.word = G.opts[clamp(i | 0, 0, G.opts.length - 1)]; G.st = 'draw'; G.t0 = Date.now(); G.end = G.t0 + G.dur;
+  dgTo(G.dr, { k: 'word', w: { zh: G.word.zh, en: G.word.en } }); dgPush(); dgSay('✏️ ' + G.D.get(G.dr).n + ' 开始画了!');
+}
+const dgAll = () => { const g = [...G.D.values()].filter(p => p.id !== G.dr && (p.g || !isOffline(p.id))); return g.length > 0 && g.every(p => p.g); };
+function dgEndTurn(why) { if (G.st !== 'draw') return; G.st = 'reveal'; G.end = Date.now() + DG_REVEAL; G.why = why || '⏰ 时间到!'; dgPush(); }
+function dgGuess(from, raw) {
+  const p = G.D.get(from), m = String(raw == null ? '' : raw).trim().slice(0, 30); if (!p || !m) return;
+  if (G.st !== 'draw' || from === G.dr || p.g) { dgTo(from, { k: 'res', r: 'late', m }); return; }
+  const r = dgJudge(m, G.word);
+  if (r === 'ok') {
+    const left = Math.max(0, G.end - Date.now()) / G.dur, order = [...G.D.values()].filter(x => x.g).length, mult = DG_X[G.word.lv] || 1, pts = Math.round(Math.max(20, 40 + 60 * left - order * 5) * mult / 5) * 5, dp = Math.round(20 * mult / 5) * 5, d = G.D.get(G.dr);
+    p.g = true; p.ok++; p.sc += pts; G.gains[from] = pts; if (d) { d.sc += dp; G.gains[G.dr] = (G.gains[G.dr] || 0) + dp; }
+    dgTo(from, { k: 'res', r: 'ok', m, pts }); dgTo(from, { k: 'word', w: { zh: G.word.zh, en: G.word.en } }); dgSay('✅ ' + p.n + ' 猜对了! +' + pts, 'ok'); if (dgAll()) dgEndTurn('🎉 全部猜中!'); else dgPush();
+  } else { dgTo(from, { k: 'res', r, m }); if (r !== 'close') dgCast({ k: 'ln', c: 'g', n: p.n, m }, from); } // a close guess would give the word away, so only the guesser sees it
+}
+function dgIn(from, d) {
+  if (d.t !== 'dg' || !G.D.has(from)) return;
+  if (d.k === 'pick') dgPick(from, d.i);
+  else if (d.k === 'guess') dgGuess(from, d.m);
+  else if (d.k === 'rx') {
+    const p = G.D.get(from), now = Date.now(); if (G.st === 'choose' || from === G.dr || !Object.hasOwn(DG_RX, d.r) || now - (p.rxT || 0) < 800) return; p.rxT = now; G.rx[d.r] = (G.rx[d.r] || 0) + 1; dgCast({ k: 'rx', r: d.r, n: p.n, rx: G.rx });
+    const n = DG_RK.reduce((a, k) => a + (G.rx[k] || 0), 0), a = G.D.get(G.dr); if (a && (n === 1 || n % 5 === 0)) dgSay(DG_RX[d.r][0] + ' ' + p.n + DG_RX[d.r][2] + a.n);
+  } else if ('bpuc'.includes(d.k) && G.st === 'draw' && from === G.dr) { if (from === 'host') broadcast(d, 'host'); else { const m = dgApply(d); if (m) for (const id of players.keys()) if (id !== from && id !== 'host') sendTo(id, m); } } // the drawer already has the line on the screen
+}
+function dgJoin(id) { // joined in the middle: plays along at once and draws later this round
+  dgAdd(id); G.q.push(id); dgPush(); dgTo(id, { k: 'sync', l: dgStrokes }); dgSay('👋 ' + G.D.get(id).n + ' 加入了');
+}
+function dgLeave(id, n, why) {
+  if (G.ph === 'over' || !G.D.delete(id)) return; dgSay('🚪 ' + n + why); if (G.D.size < 2) { toast('人数不够, 游戏结束'); dgFinish(); return; }
+  if (id === G.dr && G.st === 'choose') dgNext(); else if (id === G.dr && G.st === 'draw') dgEndTurn('🚪 画家离开了'); else if (G.st === 'draw' && dgAll()) dgEndTurn('🎉 全部猜中!'); else dgPush();
+}
+function dgTick(now) {
+  if (G.ph === 'over') return; if (++tickN % 15 === 0 && dgList().map(p => p.off).join() !== G.off) dgPush();
+  if (G.st === 'choose') { if (now >= G.end) dgPick(G.dr, Math.floor(Math.random() * G.opts.length)); }
+  else if (G.st === 'draw') { if (now >= G.end) dgEndTurn(); else if (!G.hs && now - G.t0 >= DG_HINT) { G.hs = 1; dgPush(); } }
+  else if (now >= G.end) dgNext();
+}
+function dgFinish() {
+  if (role !== 'host' || G.mode !== 'draw' || G.ph === 'over') return; G.ph = 'over';
+  G.over = { t: 'over', mode: 'draw', rank: [...G.D.values()].sort((a, b) => b.sc - a.sc || b.ok - a.ok).slice(0, 8).map(p => ({ id: p.id, n: p.n, c: p.c, ch: p.ch, sc: p.sc, ok: p.ok })) }; broadcast(G.over);
+}
+
 // ================= WAITING HALL (host and guests see the same room; everyone's character stands on a slot) =================
 let HALL = null, hallKey = '';
 const hallT = new Map(); // id -> {t: arrival time, r: ready, hop: last hop}
-const MODE_TX = { pvp: '⚔️ 个人大乱斗', boss: '👹 合作打 Boss', run: '🏃 天天酷跑', mum: '🏺 木乃伊迷宫' }, modeTx = d => (MODE_TX[d.mode] || '') + (d.mode === 'mum' ? ' · ' + lvTx(d.lv | 0) : d.mode === 'boss' ? ' · ' + (DIFF[d.diff] || DIFF.normal).zh.split(' ')[0] + (d.bk ? ' · ' + bossTx(d.bk) : '') : '');
+const MODE_TX = { pvp: '⚔️ 个人大乱斗', boss: '👹 合作打 Boss', run: '🏃 天天酷跑', mum: '🏺 木乃伊迷宫', draw: '🎨 你画我猜' }, modeTx = d => (MODE_TX[d.mode] || '') + (d.mode === 'draw' ? ' · ' + dgSetTx(d.ds) : d.mode === 'mum' ? ' · ' + lvTx(d.lv | 0) : d.mode === 'boss' ? ' · ' + (DIFF[d.diff] || DIFF.normal).zh.split(' ')[0] + (d.bk ? ' · ' + bossTx(d.bk) : '') : '');
 function renderHall(d) {
-  const first = $('hall').classList.contains('hidden'), host = role === 'host', now = performance.now(), list = d.list, need = d.mode === 'pvp' ? MINP : 1;
+  const first = $('hall').classList.contains('hidden'), host = role === 'host', now = performance.now(), list = d.list, need = minOf(d.mode), old = d.mode === 'draw' && list.some(p => p.old);
   if (!first && !host && HALL && modeTx(HALL) !== modeTx(d)) { toast('房主换了模式: ' + modeTx(d)); SFX.jump(); }
   HALL = d;
   if (first) { hallT.clear(); hallKey = ''; closeHall(); openChat(false); show('hall'); $('chLog').scrollTop = 1e6; }
@@ -3682,14 +4469,15 @@ function renderHall(d) {
   for (const [box, k, v] of [['lMd', 'm', d.mode], ['lDf', 'd', d.diff]]) for (const b of $(box).children) { const on = b.dataset[k] === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.disabled = !host; }
   $('lDf').classList.toggle('hidden', !hasDiff(d.mode));
   { const b = $('lLv'); b.classList.toggle('hidden', d.mode !== 'mum'); b.disabled = !host; b.textContent = '🗺️ ' + lvTx(d.lv | 0) + (host ? ' ▾' : ''); }
+  { const b = $('lDs'); b.classList.toggle('hidden', d.mode !== 'draw'); b.disabled = !host; b.textContent = '⚙️ ' + dgSetTx(d.ds) + (host ? ' ▾' : ''); }
   { const no = d.mode !== 'boss' || !d.bk, s = $('lBk'); s.classList.toggle('hidden', no); $('lBi').classList.toggle('hidden', no); if (!no) { s.value = BOSSES[d.bk] ? d.bk : 'rand'; s.disabled = !host; $('lBi').textContent = BOSSES[d.bk] ? BOSSES[d.bk].tip : '每局随机出现一个 Boss, 属性和招式都不同'; } }
   $('lRide').classList.toggle('hidden', d.mode !== 'run'); $('rideBox').classList.toggle('hidden', d.mode !== 'run');
   if (d.mode !== 'run' && hallSheet === 'ride') closeHall();
   s.classList.toggle('hidden', !host); r.classList.toggle('hidden', host || !mine);
-  s.disabled = list.length < need || !all;
-  s.replaceChildren(d.mode === 'mum' ? '进入古墓' : d.mode === 'run' ? '开跑' : d.mode === 'boss' ? '讨伐 Boss' : '开始游戏', el('small', null, 'START'));
+  s.disabled = list.length < need || !all || old;
+  s.replaceChildren(d.mode === 'draw' ? '开始画画' : d.mode === 'mum' ? '进入古墓' : d.mode === 'run' ? '开跑' : d.mode === 'boss' ? '讨伐 Boss' : '开始游戏', el('small', null, 'START'));
   if (mine) { r.classList.toggle('primary', !mine.rdy); r.setAttribute('aria-pressed', !!mine.rdy); r.replaceChildren(mine.rdy ? '取消准备' : '准备', el('small', null, mine.rdy ? 'CANCEL' : 'READY')); }
-  const hint = host ? (list.length < need ? '至少要 ' + need + ' 位玩家, 点「邀请」叫朋友来' : !all ? '等玩家准备: ' + rdy + ' / ' + guests.length : guests.length ? '全员准备好了, 可以开始!' : '一个人也能玩, 或点「邀请」叫朋友来')
+  const hint = host ? (list.length < need ? '至少要 ' + need + ' 位玩家, 点「邀请」叫朋友来' : old ? '有人开的是旧版页面, 请他刷新后再加入' : !all ? '等玩家准备: ' + rdy + ' / ' + guests.length : guests.length ? '全员准备好了, 可以开始!' : '一个人也能玩, 或点「邀请」叫朋友来')
     : mine && mine.rdy ? (all ? '全员准备好了, 等房主开始' : '等其他玩家准备: ' + rdy + ' / ' + guests.length) : '点「准备」, 全员准备好才能开始';
   if ($('lHint').textContent !== hint) $('lHint').textContent = hint;
 }
@@ -3759,7 +4547,7 @@ $('chForm').onsubmit = e => {
 };
 if (window.visualViewport) visualViewport.addEventListener('resize', () => $('hall').style.setProperty('--vv', visualViewport.height + 'px'));
 // ---- hall pop-ups: invite, ride ----
-const HALL_SHEETS = { invite: '邀请朋友 Invite', ride: '选座驾 Ride' };
+const HALL_SHEETS = { invite: '邀请朋友 Invite', ride: '选座驾 Ride', draw: '画画设置 Settings' };
 let hallSheet = '', hallFrom = null;
 function openHall(n) {
   hallSheet = n; hallFrom = document.activeElement; $('lsTitle').textContent = HALL_SHEETS[n]; document.querySelectorAll('#lSheet [data-sheet]').forEach(x => x.classList.toggle('hidden', x.dataset.sheet !== n));
@@ -3767,9 +4555,9 @@ function openHall(n) {
 }
 function closeHall() { if (!hallSheet) return; hallSheet = ''; $('lSheet').classList.add('hidden'); if (hallFrom && hallFrom.isConnected) hallFrom.focus({ preventScroll: true }); hallFrom = null; }
 function setupHall() { // the ride picker is the same element the home screen uses
-  document.querySelector('#lSheet [data-sheet=ride]').append($('rideBox')); setupInvite();
+  document.querySelector('#lSheet [data-sheet=ride]').append($('rideBox')); document.querySelector('#lSheet [data-sheet=draw]').append($('dgBox')); setupInvite();
 }
-$('lCode').onclick = () => openHall('invite'); $('lRide').onclick = () => openHall('ride'); $('lsClose').onclick = closeHall;
+$('lCode').onclick = () => openHall('invite'); $('lRide').onclick = () => openHall('ride'); $('lDs').onclick = () => openHall('draw'); $('lsClose').onclick = closeHall;
 for (const b of $('lMd').children) b.onclick = () => setMode(b.dataset.m, gDiff);
 for (const b of $('lDf').children) b.onclick = () => setMode(hasDiff(gMode) ? gMode : 'boss', b.dataset.d);
 ['rand', ...BOSS_KEYS].forEach(k => { const o = el('option', null, bossTx(k)); o.value = k; $('lBk').append(o); });
@@ -3818,7 +4606,7 @@ function log(m) { broadcast({ t: 'log', m }); }
 function pubList() { return [...players.values()].map(p => ({ id: p.id, name: p.name, ch: p.ch | 0, rd: p.rd | 0, spec: !!p.spec, rdy: !!p.rdy, off: isOffline(p.id), old: !!p.old })); }
 let lobbyKey = '';
 function hostLobby(quiet) {
-  const m = { t: 'lobby', list: pubList(), mode: gMode, diff: gDiff, bk: gBoss, lv: mLv, map: $('mapSel').value, v: 1 }, key = JSON.stringify(m);
+  const m = { t: 'lobby', list: pubList(), mode: gMode, diff: gDiff, bk: gBoss, lv: mLv, ds: dgSet(), map: $('mapSel').value, v: 1 }, key = JSON.stringify(m);
   if (quiet && key === lobbyKey) return; lobbyKey = key;
   renderHall(m); broadcast(m, 'host');
 }
@@ -3832,11 +4620,12 @@ function onHostData(conn, d) {
     const name = String(d.name || '').trim().slice(0, 12) || 'Player';
     const taken = new Set([...players.values()].map(x => x.name)); let nm = name, k = 2; while (taken.has(nm)) nm = name.slice(0, 10) + k++;
     const spec = G.ph !== 'lobby';
-    players.set(id, { id, name: nm, ch: Math.abs(parseInt(d.ch, 10) || 0) % CHARS.length, rd: rideOf(d.rd), conn, seen: Date.now(), spec, old: !(d.v >= 3) });
+    players.set(id, { id, name: nm, ch: Math.abs(parseInt(d.ch, 10) || 0) % CHARS.length, rd: rideOf(d.rd), conn, seen: Date.now(), spec, old: !(d.v >= 4) });
     conn.send({ t: 'welcome', id }); if (CHAT.length) conn.send({ t: 'chatlog', l: CHAT }); toast(nm + ' joined');
     if (!spec) hostLobby();
     else if (G.mode === 'run') conn.send(G.over || runInitMsg());
     else if (G.mode === 'mum') conn.send(G.over || mumInitMsg());
+    else if (G.mode === 'draw') { if (G.over) conn.send(G.over); else dgJoin(id); }
     else { conn.send({ t: 'init', seed: G.seed, theme: G.theme, boss: G.boss ? G.boss.kd : 0, craters }); conn.send(stMsg()); log('👀 ' + nm + ' 加入观战 joined as a spectator'); }
     return;
   }
@@ -3855,6 +4644,7 @@ function removePlayer(id, why) {
   if (G.ph === 'lobby') { hostLobby(); return; }
   if (G.mode === 'run') { const q = G.R.get(id); if (q) q.al = 0; return; }
   if (G.mode === 'mum') { const q = G.R.get(id); if (q) q.st = 4; return; }
+  if (G.mode === 'draw') { dgLeave(id, p.name, why); return; }
   log('🚪 ' + p.name + why);
   const t = T.get(id);
   if (t && t.al) { t.al = false; t.hp = 0; t.dOrd = ++G.deaths; }
@@ -3879,6 +4669,7 @@ function startGame() {
   const ids = [...players.keys()]; if (ids.length < minP() || [...players.values()].some(p => p.id !== 'host' && !p.rdy)) return;
   if (gMode === 'run') { startRun(ids); return; }
   if (gMode === 'mum') { startMum(ids); return; }
+  if (gMode === 'draw') { if (![...players.values()].some(p => p.old)) startDraw(ids); return; }
   const boss = gMode === 'boss';
   const themes = THEME_KEYS, ms = $('mapSel').value;
   G = { ph: 'turn', seed: Math.floor(Math.random() * 2e9), theme: ms === 'random' ? themes[Math.floor(Math.random() * themes.length)] : ms,
@@ -3888,7 +4679,7 @@ function startGame() {
   G.order.forEach((id, i) => {
     const p = players.get(id); p.spec = false;
     const sp = boss ? spawnAt(i, G.order.length, 480, 1280) : spawnAt(i, G.order.length, 0, W), it = {}; IK.forEach(k => { it[k] = ITEMS[k].n; });
-    const t = { id, name: p.name, x: sp.x, y: sp.y, hp: 100, a: 45, f: boss || sp.x < W / 2 ? 1 : -1, al: true, fz: false, sh: false, st: STAM, it, mv: 0, mvAt: 0, dmg: 0, kills: 0, c: COLORS[i % COLORS.length], ch: p.ch | 0, dOrd: 0 };
+    const t = { id, name: p.name, x: sp.x, y: sp.y, hp: 100, a: 45, f: boss || sp.x < W / 2 ? 1 : -1, al: true, fz: false, sh: false, st: STAM, it, mv: 0, mvAt: 0, dmg: 0, kills: 0, c: COLORS[i % COLORS.length], ch: p.ch | 0, dOrd: 0, cd: 2, bu: 0 };
     settle(t); T.set(id, t);
   });
   if (boss) {
@@ -3912,9 +4703,13 @@ function planBoss() {
   const n = clamp(Math.ceil(hs.length * 0.6) + 1 + (b.rg ? 1 : 0) + (BOSS_SK[G.skill].n || 0), 2, 8), er = DIFF[G.diff].err * 0.5;
   for (let i = 0; i < n; i++) G.warn.push(hs[i] ? clamp(Math.round(hs[i].x + (Math.random() * 2 - 1) * er), 20, arena.x0 - 60) : 350 + Math.round(Math.random() * 1000));
 }
+function burnTick(t) { // the fire skill keeps hurting, but never knocks anyone out by itself
+  if (!(t.bu > 0)) return; const v = Math.min(t.boss ? BURN_BOSS : BURN, t.hp - 1), by = T.get(t.buBy); t.bu--; if (v < 1) return;
+  t.hp -= v; if (by) by.dmg += v; broadcast({ t: 'fx', k: 'brn', id: t.id, v }); log('🔥 ' + t.name + ' 燃烧 -' + v + ' burning');
+}
 function bossTurn() {
   const b = G.boss;
-  G.cur = BOSS_ID; G.turnNo++; G.usedNow = {}; G.ph = 'turn'; G.dl = Date.now() + 10000; pushSt();
+  G.cur = BOSS_ID; G.turnNo++; G.usedNow = {}; G.ph = 'turn'; G.dl = Date.now() + 10000; burnTick(b); pushSt();
   if (b.fz) { G.nt = setTimeout(() => { b.fz = false; G.frzCd = G.round + 3; log('❄️ ' + b.name + ' 被冻住, 这回合不能攻击! The boss is frozen!'); planBoss(); nextTurn(); }, 1600); return; }
   G.nt = setTimeout(bossFire, 1500);
 }
@@ -3975,7 +4770,7 @@ function nextTurn() {
     if (G.idx === 0) { G.round++; G.bossDone = false; }
     const t = T.get(G.order[G.idx]); if (!t || !t.al) continue;
     if (t.fz) { t.fz = false; log('❄️ ' + t.name + ' 被冻住, 跳过一回合 is frozen — turn skipped'); continue; }
-    t.sh = false; t.st = STAM; t.mv = 0;
+    t.sh = false; t.st = STAM; t.mv = 0; if (t.cd > 0) t.cd--; burnTick(t);
     if (t.po > 0) { const v = Math.min(POISON, t.hp - 1); t.po--; if (v > 0) { t.hp -= v; broadcast({ t: 'fx', k: 'psn', id: t.id, v }); log('☠️ ' + t.name + ' 中毒 -' + v + ' poisoned'); } }
     if (G.drops && G.drops.length < MAX_DROPS && Math.random() < 0.45) { const dp = spawnDrop(); if (dp) log((dp.fl ? '🎈 ' : '📦 ') + BUFFS[dp.k].i + ' ' + BUFFS[dp.k].zh + ' 掉落了! dropped on the map'); }
     G.cur = t.id; G.turnNo++; G.usedNow = {};
@@ -4010,7 +4805,7 @@ function dropsFall() {
 }
 function giveBuff(t, d) {
   const B = BUFFS[d.k]; let extra = '';
-  if (B.now === 'heal') { t.hp = Math.min(100, t.hp + 25); t.po = 0; }
+  if (B.now === 'heal') { t.hp = Math.min(100, t.hp + 25); t.po = t.bu = 0; }
   else if (B.now === 'item') { const k = IK[Math.floor(Math.random() * IK.length)]; t.it[k] = (t.it[k] || 0) + 1; extra = ' → ' + ITEMS[k].i + ' ' + ITEMS[k].zh + ' +1'; }
   else t.bf = { k: d.k, n: B.n };
   log(B.i + ' ' + t.name + ' 捡到' + B.zh + '! got ' + B.en + extra + ' — ' + B.d.split(' · ')[0]);
@@ -4021,7 +4816,7 @@ function pickNear(t) {
   G.drops = G.drops.filter(d => { if (Math.abs(d.x - t.x) < 22 && d.y > t.y - 46 && d.y < t.y + 12) { got.push({ k: d.k, id: d.id, x: d.x, y: d.y, ex: giveBuff(t, d) }); return false; } return true; });
   return got;
 }
-function psList() { return [...T.values()].map(t => ({ id: t.id, n: t.name, x: Math.round(t.x), y: Math.round(t.y), hp: t.hp, a: t.a, f: t.f, al: t.al, fz: t.fz, sh: t.sh, st: Math.round(t.st), c: t.c, ch: t.ch, it: Object.assign({}, t.it), dmg: t.dmg, k: t.kills, bf: t.bf || null, bs: t.boss ? t.kd : 0, po: t.po | 0, mx: t.mx || 100, rg: t.rg ? 1 : 0 })); }
+function psList() { return [...T.values()].map(t => ({ id: t.id, n: t.name, x: Math.round(t.x), y: Math.round(t.y), hp: t.hp, a: t.a, f: t.f, al: t.al, fz: t.fz, sh: t.sh, st: Math.round(t.st), c: t.c, ch: t.ch, it: Object.assign({}, t.it), dmg: t.dmg, k: t.kills, bf: t.bf || null, bs: t.boss ? t.kd : 0, po: t.po | 0, bu: t.bu | 0, cd: t.cd | 0, mx: t.mx || 100, rg: t.rg ? 1 : 0 })); }
 function stMsg() { return { t: 'st', ph: G.ph, cur: G.cur, tn: G.turnNo, wind: G.wind, rd: G.round, ms: Math.max(0, G.dl - Date.now()), un: Object.keys(G.usedNow || {}), dr: (G.drops || []).map(d => [d.id, d.k, d.x, d.y, d.fl]), bo: G.boss ? { k: G.skill, w: G.warn, d: G.diff } : null, ps: psList() }; }
 function pushSt() { G.dirty = false; broadcast(stMsg()); }
 function killTank(u, by, how) {
@@ -4044,6 +4839,7 @@ function hostIn(from, d) {
   if (G.ph === 'lobby' || G.ph === 'over') return;
   if (G.mode === 'run') { runIn(from, d); return; }
   if (G.mode === 'mum') { mumIn(from, d); return; }
+  if (G.mode === 'draw') { dgIn(from, d); return; }
   const t = T.get(from);
   if (d.t === 'mv') { if (G.ph === 'turn' && G.cur === from && t && t.al) { t.mv = d.d === -1 ? -1 : d.d === 1 ? 1 : 0; t.mvAt = Date.now(); if (t.mv) { t.f = t.mv; G.dirty = true; } } }
   else if (d.t === 'aim') { if (G.ph === 'turn' && G.cur === from && t && t.al) { t.a = clamp(Math.round(+d.a || 0), 0, 90); t.f = d.f < 0 ? -1 : 1; G.dirty = true; } }
@@ -4054,25 +4850,35 @@ function hostUse(from, k) {
   if (G.ph !== 'turn' || G.cur !== from) return;
   const t = T.get(from); if (!t || !t.al || (k !== 'heal' && k !== 'shd') || !(t.it[k] > 0) || G.usedNow[k]) return;
   t.it[k]--; G.usedNow[k] = 1;
-  if (k === 'heal') { t.hp = Math.min(100, t.hp + 35); t.po = 0; } else t.sh = true;
+  if (k === 'heal') { t.hp = Math.min(100, t.hp + 35); t.po = t.bu = 0; } else t.sh = true;
   broadcast({ t: 'fx', k, id: from });
   log((k === 'heal' ? '💚 ' + t.name + ' 回血 +35 healed' : '🛡️ ' + t.name + ' 开了护盾 raised a shield (½ damage)'));
   pushSt();
 }
-function simShell(x, y, vx, vy, drill, sid) {
-  const ax = G.wind * WIND_A, path = [Math.round(x), Math.round(y)];
+// nearest living enemy of player t
+function foeNear(x, y, t, max) {
+  let b = null, bd = max; for (const u of T.values()) { if (!u.al || u.id === t.id || (G.boss && !u.boss)) continue; const uy = u.y - (u.boss ? BOSS_HIT.cy : 22), d = Math.hypot(u.x - x, uy - y); if (d < bd) { bd = d; b = { x: u.x, y: uy }; } }
+  return b;
+}
+// o = {safe: steps before it can hit anybody, home: player whose enemies it chases, thru: flies through ground above this y, calm: no wind}
+function simShell(x, y, vx, vy, drill, sid, o) {
+  o = o || {}; const ax = o.calm ? 0 : G.wind * WIND_A, path = [Math.round(x), Math.round(y)];
   const fin = end => { path.push(Math.round(x), Math.round(y)); return { path, end }; };
   let dst = 0, din = 0; // drill: 0 = not in ground yet, 1 = inside first layer, 2 = came out
   for (let i = 1; i <= 1200; i++) {
     vx += ax * DT; vy += GRAV * DT;
+    if (o.home && i > 18 && i < 260) {
+      const q = foeNear(x, y, o.home, 420);
+      if (q) { vy -= GRAV * DT; const c = Math.atan2(vy, vx), v = Math.hypot(vx, vy), w = Math.atan2(q.y - y, q.x - x) - c, n = c + clamp(Math.atan2(Math.sin(w), Math.cos(w)), -0.05, 0.05); vx = Math.cos(n) * v; vy = Math.sin(n) * v; }
+    }
     for (let s = 0; s < 4; s++) {
       x += vx * DT / 4; y += vy * DT / 4;
       if (x < -120 || x > W + 120 || y > H + 40) return fin(null);
       for (const t of T.values()) {
-        if (!t.al || (t.id === sid && i < 15) || (G.boss && !!t.boss === (sid === BOSS_ID))) continue;
+        if (!t.al || i < (o.safe || 0) || (t.id === sid && i < 15) || (G.boss && !!t.boss === (sid === BOSS_ID))) continue;
         if (t.boss) { if (((x - t.x) / BOSS_HIT.rx) ** 2 + ((y - t.y + BOSS_HIT.cy) / BOSS_HIT.ry) ** 2 < 1) return fin({ x, y }); continue; }
         if (Math.abs(x - t.x) < 16 && y > t.y - 50 && y < t.y + 2) return fin({ x, y }); }
-      const sd = solid(x, y);
+      const sd = !(y < o.thru) && solid(x, y);
       if (!drill || dst === 2) { if (sd) return fin({ x, y }); }
       else if (dst === 0) { if (sd) { dst = 1; din = 0; } }
       else if (sd) din++; else if (din >= 2) dst = 2; else dst = 0;
@@ -4081,7 +4887,7 @@ function simShell(x, y, vx, vy, drill, sid) {
   }
   return { path, end: null };
 }
-function explode(x, y, r, dmg, kind, shooter, bf) {
+function explode(x, y, r, dmg, kind, shooter, bf, sk) {
   carveMask(x, y, r); if (craters.length < 600) craters.push([Math.round(x), Math.round(y), Math.round(r)]);
   const hits = [];
   for (const t of T.values()) {
@@ -4091,7 +4897,7 @@ function explode(x, y, r, dmg, kind, shooter, bf) {
       const crit = Math.hypot(x - t.x - t.f * BOSS_WEAK.x, y - t.y + BOSS_WEAK.y) < BOSS_WEAK.r, B = BOSSES[t.kd], wk = !!B.weak && (kind === B.weak || bf === B.weak), ar = !!B.arm && !crit && !wk;
       const v = Math.max(1, Math.round(dmg * (1 - 0.6 * gap / r) * (crit ? B.crit || 1.5 : 1) * (ar ? B.arm : 1) * (wk ? B.wx : 1)));
       t.hp = Math.max(0, t.hp - v); shooter.dmg += v; hits.push({ id: t.id, d: v, c: crit ? 1 : 0, w: wk ? 1 : 0, ar: ar ? 1 : 0, im: kind === 'frz' && B.noFrz ? 1 : 0 });
-      if (kind === 'frz' && !B.noFrz && G.round >= G.frzCd) t.fz = true;
+      if (kind === 'frz' && !B.noFrz && G.round >= G.frzCd) { if (sk && !t.fz) hits[hits.length - 1].fz = 1; t.fz = true; }
       continue;
     }
     const dd = Math.hypot(x - t.x, y - (t.y - 20)); if (dd > r + 18) continue;
@@ -4103,46 +4909,86 @@ function explode(x, y, r, dmg, kind, shooter, bf) {
       continue;
     }
     if (t.id !== shooter.id) shooter.dmg += v;
-    if (kind === 'frz') t.fz = true;
+    if (kind === 'frz') { if (!sk) t.fz = true; else if (t.id !== shooter.id && !t.fz && G.round > (t.fzR || 0)) { t.fz = true; t.fzR = G.round + 2; h.fz = 1; } }
   }
   return hits;
+}
+// the 8 character skills. Several shells can hit one target, so each part is weaker than a normal shot; the boss is so big that every part hits it, so they are weaker still there
+function castSkill(t, a, f, { add, fly, rr, shells }) {
+  const T0 = 0.6, boss = !!G.boss, X = { sk: 1 }, M = { sk: 1, m: 1 }; let end = T0;
+  const on = (r, t0, kind, dm, rad, x, weak) => { const e = add(r, t0, kind, dm, rad, x, weak); end = Math.max(end, e); return e; };
+  switch (t.ch) {
+    case 1: { // the shell only marks the spot, then stars fall on it
+      const r = fly(a), e = on(r, T0, 'n', 0, 0, { sk: 1, mk: r.end ? 1 : 2 }); if (!r.end) break; const { x, y } = r.end;
+      [0, -35, 35, -70, 70].forEach((ox, i) => { const sx = clamp(x + ox - f * 130, -100, W + 100), dx = x + ox - sx, k = 850 / Math.hypot(dx, 480); on(simShell(sx, y - 480, dx * k, 480 * k - 100, false, t.id, { thru: y - 45, calm: 1 }), e + 0.25 + i * 0.13, 'n', boss ? 0.36 : 0.64, rr * 0.62, M); });
+      break;
+    }
+    case 2: {
+      on(fly(a), T0, 'n', 1, rr, X); const hl = [];
+      for (const u of T.values()) { if (!u.al || u.boss || u.hp <= 0 || (u !== t && !boss)) continue; const v = Math.min(100 - u.hp, boss ? 15 : 22); u.hp += v; u.po = u.bu = 0; hl.push({ id: u.id, v }); }
+      shells[0].hl = hl; break;
+    }
+    case 3: on(fly(a), T0, 'frz', 0.6, rr * 1.35, X); break;
+    case 4: [0, 5, -5].forEach((da, i) => on(fly(a + da, false, { home: t }), T0 + i * 0.24, 'n', 0.45, rr * 0.68, X)); break;
+    case 5: {
+      let r = fly(a), e = T0;
+      for (let i = 0; i < 3; i++) {
+        e = on(r, e, 'n', i ? (boss ? 0.36 : 0.42) : 0.55, rr * 0.72, i ? { sk: 1, hop: 1 } : X); if (!r.end || i === 2) break;
+        const { x, y } = r.end, q = foeNear(x, y, t, 330), tm = 1.5; r = simShell(x, y - 8, clamp(q ? (q.x - x) / tm - G.wind * WIND_A * tm / 2 : f * 110, -230, 230), -300, false, t.id, { safe: 14 });
+      }
+      break;
+    }
+    case 6: t.sh = true; on(fly(a, true), T0, 'drl', 1.1, rr * 1.1, { sk: 1, sd: 1 }); break;
+    case 7:
+      on(fly(a), T0, 'n', 0.85, rr * 1.3, X, 'chili');
+      shells[0].hits.forEach(h => { const u = T.get(h.id); if (u.id !== t.id && !u.sh) { u.bu = 3; u.buBy = t.id; h.bu = 1; } }); break;
+    default: {
+      const r = fly(a), e = on(r, T0, 'n', boss ? 0.75 : 0.8, rr, X); if (!r.end) break;
+      [[0, 230], [-9, 250], [9, 250], [-50, 205], [50, 205]].forEach(([da, v]) => { const q = da * Math.PI / 180; on(simShell(r.end.x, r.end.y - 10, Math.sin(q) * v, -Math.cos(q) * v, false, t.id, { safe: 12 }), e, 'n', boss ? 0.21 : 0.3, 17 * rr / R_EXP, M); });
+    }
+  }
+  return end;
 }
 function hostFire(from, d) {
   if (G.ph !== 'turn' || G.cur !== from) return;
   const t = T.get(from); if (!t || !t.al) return;
   const a = clamp(Math.round(+d.a || 0), 0, 90), f = d.f < 0 ? -1 : 1, p = clamp(Math.round(+d.p || 0), 0, 100);
   const it = ITEMS[d.it] && ITEMS[d.it].shell && t.it[d.it] > 0 ? d.it : null;
-  const pw = !!d.pow && t.it.pow > 0 && it !== 'tp';
+  const pw = !!d.pow && t.it.pow > 0 && it !== 'tp', sk = d.it === 'sk' && !(t.cd > 0) ? skOf(t.ch) : null;
   if (it) t.it[it]--; if (pw) t.it.pow--;
   t.a = a; t.f = f; t.mv = 0; G.ph = 'anim';
-  const bf = it !== 'tp' && t.bf && BUFFS[t.bf.k] ? t.bf.k : null, B = bf ? BUFFS[bf] : {};
+  const bf = it !== 'tp' && !sk && t.bf && BUFFS[t.bf.k] ? t.bf.k : null, B = bf ? BUFFS[bf] : {};
   if (bf) { t.bf.n--; if (t.bf.n <= 0) t.bf = null; }
   const split = !!B.split && it !== 'tri' && it !== 'dbl' && it !== 'tp';
   const mult = (pw ? 1.5 : 1) * (B.split && !split ? 1 : (B.dm || 1)), rr = R_EXP * (pw ? 1.3 : 1) * (B.r || 1), shells = [];
   const grab = (sh, px, py, rad) => {
     G.drops = G.drops.filter(d => { if (Math.hypot(d.x - px, d.y - 10 - py) < rad) { (sh.pk = sh.pk || []).push({ k: d.k, id: d.id, x: d.x, y: d.y, ex: giveBuff(t, d) }); return false; } return true; });
   };
-  const launch = (ang, t0, kind, dm) => {
-    const rad = ang * Math.PI / 180, v = VMIN + (VMAX - VMIN) * p / 100;
-    const ox = t.x + f * Math.cos(rad) * 22, oy = t.y - 12 - Math.sin(rad) * 22;
-    const r = simShell(ox, oy, f * Math.cos(rad) * v, -Math.sin(rad) * v, kind === 'drl', from);
-    const sh = { p: r.path, t0, k: kind, ex: null, hits: [], b: kind === 'tp' ? null : bf };
+  // one shell: r = its flight, x = extra fields for the clients. Returns when it lands
+  const add = (r, t0, kind, dm, rad, x, weak) => {
+    const sh = Object.assign({ p: r.path, t0, k: kind, ex: null, hits: [], b: kind === 'tp' ? null : bf, w: t.ch }, x);
     for (let j = 0; j + 1 < r.path.length && G.drops.length; j += 2) grab(sh, r.path[j], r.path[j + 1], 22);
-    if (r.end) {
+    if (r.end && !sh.mk) {
       if (kind === 'tp') { t.x = clamp(Math.round(r.end.x), 10, W - 10); if (G.boss && Math.abs(t.x - G.boss.x) < 95) t.x = G.boss.x + (t.x < G.boss.x ? -95 : 95); t.y = Math.round(r.end.y); let g = 0; while (solid(t.x, t.y - 2) && t.y > 0 && g++ < 300) t.y -= 2; sh.tp = { x: t.x, y: t.y }; }
-      else { sh.ex = { x: Math.round(r.end.x), y: Math.round(r.end.y), r: Math.round(rr) }; sh.hits = explode(r.end.x, r.end.y, rr, BASE * dm * mult, kind, t, bf); grab(sh, r.end.x, r.end.y, rr + 12); }
+      else { sh.ex = { x: Math.round(r.end.x), y: Math.round(r.end.y), r: Math.round(rad) }; sh.hits = explode(sh.ex.x, sh.ex.y, sh.ex.r, BASE * dm * mult, kind, t, weak || bf, !!sk); grab(sh, r.end.x, r.end.y, rad + 12); }
     }
     shells.push(sh); return t0 + (r.path.length / 2 - 1) / 30;
   };
+  const fly = (ang, drill, o) => {
+    const rad = ang * Math.PI / 180, v = VMIN + (VMAX - VMIN) * p / 100;
+    return simShell(t.x + f * Math.cos(rad) * 22, t.y - 12 - Math.sin(rad) * 22, f * Math.cos(rad) * v, -Math.sin(rad) * v, drill, from, o);
+  };
+  const launch = (ang, t0, kind, dm) => add(fly(ang, kind === 'drl'), t0, kind, dm, rr);
   let end = 0;
-  if (it === 'tri') [-7, 0, 7].forEach(da => { end = Math.max(end, launch(a + da, 0, 'tri', 0.55)); });
+  if (sk) { t.cd = sk.cd; end = castSkill(t, a, f, { add, fly, rr, shells }); }
+  else if (it === 'tri') [-7, 0, 7].forEach(da => { end = Math.max(end, launch(a + da, 0, 'tri', 0.55)); });
   else if (it === 'dbl') { const e1 = launch(a, 0, 'dbl', 0.7); end = launch(a, e1 + 0.35, 'dbl', 0.7); }
   else if (split) [-3, 3].forEach(da => { end = Math.max(end, launch(a + da, 0, it || 'n', it === 'frz' ? 0.5 : 1)); });
   else end = launch(a, 0, it || 'n', it === 'frz' ? 0.5 : 1);
   dropsFall();
   const msgs = settleAll(t), dur = end + 0.8;
   broadcast({ t: 'shot', by: from, a, f, p, sh: shells, after: psList(), dur });
-  const label = (it ? ITEMS[it].i + ' ' + ITEMS[it].zh : '💣') + (pw ? ' 💪' : '') + (bf ? ' ' + B.i : '');
+  const label = sk ? '技能「' + sk.i + ' ' + sk.n + '」' + (pw ? ' 💪' : '') : (it ? ITEMS[it].i + ' ' + ITEMS[it].zh : '💣') + (pw ? ' 💪' : '') + (bf ? ' ' + B.i : '');
   setTimeout(() => { log('🔥 ' + t.name + ' 发射 fired ' + label + ' (' + a + '°, ' + p + '%)'); msgs.forEach(log); }, dur * 1000);
   G.nt = setTimeout(nextTurn, dur * 1000 + 1000);
 }
@@ -4165,6 +5011,7 @@ function hostTick() {
   if (G.ph === 'lobby') { if (++tickN % 8 === 0) hostLobby(true); return; }
   if (G.mode === 'run') { if (G.ph !== 'over') runTick(now); return; }
   if (G.mode === 'mum') { mumTick(now); return; }
+  if (G.mode === 'draw') { dgTick(now); return; }
   if (G.ph !== 'turn') return;
   const t = T.get(G.cur);
   if (t && t.al && t.mv && now - t.mvAt < 600 && t.st > 0) {
@@ -4270,7 +5117,7 @@ function joinGame(code) {
   peer.on('open', () => {
     hostConn = peer.connect(PREFIX + code, { reliable: true });
     hostConn.on('open', () => {
-      clearTimeout(timeout); hostConn.send({ t: 'join', name: getName(), ch: myChar, rd: myRide, v: 3 }); setupHall();
+      clearTimeout(timeout); hostConn.send({ t: 'join', name: getName(), ch: myChar, rd: myRide, v: 4 }); setupHall();
       setInterval(() => { if (hostConn.open) { try { hostConn.send({ t: 'ping' }); } catch (_) {} } }, 3000);
     });
     hostConn.on('data', onMsg);
